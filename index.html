@@ -229,33 +229,43 @@
 <style id="zheer-mobile-header">
   @media (max-width: 767px) {
     header a[href="#top"] {
-      border: 1px solid rgba(94, 232, 46, 0.48) !important;
-      background-color: rgba(24, 26, 27, 0.65) !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      border: 1px solid rgba(94, 232, 46, 0.5) !important;
+      background-color: rgba(24, 26, 27, 0.72) !important;
       border-radius: 0.75rem !important;
-      padding: 0.35rem 0.65rem !important;
-      box-shadow: 0 0 18px rgba(94, 232, 46, 0.14) !important;
-      max-width: 100%;
+      padding: 0.35rem 0.7rem !important;
+      box-shadow: 0 0 18px rgba(94, 232, 46, 0.16) !important;
+    }
+    header a[href="#top"] > div {
+      display: block !important;
     }
     #zheerMobileNavBar {
       display: flex !important;
-      gap: 0.45rem;
-      overflow-x: auto;
-      padding: 0.45rem 1rem 0.55rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      scrollbar-width: none;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      gap: 0.35rem !important;
+      width: 100% !important;
+      padding: 0.5rem 0.75rem 0.6rem !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+      background: rgba(24, 26, 27, 0.45) !important;
     }
-    #zheerMobileNavBar::-webkit-scrollbar { display: none; }
     #zheerMobileNavBar a {
-      flex: 0 0 auto;
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.35rem 0.65rem;
-      border-radius: 9999px;
-      background: rgba(35, 37, 38, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #e5e7eb;
-      white-space: nowrap;
+      font-size: 9.5px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.07em !important;
+      text-transform: uppercase !important;
+      padding: 0.32rem 0.6rem !important;
+      border-radius: 9999px !important;
+      background: rgba(35, 37, 38, 0.9) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      color: #f3f4f6 !important;
+      white-space: nowrap !important;
+      text-decoration: none !important;
+    }
+    #zheerMobileNavBar a:active {
+      border-color: #5ee82e !important;
+      color: #5ee82e !important;
     }
   }
   @media (min-width: 768px) {
@@ -324,7 +334,13 @@
         </div>
       </div>
     </div>
-  </header>
+  <nav id="zheerMobileNavBar" aria-label="Mobile Navigation">
+  <a href="#works">Selected Works</a>
+  <a href="#capabilities">Skills &amp; Profile</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact">Contact</a>
+</nav>
+</header>
 
   <section id="top" class="relative py-10 sm:py-16 lg:py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
