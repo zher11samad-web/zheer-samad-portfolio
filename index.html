@@ -1013,7 +1013,7 @@
                    class="relative aspect-[16/10] w-full ${coverBgClass} border-b hairline overflow-hidden transition-colors flex items-center justify-center">
                 ${coverSlot.image
                   ? (isVideo
-                      ? `<video src="${coverSlot.image}" preload="metadata" class="w-full h-full ${coverFitClass}" muted loop autoplay playsinline></video>`
+                      ? `<video src="${coverSlot.image}" poster="${coverSlot.image.replace(/\.mp4$/i, '.jpg')}" preload="metadata" class="w-full h-full ${coverFitClass}" muted loop playsinline></video>`
                       : `<img loading="lazy" decoding="async" src="${coverSlot.image}" alt="${escapeHTML(project.title)}" class="w-full h-full ${coverFitClass} group-hover:scale-[1.02] transition-transform duration-500" />`)
                   : `<div onclick="openImageSlotModal('projectSlot', '${project.id}', 0)" class="cursor-pointer w-full h-full">${renderPlaceholderSVG(coverSlot.label, 'Click or drag visual into window')}</div>`
                 }
