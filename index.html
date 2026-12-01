@@ -229,7 +229,7 @@
 </head>
 <body class="bg-slatebg text-crispwhite antialiased selection:bg-limeaccent selection:text-obsidian">
     <div id="bgImgWrap" style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#232526;">
-      <img src="./wave-bg.jpg" alt="" style="width:100%;height:100%;object-fit:cover;opacity:0.55;" />
+      <img loading="lazy" decoding="async" src="./wave-bg.jpg" alt="" style="width:100%;height:100%;object-fit:cover;opacity:0.55;" />
       <div style="position:absolute;inset:0;background:rgba(35,37,38,0.45);"></div>
     </div>
 
@@ -594,8 +594,8 @@
       </button>
     </div>
     <div class="relative max-w-7xl max-h-[88vh] flex flex-col items-center justify-center" onclick="event.stopPropagation()">
-      <img id="lightboxImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Full Artwork Preview" class="max-w-full max-h-[82vh] w-auto h-auto object-contain rounded-xl shadow-card" />
-      <video preload="auto" id="lightboxVideo" controls muted loop autoplay playsinline class="hidden max-w-full max-h-[82vh] rounded-xl shadow-card bg-obsidian"></video>
+      <img loading="lazy" decoding="async" id="lightboxImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Full Artwork Preview" class="max-w-full max-h-[82vh] w-auto h-auto object-contain rounded-xl shadow-card" />
+      <video preload="metadata" id="lightboxVideo" controls muted loop autoplay playsinline class="hidden max-w-full max-h-[82vh] rounded-xl shadow-card bg-obsidian"></video>
       <p id="lightboxCaption" class="mt-3 text-center font-mono text-xs text-lightsilver tracking-wider uppercase"></p>
     </div>
   </div>
@@ -977,7 +977,7 @@
       if (!heroContainer) return;
       if (portfolioState.hero.heroImage) {
         heroContainer.innerHTML = `
-          <img src="${portfolioState.hero.heroImage}" alt="Zheer Samad Portrait / Showreel" class="w-full h-full object-cover object-top" onerror="this.style.display='none'" />
+          <img loading="lazy" decoding="async" src="${portfolioState.hero.heroImage}" alt="Zheer Samad Portrait / Showreel" class="w-full h-full object-cover object-top" onerror="this.style.display='none'" />
           <div onclick="openImageSlotModal('hero', null)" class="cursor-pointer absolute inset-0 bg-obsidian/70 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2">
             <span class="px-4 py-2 rounded-xl bg-limeaccent text-obsidian font-mono text-xs font-semibold uppercase">Change Portrait / Cover</span>
           </div>
@@ -1013,8 +1013,8 @@
                    class="relative aspect-[16/10] w-full ${coverBgClass} border-b hairline overflow-hidden transition-colors flex items-center justify-center">
                 ${coverSlot.image
                   ? (isVideo
-                      ? `<video src="${coverSlot.image}" preload="auto" class="w-full h-full ${coverFitClass}" muted loop autoplay playsinline></video>`
-                      : `<img src="${coverSlot.image}" alt="${escapeHTML(project.title)}" class="w-full h-full ${coverFitClass} group-hover:scale-[1.02] transition-transform duration-500" />`)
+                      ? `<video src="${coverSlot.image}" preload="metadata" class="w-full h-full ${coverFitClass}" muted loop autoplay playsinline></video>`
+                      : `<img loading="lazy" decoding="async" src="${coverSlot.image}" alt="${escapeHTML(project.title)}" class="w-full h-full ${coverFitClass} group-hover:scale-[1.02] transition-transform duration-500" />`)
                   : `<div onclick="openImageSlotModal('projectSlot', '${project.id}', 0)" class="cursor-pointer w-full h-full">${renderPlaceholderSVG(coverSlot.label, 'Click or drag visual into window')}</div>`
                 }
 
@@ -1057,12 +1057,12 @@
                         ${slot.image
                           ? (slotIsVideo
                               ? `<div class="relative w-full h-full flex items-center justify-center bg-obsidian">
-                                   <video src="${slot.image}#t=0.001" preload="auto" class="w-full h-full object-cover pointer-events-none" muted playsinline></video>
+                                   <video src="${slot.image}#t=0.001" preload="metadata" class="w-full h-full object-cover pointer-events-none" muted playsinline></video>
                                    <div class="absolute inset-0 bg-obsidian/30 flex items-center justify-center pointer-events-none">
                                      <span class="w-5 h-5 rounded-full bg-charcoal/90 border hairline-lime flex items-center justify-center text-limeaccent text-[9px] shadow-sm">&#9658;</span>
                                    </div>
                                  </div>`
-                              : `<img src="${slot.image}" alt="${escapeHTML(slot.label)}" class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-300" />`)
+                              : `<img loading="lazy" decoding="async" src="${slot.image}" alt="${escapeHTML(slot.label)}" class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-300" />`)
                           : `<div class="w-full h-full flex flex-col items-center justify-center p-1.5 text-center">
                               <span class="text-limeaccent text-xs font-mono font-bold">+</span>
                               <span class="text-[9px] text-lightsilver leading-tight line-clamp-2">${escapeHTML(slot.label)}</span>
@@ -1206,7 +1206,7 @@
                      ondrop="handleSlotDrop(event, 'projectSlot', '${project.id}', ${sIdx})"
                      class="cursor-pointer group relative w-full ${slot.aspect || 'aspect-[4/5]'} rounded-xl ${modalBgClass} border hairline overflow-hidden transition-colors flex items-center justify-center">
                   ${slot.image
-                    ? `${(typeof slot.image === 'string' && (slot.image.startsWith('data:video/') || /\.(mp4|webm|mov)(\?|$)/i.test(slot.image))) ? `<video preload="auto" src="${slot.image}" controls muted loop autoplay playsinline class="w-full h-full object-cover bg-obsidian"></video>` : `<img src="${slot.image}" alt="${escapeHTML(slot.label)}" class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-300" />`}
+                    ? `${(typeof slot.image === 'string' && (slot.image.startsWith('data:video/') || /\.(mp4|webm|mov)(\?|$)/i.test(slot.image))) ? `<video preload="metadata" src="${slot.image}" controls muted loop autoplay playsinline class="w-full h-full object-cover bg-obsidian"></video>` : `<img loading="lazy" decoding="async" src="${slot.image}" alt="${escapeHTML(slot.label)}" class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-300" />`}
                        <div class="absolute inset-0 bg-obsidian/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                          <span class="px-3.5 py-1.5 rounded-xl bg-limeaccent text-obsidian font-mono text-xs font-semibold uppercase flex items-center gap-1.5 shadow-card">
                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
