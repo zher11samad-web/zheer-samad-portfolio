@@ -253,7 +253,13 @@
       flex-shrink: 0 !important;
       white-space: nowrap !important;
     }
-    header a[href="#top"] > div {
+    header a[href="#top"] > div:first-child {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0 !important;
+    }
+    header a[href="#top"] > div:last-child {
       display: block !important;
       white-space: nowrap !important;
     }
