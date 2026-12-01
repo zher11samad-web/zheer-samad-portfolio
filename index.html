@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="dark"><head>
+  <script>try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i),v=localStorage.getItem(k);if(v&&v.indexOf(".mov")!==-1){localStorage.setItem(k,v.replace(/\.mov/gi,".mp4"));}}}catch(e){}</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zheer Samad — Graphic Designer & 3D Artist | AI Creative Technologist</title>
@@ -594,7 +595,7 @@
     </div>
     <div class="relative max-w-7xl max-h-[88vh] flex flex-col items-center justify-center" onclick="event.stopPropagation()">
       <img id="lightboxImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Full Artwork Preview" class="max-w-full max-h-[82vh] w-auto h-auto object-contain rounded-xl shadow-card" />
-      <video id="lightboxVideo" controls muted loop autoplay playsinline class="hidden max-w-full max-h-[82vh] rounded-xl shadow-card bg-obsidian"></video>
+      <video preload="auto" id="lightboxVideo" controls muted loop autoplay playsinline class="hidden max-w-full max-h-[82vh] rounded-xl shadow-card bg-obsidian"></video>
       <p id="lightboxCaption" class="mt-3 text-center font-mono text-xs text-lightsilver tracking-wider uppercase"></p>
     </div>
   </div>
@@ -1012,7 +1013,7 @@
                    class="relative aspect-[16/10] w-full ${coverBgClass} border-b hairline overflow-hidden transition-colors flex items-center justify-center">
                 ${coverSlot.image
                   ? (isVideo
-                      ? `<video src="${coverSlot.image}" preload="metadata" class="w-full h-full ${coverFitClass}" muted loop autoplay playsinline></video>`
+                      ? `<video src="${coverSlot.image}" preload="auto" class="w-full h-full ${coverFitClass}" muted loop autoplay playsinline></video>`
                       : `<img src="${coverSlot.image}" alt="${escapeHTML(project.title)}" class="w-full h-full ${coverFitClass} group-hover:scale-[1.02] transition-transform duration-500" />`)
                   : `<div onclick="openImageSlotModal('projectSlot', '${project.id}', 0)" class="cursor-pointer w-full h-full">${renderPlaceholderSVG(coverSlot.label, 'Click or drag visual into window')}</div>`
                 }
@@ -1056,7 +1057,7 @@
                         ${slot.image
                           ? (slotIsVideo
                               ? `<div class="relative w-full h-full flex items-center justify-center bg-obsidian">
-                                   <video src="${slot.image}#t=0.001" preload="metadata" class="w-full h-full object-cover pointer-events-none" muted playsinline></video>
+                                   <video src="${slot.image}#t=0.001" preload="auto" class="w-full h-full object-cover pointer-events-none" muted playsinline></video>
                                    <div class="absolute inset-0 bg-obsidian/30 flex items-center justify-center pointer-events-none">
                                      <span class="w-5 h-5 rounded-full bg-charcoal/90 border hairline-lime flex items-center justify-center text-limeaccent text-[9px] shadow-sm">&#9658;</span>
                                    </div>
@@ -1205,7 +1206,7 @@
                      ondrop="handleSlotDrop(event, 'projectSlot', '${project.id}', ${sIdx})"
                      class="cursor-pointer group relative w-full ${slot.aspect || 'aspect-[4/5]'} rounded-xl ${modalBgClass} border hairline overflow-hidden transition-colors flex items-center justify-center">
                   ${slot.image
-                    ? `${(typeof slot.image === 'string' && (slot.image.startsWith('data:video/') || /\.(mp4|webm|mov)(\?|$)/i.test(slot.image))) ? `<video src="${slot.image}" controls muted loop autoplay playsinline class="w-full h-full object-cover bg-obsidian"></video>` : `<img src="${slot.image}" alt="${escapeHTML(slot.label)}" class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-300" />`}
+                    ? `${(typeof slot.image === 'string' && (slot.image.startsWith('data:video/') || /\.(mp4|webm|mov)(\?|$)/i.test(slot.image))) ? `<video preload="auto" src="${slot.image}" controls muted loop autoplay playsinline class="w-full h-full object-cover bg-obsidian"></video>` : `<img src="${slot.image}" alt="${escapeHTML(slot.label)}" class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-300" />`}
                        <div class="absolute inset-0 bg-obsidian/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                          <span class="px-3.5 py-1.5 rounded-xl bg-limeaccent text-obsidian font-mono text-xs font-semibold uppercase flex items-center gap-1.5 shadow-card">
                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
