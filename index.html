@@ -1962,4 +1962,34 @@
       });
     })();
   </script>
+<script id="zheer-modal-scroll-top">
+  (function () {
+    function resetModalToTop() {
+      var selectors = [
+        '[role="dialog"]',
+        '.fixed.inset-0',
+        '#projectModal',
+        '#caseStudyModal',
+        '#workModal'
+      ];
+      selectors.forEach(function (sel) {
+        document.querySelectorAll(sel).forEach(function (el) {
+          el.scrollTop = 0;
+          el.querySelectorAll('*').forEach(function (child) {
+            if (child.scrollTop && child.scrollTop > 0) {
+              child.scrollTop = 0;
+            }
+          });
+        });
+      });
+    }
+
+    document.addEventListener('click', function () {
+      resetModalToTop();
+      requestAnimationFrame(resetModalToTop);
+      setTimeout(resetModalToTop, 40);
+      setTimeout(resetModalToTop, 120);
+    }, true);
+  })();
+</script>
 </body></html>
