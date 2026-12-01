@@ -226,6 +226,42 @@
     body:not(.edit-mode) header > div:first-child { justify-content: center !important; gap: 2.5rem !important; }
     /* /PUBLISHED_SECRET_EDIT */
   </style>
+<style id="zheer-mobile-header">
+  @media (max-width: 767px) {
+    header a[href="#top"] {
+      border: 1px solid rgba(94, 232, 46, 0.48) !important;
+      background-color: rgba(24, 26, 27, 0.65) !important;
+      border-radius: 0.75rem !important;
+      padding: 0.35rem 0.65rem !important;
+      box-shadow: 0 0 18px rgba(94, 232, 46, 0.14) !important;
+      max-width: 100%;
+    }
+    #zheerMobileNavBar {
+      display: flex !important;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding: 0.45rem 1rem 0.55rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      scrollbar-width: none;
+    }
+    #zheerMobileNavBar::-webkit-scrollbar { display: none; }
+    #zheerMobileNavBar a {
+      flex: 0 0 auto;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.65rem;
+      border-radius: 9999px;
+      background: rgba(35, 37, 38, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e5e7eb;
+      white-space: nowrap;
+    }
+  }
+  @media (min-width: 768px) {
+    #zheerMobileNavBar { display: none !important; }
+  }
+</style>
 </head>
 <body class="bg-slatebg text-crispwhite antialiased selection:bg-limeaccent selection:text-obsidian">
     <div id="bgImgWrap" style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#232526;">
@@ -242,7 +278,7 @@
         <div class="w-9 h-9 rounded-lg border hairline-lime bg-obsidian flex items-center justify-center font-serif text-lg font-extrabold text-limeaccent group-hover:bg-limeaccent group-hover:text-obsidian transition-colors">
           ZS
         </div>
-        <div class="hidden sm:block">
+        <div class="block">
           <span class="font-mono text-xs tracking-[0.2em] uppercase text-crispwhite font-semibold block">Zheer Samad</span>
           <span class="text-[10px] text-crispwhite/90 tracking-wider uppercase block">Portfolio &amp; Archive</span>
         </div>
