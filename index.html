@@ -2002,7 +2002,7 @@
       if (slots.length > 0) {
         project.brandSections = slots.map((slot, idx) => ({
           id: 'sec_' + project.id + '_' + idx,
-          title: slot.label || ('Brand Visual ' + String(idx + 1).padStart(2, '0')),
+          title: slot.label || ('Brand Board ' + String(idx + 1).padStart(2, '0')),
           description: '',
           slotIndex: idx
         }));
@@ -2010,7 +2010,7 @@
         project.brandSections = [
           {
             id: 'sec_' + project.id + '_0',
-            title: 'Brand Identity Showcase 01',
+            title: 'Brand Presentation 01',
             description: '',
             slotIndex: -1
           }
@@ -2045,13 +2045,13 @@
       const nextNum = String(project.brandSections.length + 1).padStart(2, '0');
       project.slots.push({
         image: '',
-        label: 'Brand Visual ' + nextNum,
+        label: 'Brand Board ' + nextNum,
         aspect: 'aspect-[16/10]',
         fit: 'contain'
       });
       project.brandSections.push({
         id: 'sec_' + Date.now(),
-        title: 'Brand Visual ' + nextNum,
+        title: 'Brand Board ' + nextNum,
         description: '',
         slotIndex: newSlotIdx
       });
@@ -2069,102 +2069,119 @@
       const content = document.getElementById('caseStudyModalContent');
       if (!content) return;
 
-      const headings = content.querySelectorAll('h3');
-      let flatVisualsWrapper = null;
-      headings.forEach(h => {
-        if (h.textContent && h.textContent.includes('Project Visuals')) {
-          flatVisualsWrapper = h.closest('.space-y-4');
-        }
-      });
-
-      const unifiedBrandHtml = `
-        <div class="pt-2">
-          <!-- Single Unified Brand Showcase Container (One Part) -->
-          <section class="rounded-2xl border hairline bg-charcoal p-5 sm:p-8 space-y-8">
-            <div class="flex flex-wrap items-center justify-between gap-4 border-b hairline pb-5">
-              <div>
-                <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-limeaccent font-semibold block">Complete Brand Showcase</span>
-                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-crispwhite mt-1">Logo &amp; Brand Presentation</h3>
+      // Replace the entire modal inner layout with ONE unified presentation for Logo & Brand
+      content.innerHTML = `
+        <div class="rounded-2xl border hairline bg-charcoal overflow-hidden shadow-card">
+          <!-- Single Unified Presentation Header -->
+          <div class="p-6 sm:p-10 border-b hairline space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div class="space-y-2 max-w-3xl">
+                <p ${isEditMode ? 'contenteditable="true"' : ''}
+                   onblur="updateProjectField('${project.id}', 'role', this.innerText)"
+                   class="font-mono text-xs uppercase tracking-[0.22em] text-limeaccent font-semibold focus:outline-none">
+                  ${escapeHTML(project.role)}
+                </p>
+                <h2 ${isEditMode ? 'contenteditable="true"' : ''}
+                    onblur="updateProjectField('${project.id}', 'title', this.innerText)"
+                    class="font-serif text-3xl sm:text-5xl font-bold text-crispwhite leading-tight focus:outline-none">
+                  ${escapeHTML(project.title)}
+                </h2>
               </div>
+
               ${isEditMode ? `
-                <button onclick="addBrandSection('${project.id}')" class="px-4 py-2 rounded-xl border hairline-lime bg-charcoalelevated hover:bg-limeaccent hover:text-obsidian text-xs font-mono uppercase tracking-wider text-limeaccent font-semibold transition-all">
-                  + Add Brand Visual
+                <button onclick="addBrandSection('${project.id}')"
+                        class="px-4 py-2.5 rounded-xl bg-limeaccent hover:bg-limehover text-obsidian text-xs font-mono uppercase tracking-wider font-bold transition-all shrink-0">
+                  + Add Presentation Slide
                 </button>
               ` : ''}
             </div>
 
-            ${project.brandSections.length === 0 ? `
-              <div class="py-12 text-center space-y-3">
-                <p class="text-sm text-lightsilver">No brand visuals added yet.</p>
-                ${isEditMode ? `<button onclick="addBrandSection('${project.id}')" class="px-4 py-2 rounded-xl bg-limeaccent text-obsidian font-mono text-xs font-semibold">+ Add First Visual</button>` : ''}
-              </div>
-            ` : `
-              <div class="space-y-8">
-                ${project.brandSections.map((sec, secIdx) => {
-                  const sIdx = sec.slotIndex;
-                  const slot = (typeof sIdx === 'number' && project.slots && project.slots[sIdx]) ? project.slots[sIdx] : null;
-                  const imgSrc = slot ? slot.image : '';
-                  const isVideo = typeof imgSrc === 'string' && (imgSrc.startsWith('data:video/') || /\.(mp4|webm|mov)(\?|$)/i.test(imgSrc));
+            ${(project.challenge || isEditMode) ? `
+              <p ${isEditMode ? 'contenteditable="true"' : ''}
+                 onblur="updateProjectField('${project.id}', 'challenge', this.innerText)"
+                 class="text-sm sm:text-base text-lightsilver leading-relaxed max-w-4xl focus:outline-none">
+                ${escapeHTML(project.challenge)}
+              </p>
+            ` : ''}
 
-                  return `
-                    <div class="space-y-3 ${secIdx > 0 ? 'pt-6 border-t hairline' : ''}">
-                      <div class="flex flex-wrap items-center justify-between gap-3">
-                        <div class="space-y-1">
-                          <h4 ${isEditMode ? 'contenteditable="true"' : ''}
-                              onblur="updateBrandSectionField('${project.id}', ${secIdx}, 'title', this.innerText)"
-                              class="font-mono text-xs uppercase tracking-[0.18em] text-limeaccent font-semibold focus:outline-none">
+            <!-- Unified Deliverables / Tools Strip -->
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              ${(project.tools || []).map((tool, tIdx) => `
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-charcoalelevated border hairline text-xs text-crispwhite">
+                  <span>${escapeHTML(tool)}</span>
+                  ${isEditMode ? `<button onclick="removeProjectTool('${project.id}', ${tIdx})" class="text-red-400 hover:text-red-300 font-bold">&times;</button>` : ''}
+                </span>
+              `).join('')}
+              ${isEditMode ? `
+                <div class="inline-flex items-center gap-1.5">
+                  <input type="text" id="newToolInput" placeholder="Add tag..." class="w-32 px-2.5 py-1 rounded-lg bg-charcoalelevated border hairline text-xs text-crispwhite focus:outline-none focus:border-limeaccent" />
+                  <button onclick="addProjectTool('${project.id}')" class="px-2.5 py-1 rounded-lg bg-limeaccent text-obsidian font-mono text-xs font-semibold">+ Add</button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- One Single Continuous Scrollable Presentation Stream -->
+          ${project.brandSections.length === 0 ? `
+            <div class="p-12 text-center space-y-3">
+              <p class="text-sm text-lightsilver">No presentation visuals added yet.</p>
+              ${isEditMode ? `<button onclick="addBrandSection('${project.id}')" class="px-4 py-2 rounded-xl bg-limeaccent text-obsidian font-mono text-xs font-semibold">+ Add First Slide</button>` : ''}
+            </div>
+          ` : `
+            <div class="w-full flex flex-col bg-obsidian">
+              ${project.brandSections.map((sec, secIdx) => {
+                const sIdx = sec.slotIndex;
+                const slot = (typeof sIdx === 'number' && project.slots && project.slots[sIdx]) ? project.slots[sIdx] : null;
+                const imgSrc = slot ? slot.image : '';
+                const isVideo = typeof imgSrc === 'string' && (imgSrc.startsWith('data:video/') || /\.(mp4|webm|mov)(\?|$)/i.test(imgSrc));
+
+                return `
+                  <div class="w-full flex flex-col ${isEditMode ? 'border-b border-dashed border-limeaccent/40' : ''}">
+                    ${isEditMode ? `
+                      <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 bg-charcoalelevated border-b hairline">
+                        <div class="flex items-center gap-2.5">
+                          <span class="px-2 py-0.5 rounded bg-limeaccent/15 text-limeaccent font-mono text-[11px] font-bold">
+                            #${String(secIdx + 1).padStart(2, '0')}
+                          </span>
+                          <span contenteditable="true"
+                                onblur="updateBrandSectionField('${project.id}', ${secIdx}, 'title', this.innerText)"
+                                class="font-mono text-xs text-crispwhite font-semibold focus:outline-none">
                             ${escapeHTML(sec.title)}
-                          </h4>
-                          ${(sec.description || isEditMode) ? `
-                            <p ${isEditMode ? 'contenteditable="true"' : ''}
-                               onblur="updateBrandSectionField('${project.id}', ${secIdx}, 'description', this.innerText)"
-                               class="text-sm text-lightsilver leading-relaxed focus:outline-none">
-                              ${escapeHTML(sec.description || (isEditMode ? 'Click to add note (optional)...' : ''))}
-                            </p>
-                          ` : ''}
+                          </span>
                         </div>
-
-                        ${isEditMode ? `
-                          <div class="flex items-center gap-2">
-                            ${slot ? `
-                              <label class="cursor-pointer px-3 py-1.5 rounded-lg border hairline bg-charcoalelevated hover:border-limeaccent text-[11px] font-mono text-limeaccent font-medium">
-                                Upload Image
-                                <input type="file" accept="image/*,video/*" class="hidden" onchange="handleSlotFileUpload(event, 'projectSlot', '${project.id}', ${sIdx})" />
-                              </label>
-                            ` : ''}
-                            <button onclick="deleteBrandSection('${project.id}', ${secIdx})"
-                                    class="px-3 py-1.5 rounded-lg border border-red-500/40 bg-red-500/10 hover:bg-red-500/20 text-[11px] font-mono text-red-300 font-medium">
-                              Delete
-                            </button>
-                          </div>
-                        ` : ''}
+                        <div class="flex items-center gap-2">
+                          ${slot ? `
+                            <label class="cursor-pointer px-3 py-1.5 rounded-lg border hairline-lime bg-charcoal hover:bg-limeaccent hover:text-obsidian text-[11px] font-mono text-limeaccent font-semibold transition-all">
+                              Upload / Replace
+                              <input type="file" accept="image/*,video/*" class="hidden" onchange="handleSlotFileUpload(event, 'projectSlot', '${project.id}', ${sIdx})" />
+                            </label>
+                          ` : ''}
+                          <button onclick="deleteBrandSection('${project.id}', ${secIdx})"
+                                  class="px-3 py-1.5 rounded-lg border border-red-500/40 bg-red-500/15 hover:bg-red-500/30 text-[11px] font-mono text-red-300 font-semibold transition-all">
+                            Delete
+                          </button>
+                        </div>
                       </div>
+                    ` : ''}
 
-                      <div ${slot ? `onclick="openLightbox('${imgSrc}', '${escapeHTML(sec.title)}')" ondragover="handleSlotDragOver(event)" ondragleave="handleSlotDragLeave(event)" ondrop="handleSlotDrop(event, 'projectSlot', '${project.id}', ${sIdx})"` : ''}
-                           class="cursor-pointer group relative w-full rounded-xl bg-obsidian/90 border hairline overflow-hidden flex items-center justify-center">
-                        ${imgSrc
-                          ? (isVideo
-                              ? `<video webkit-playsinline preload="metadata" src="${imgSrc}" class="w-full h-auto block" muted loop playsinline autoplay></video>`
-                              : `<img src="${imgSrc}" alt="${escapeHTML(sec.title)}" class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.01]" />`)
-                          : `<div class="w-full py-16 px-4 text-center space-y-1">
-                               <span class="font-mono text-xs uppercase tracking-wider text-lightsilver block">Empty Visual Slot</span>
-                               <span class="text-[11px] text-lightsilver/70 block">${isEditMode ? 'Drop an image here or click Upload Image above' : 'No visual uploaded'}</span>
-                             </div>`}
-                      </div>
+                    <div ${slot ? `onclick="openLightbox('${imgSrc}', '${escapeHTML(sec.title)}')" ondragover="handleSlotDragOver(event)" ondragleave="handleSlotDragLeave(event)" ondrop="handleSlotDrop(event, 'projectSlot', '${project.id}', ${sIdx})"` : ''}
+                         class="cursor-pointer group relative w-full bg-obsidian flex items-center justify-center">
+                      ${imgSrc
+                        ? (isVideo
+                            ? `<video webkit-playsinline preload="metadata" src="${imgSrc}" class="w-full h-auto block" muted loop playsinline autoplay></video>`
+                            : `<img src="${imgSrc}" alt="${escapeHTML(sec.title)}" class="w-full h-auto block select-none" />`)
+                        : `<div class="w-full py-20 px-6 text-center bg-charcoal/40 space-y-1">
+                             <span class="font-mono text-xs uppercase tracking-wider text-limeaccent block">${escapeHTML(sec.title)}</span>
+                             <span class="text-xs text-lightsilver block">${isEditMode ? 'Drop your brand presentation board here or click Upload / Replace above' : 'Presentation slide'}</span>
+                           </div>`}
                     </div>
-                  `;
-                }).join('')}
-              </div>
-            `}
-          </section>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
         </div>
       `;
-
-      if (flatVisualsWrapper) {
-        flatVisualsWrapper.outerHTML = unifiedBrandHtml;
-      } else {
-        content.insertAdjacentHTML('beforeend', unifiedBrandHtml);
-      }
     };
   })();
 </script>
