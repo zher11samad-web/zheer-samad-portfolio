@@ -754,35 +754,49 @@
           id: 'win-logo-brand',
           title: 'Logo & Brand',
           category: 'Logo & Brand',
-          role: '',
-          clientYear: '',
-          challenge: '',
-          solution: '',
-          tools: [],
-          slots: [
-            { label: 'Logo & Brand — Main Visual', image: '', aspect: 'aspect-[16/10]' },
-            { label: 'Identity Frame 02', image: '', aspect: 'aspect-[4/3]' },
-            { label: 'Identity Frame 03', image: '', aspect: 'aspect-[4/3]' },
-            { label: 'Identity Frame 04', image: '', aspect: 'aspect-[4/3]' }
-          ]
-        },
-        {
-          id: 'win-logo-brand-penta',
-          title: 'Penta — Logo & Brand',
-          category: 'Logo & Brand',
           role: 'Brand Identity & Logo Designer',
-          clientYear: 'Penta • 2026',
-          challenge: 'Logo book and brand identity system for Penta, built around a 360° Business Transformation mark where four dots—Research, Strategy, Branding, and Marketing—connect into one circle of Growth.',
-          solution: 'Developed the full Penta logo lockup, custom geometric wordmark, symbol meaning framework, and light/dark brand applications.',
-          tools: ['Logo Design', 'Brand Guidelines', 'Adobe Illustrator', 'Visual Identity'],
+          clientYear: 'Playtrix & Penta • 2026',
+          challenge: 'Comprehensive brand guidelines and logo books built around geometric precision, clear brand architecture, and cohesive light/dark visual systems.',
+          solution: 'Developed full brand identity systems including primary lockups, custom wordmarks, symbol meaning frameworks, typography, color palettes, and real-world applications.',
+          tools: ['Brand Guidelines', 'Logo Design', 'Visual Identity', 'Adobe Illustrator'],
           brandMedia: {
-            url: './all%20works/logos%20and%20brand/penta/penta%20logo%20book.pdf',
-            name: 'penta logo book.pdf',
+            url: './all%20works/logos%20and%20brand/playtrix/test%20brand%201.pdf',
+            name: 'test brand 1.pdf',
             type: 'pdf'
           },
+          brandBooks: [
+            {
+              id: 'playtrix',
+              title: 'Playtrix — Brand Guidelines',
+              role: 'Brand Identity & Logo Designer',
+              clientYear: 'Playtrix • 2026',
+              description: 'Complete brand identity guidelines for Playtrix covering logo construction, clear space, color palette, typography, and brand applications.',
+              tools: ['Brand Guidelines', 'Logo Design', 'Visual Identity'],
+              coverImage: './all%20works/logos%20and%20brand/playtrix/test-brand-1-cover.jpg',
+              media: {
+                url: './all%20works/logos%20and%20brand/playtrix/test%20brand%201.pdf',
+                name: 'test brand 1.pdf',
+                type: 'pdf'
+              }
+            },
+            {
+              id: 'penta',
+              title: 'Penta — Logo Book',
+              role: 'Brand Identity & Logo Designer',
+              clientYear: 'Penta • 2026',
+              description: 'Logo book and brand identity system for Penta, built around a 360° Business Transformation mark where four dots—Research, Strategy, Branding, and Marketing—connect into one circle of Growth.',
+              tools: ['Logo Design', 'Brand Guidelines', 'Adobe Illustrator', 'Visual Identity'],
+              coverImage: './all%20works/logos%20and%20brand/penta/penta-logo-book-cover.jpg',
+              media: {
+                url: './all%20works/logos%20and%20brand/penta/penta%20logo%20book.pdf',
+                name: 'penta logo book.pdf',
+                type: 'pdf'
+              }
+            }
+          ],
           slots: [
-            { label: 'Penta — Logo Book Cover', image: './all%20works/logos%20and%20brand/penta/penta-logo-book-cover.jpg', aspect: 'aspect-[16/10]', fit: 'cover' },
-            { label: 'Identity Frame 02', image: '', aspect: 'aspect-[4/3]' },
+            { label: 'Playtrix — Brand Guidelines', image: './all%20works/logos%20and%20brand/playtrix/test-brand-1-cover.jpg', aspect: 'aspect-[16/10]', fit: 'cover' },
+            { label: 'Penta — Logo Book Cover', image: './all%20works/logos%20and%20brand/penta/penta-logo-book-cover.jpg', aspect: 'aspect-[4/3]', fit: 'cover' },
             { label: 'Identity Frame 03', image: '', aspect: 'aspect-[4/3]' },
             { label: 'Identity Frame 04', image: '', aspect: 'aspect-[4/3]' }
           ]
@@ -931,11 +945,12 @@
             }
           }
           if (!target.projects) return;
+          target.projects = target.projects.filter(p => p.id !== 'win-logo-brand-penta');
           for (let i = 0; i < DEFAULT_STATE.projects.length; i++) {
             const defProj = DEFAULT_STATE.projects[i];
             const cur = target.projects.find(p => p.id === defProj.id);
             if (cur) {
-              if (defProj.id === 'win-automotive' || defProj.id === 'win-social-media' || !cur.slots || cur.slots.length < defProj.slots.length || !cur.slots[0].image) {
+              if (defProj.id === 'win-automotive' || defProj.id === 'win-social-media' || defProj.id === 'win-logo-brand' || !cur.slots || cur.slots.length < defProj.slots.length || !cur.slots[0].image) {
                 Object.assign(cur, JSON.parse(JSON.stringify(defProj)));
               }
             } else {
@@ -1121,6 +1136,26 @@
                   ` : ''}
                 </div>
 
+                ${Array.isArray(project.brandBooks) && project.brandBooks.length > 0 ? `
+                  <div class="grid grid-cols-2 gap-2 pt-1">
+                    ${project.brandBooks.map((book, bIdx) => `
+                      <button type="button"
+                              onclick="openCaseStudyModal('${project.id}', '${escapeHTML(book.id)}')"
+                              class="group/book text-left rounded-xl border hairline bg-charcoalelevated/80 hover:border-limeaccent p-1.5 transition-all flex items-center gap-2 overflow-hidden">
+                        <div class="w-12 h-9 rounded-lg overflow-hidden bg-obsidian shrink-0 border hairline">
+                          ${book.coverImage
+                            ? `<img loading="lazy" decoding="async" src="${book.coverImage}" alt="${escapeHTML(book.title)}" class="w-full h-full object-cover group-hover/book:scale-105 transition-transform duration-300" />`
+                            : `<div class="w-full h-full flex items-center justify-center text-[10px] font-mono text-limeaccent">PDF</div>`}
+                        </div>
+                        <div class="min-w-0 flex-1">
+                          <span class="block text-[9px] font-mono uppercase tracking-wider text-limeaccent font-semibold">0${bIdx + 1} / Brand Book</span>
+                          <span class="block text-[11px] font-medium text-crispwhite truncate group-hover/book:text-limeaccent transition-colors">${escapeHTML(book.title)}</span>
+                        </div>
+                      </button>
+                    `).join('')}
+                  </div>
+                ` : ''}
+
                 <div class="grid grid-cols-3 gap-2 pt-1">
                   ${project.slots.slice(1, 4).map((slot, idx) => {
                     const realIndex = idx + 1;
@@ -1156,7 +1191,7 @@
             </div>
 
             <div class="px-5 py-3.5 border-t hairline bg-charcoalelevated/70 flex items-center justify-between">
-              <span class="text-xs font-mono text-lightsilver">${(project.brandMedia && project.brandMedia.type === 'pdf' && !project.slots.slice(1).some(s => s.image)) ? 'Brand Guide PDF' : `${project.slots.filter(s => s.image).length || project.slots.length} Visuals`}</span>
+              <span class="text-xs font-mono text-lightsilver">${(Array.isArray(project.brandBooks) && project.brandBooks.length > 0) ? `${project.brandBooks.length} Brand Books • PDF` : ((project.brandMedia && project.brandMedia.type === 'pdf' && !project.slots.slice(1).some(s => s.image)) ? 'Brand Guide PDF' : `${project.slots.filter(s => s.image).length || project.slots.length} Visuals`)}</span>
               <button onclick="openCaseStudyModal('${project.id}')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border hairline-lime bg-limeaccent/10 hover:bg-limeaccent hover:text-obsidian text-limeaccent text-xs font-mono uppercase tracking-wider font-semibold transition-all shadow-sm focus-visible:ring-2 focus-visible:ring-limeaccent">
                 <span>View More</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
@@ -2023,66 +2058,19 @@
 </script>
 <script id="zheer-brand-sections">
   (function () {
-    window.handleBrandMediaUpload = function (file, projectId) {
-      if (!file) return;
-      const project = portfolioState.projects.find(p => p.id === projectId);
-      if (!project) return;
-
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const dataUrl = e.target.result;
-        const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
-        project.brandMedia = {
-          url: dataUrl,
-          name: file.name,
-          type: isPdf ? 'pdf' : (file.type && file.type.startsWith('video/') ? 'video' : 'image')
-        };
-        // Keep cover thumbnail synced if image
-        if (!isPdf && project.brandMedia.type === 'image') {
-          if (!Array.isArray(project.slots) || project.slots.length === 0) {
-            project.slots = [{ image: dataUrl, label: project.title, aspect: 'aspect-[16/10]', fit: 'contain' }];
-          } else {
-            project.slots[0].image = dataUrl;
-          }
-        }
-        if (typeof savePortfolioState === 'function') savePortfolioState();
-        openCaseStudyModal(projectId);
-      };
-      reader.readAsDataURL(file);
-    };
-
-    window.handleBrandMediaInput = function (event, projectId) {
-      const file = event.target.files && event.target.files[0];
-      if (file) handleBrandMediaUpload(file, projectId);
-    };
-
-    window.handleBrandMediaDrop = function (event, projectId) {
-      event.preventDefault();
-      event.stopPropagation();
-      const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
-      if (file) handleBrandMediaUpload(file, projectId);
-    };
-
-    window.deleteBrandMedia = function (projectId) {
-      const project = portfolioState.projects.find(p => p.id === projectId);
-      if (!project) return;
-      delete project.brandMedia;
-      delete project.brandGuideUrl;
-      delete project.brandGuideName;
-      if (Array.isArray(project.slots)) {
-        project.slots = project.slots.map(s => ({ ...s, image: '' }));
+    function persistAllStorage() {
+      if (typeof window.savePortfolioState === 'function') {
+        try { window.savePortfolioState(); } catch (e) {}
       }
-      if (typeof savePortfolioState === 'function') savePortfolioState();
-      openCaseStudyModal(projectId);
-    };
+      if (typeof savePortfolioToStorage === 'function') {
+        try { savePortfolioToStorage(false); } catch (e) {}
+      }
+    }
 
-    const origOpenModal = window.openCaseStudyModal;
-    window.openCaseStudyModal = function (projectId) {
-      origOpenModal(projectId);
-      const project = portfolioState.projects.find(p => p.id === projectId);
-      if (!project || project.category !== 'Logo & Brand') return;
-
-      // Migrate any existing single uploaded image/PDF automatically
+    function getBrandBooks(project) {
+      if (Array.isArray(project.brandBooks) && project.brandBooks.length > 0) {
+        return project.brandBooks;
+      }
       let media = project.brandMedia || null;
       if (!media && project.brandGuideUrl) {
         media = {
@@ -2102,86 +2090,265 @@
           };
         }
       }
+      return [{
+        id: 'primary',
+        title: project.title,
+        role: project.role,
+        clientYear: project.clientYear,
+        description: project.challenge || project.solution || '',
+        tools: project.tools || [],
+        coverImage: (project.slots && project.slots[0] && project.slots[0].image) || '',
+        media
+      }];
+    }
+
+    window.handleBrandMediaUpload = function (file, projectId, bookId) {
+      if (!file) return;
+      const project = portfolioState.projects.find(p => p.id === projectId);
+      if (!project) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const dataUrl = e.target.result;
+        const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+        const mediaObj = {
+          url: dataUrl,
+          name: file.name,
+          type: isPdf ? 'pdf' : (file.type && file.type.startsWith('video/') ? 'video' : 'image')
+        };
+
+        if (Array.isArray(project.brandBooks) && bookId) {
+          const book = project.brandBooks.find(b => b.id === bookId);
+          if (book) {
+            book.media = mediaObj;
+            if (!isPdf && mediaObj.type === 'image') {
+              book.coverImage = dataUrl;
+            }
+          }
+          if (bookId === 'playtrix' || project.brandBooks[0]?.id === bookId) {
+            project.brandMedia = mediaObj;
+          }
+        } else {
+          project.brandMedia = mediaObj;
+          if (!isPdf && mediaObj.type === 'image') {
+            if (!Array.isArray(project.slots) || project.slots.length === 0) {
+              project.slots = [{ image: dataUrl, label: project.title, aspect: 'aspect-[16/10]', fit: 'contain' }];
+            } else {
+              project.slots[0].image = dataUrl;
+            }
+          }
+        }
+
+        persistAllStorage();
+        openCaseStudyModal(projectId);
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.handleBrandMediaInput = function (event, projectId, bookId) {
+      const file = event.target.files && event.target.files[0];
+      if (file) handleBrandMediaUpload(file, projectId, bookId);
+    };
+
+    window.handleBrandMediaDrop = function (event, projectId, bookId) {
+      event.preventDefault();
+      event.stopPropagation();
+      const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+      if (file) handleBrandMediaUpload(file, projectId, bookId);
+    };
+
+    window.deleteBrandMedia = function (projectId, bookId) {
+      const project = portfolioState.projects.find(p => p.id === projectId);
+      if (!project) return;
+      if (Array.isArray(project.brandBooks) && bookId) {
+        const book = project.brandBooks.find(b => b.id === bookId);
+        if (book) book.media = null;
+        if (bookId === 'playtrix' || project.brandBooks[0]?.id === bookId) {
+          delete project.brandMedia;
+        }
+      } else {
+        delete project.brandMedia;
+        delete project.brandGuideUrl;
+        delete project.brandGuideName;
+        if (Array.isArray(project.slots)) {
+          project.slots = project.slots.map(s => ({ ...s, image: '' }));
+        }
+      }
+      persistAllStorage();
+      openCaseStudyModal(projectId);
+    };
+
+    window.updateBrandBookField = function (projectId, bookId, field, value) {
+      const project = portfolioState.projects.find(p => p.id === projectId);
+      if (!project || !Array.isArray(project.brandBooks)) return;
+      const book = project.brandBooks.find(b => b.id === bookId);
+      if (book) {
+        book[field] = value.trim();
+        persistAllStorage();
+      }
+    };
+
+    const origCloseModal = window.closeCaseStudyModal;
+    window.closeCaseStudyModal = function () {
+      window._activeBrandBookId = 'all';
+      if (typeof origCloseModal === 'function') origCloseModal();
+    };
+
+    const origOpenModal = window.openCaseStudyModal;
+    window.openCaseStudyModal = function (projectId, activeBookId) {
+      const isSameProject = activeModalProjectId === projectId;
+      if (activeBookId !== undefined) {
+        window._activeBrandBookId = activeBookId;
+      } else if (!isSameProject) {
+        window._activeBrandBookId = 'all';
+      }
+      const selectedBookId = window._activeBrandBookId || 'all';
+
+      origOpenModal(projectId);
+      const project = portfolioState.projects.find(p => p.id === projectId);
+      if (!project || project.category !== 'Logo & Brand') return;
+
+      const books = getBrandBooks(project);
+      const visibleBooks = selectedBookId === 'all'
+        ? books
+        : books.filter(b => b.id === selectedBookId);
+      const booksToRender = visibleBooks.length > 0 ? visibleBooks : books;
 
       const content = document.getElementById('caseStudyModalContent');
       if (!content) return;
 
-      content.innerHTML = `
-        <div class="rounded-2xl border hairline bg-charcoal overflow-hidden shadow-card">
-          <!-- ONE Single Unified Header -->
-          <div class="p-6 sm:p-10 border-b hairline space-y-4">
-            <div class="flex flex-wrap items-start justify-between gap-4">
-              <div class="space-y-2 max-w-3xl">
-                <p ${isEditMode ? 'contenteditable="true"' : ''}
-                   onblur="updateProjectField('${project.id}', 'role', this.innerText)"
-                   class="font-mono text-xs uppercase tracking-[0.22em] text-limeaccent font-semibold focus:outline-none">
-                  ${escapeHTML(project.role)}
-                </p>
-                <h2 ${isEditMode ? 'contenteditable="true"' : ''}
-                    onblur="updateProjectField('${project.id}', 'title', this.innerText)"
-                    class="font-serif text-3xl sm:text-5xl font-bold text-crispwhite leading-tight focus:outline-none">
-                  ${escapeHTML(project.title)}
-                </h2>
+      const renderBookCard = (book) => {
+        const media = book.media || null;
+        const bookIdxLabel = String(books.findIndex(b => b.id === book.id) + 1).padStart(2, '0');
+        const hasMultiple = books.length > 1;
+
+        return `
+          <div class="rounded-2xl border hairline bg-charcoal overflow-hidden shadow-card">
+            <div class="p-6 sm:p-10 border-b hairline space-y-4">
+              <div class="flex flex-wrap items-start justify-between gap-4">
+                <div class="space-y-2 max-w-3xl">
+                  <div class="flex flex-wrap items-center gap-2">
+                    ${hasMultiple ? `<span class="px-2.5 py-0.5 rounded-md bg-limeaccent/15 border hairline-lime font-mono text-[11px] uppercase tracking-wider text-limeaccent font-semibold">${bookIdxLabel} / Brand Book</span>` : ''}
+                    <p ${isEditMode ? 'contenteditable="true"' : ''}
+                       onblur="${hasMultiple ? `updateBrandBookField('${project.id}', '${escapeHTML(book.id)}', 'clientYear', this.innerText)` : `updateProjectField('${project.id}', 'role', this.innerText)`}"
+                       class="font-mono text-xs uppercase tracking-[0.22em] text-limeaccent font-semibold focus:outline-none">
+                      ${escapeHTML(hasMultiple ? (book.clientYear || book.role || project.role) : (project.role || book.role))}
+                    </p>
+                  </div>
+                  <h2 ${isEditMode ? 'contenteditable="true"' : ''}
+                      onblur="${hasMultiple ? `updateBrandBookField('${project.id}', '${escapeHTML(book.id)}', 'title', this.innerText)` : `updateProjectField('${project.id}', 'title', this.innerText)`}"
+                      class="font-serif text-3xl sm:text-5xl font-bold text-crispwhite leading-tight focus:outline-none">
+                    ${escapeHTML(book.title)}
+                  </h2>
+                </div>
+
+                ${isEditMode ? `
+                  <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-limeaccent hover:bg-limehover text-obsidian text-xs font-mono uppercase tracking-wider font-bold transition-all">
+                      ${media ? 'Replace PDF / Image' : '+ Upload PDF / Image'}
+                      <input type="file" accept=".pdf,image/*,video/*" class="hidden" onchange="handleBrandMediaInput(event, '${project.id}', '${hasMultiple ? escapeHTML(book.id) : ''}')" />
+                    </label>
+                    <button type="button"
+                            onclick="promptBrandMediaUrl('${project.id}', '${hasMultiple ? escapeHTML(book.id) : ''}')"
+                            class="px-3.5 py-2.5 rounded-xl border hairline bg-charcoalelevated hover:border-limeaccent text-xs font-mono uppercase tracking-wider text-crispwhite font-semibold transition-all">
+                      Paste PDF URL
+                    </button>
+                    ${media ? `
+                      <button onclick="deleteBrandMedia('${project.id}', '${hasMultiple ? escapeHTML(book.id) : ''}')"
+                              class="px-3.5 py-2.5 rounded-xl border border-red-500/40 bg-red-500/15 hover:bg-red-500/30 text-xs font-mono text-red-300 font-semibold transition-all">
+                        Delete
+                      </button>
+                    ` : ''}
+                  </div>
+                ` : ''}
               </div>
 
-              ${isEditMode ? `
-                <div class="flex flex-wrap items-center gap-2 shrink-0">
-                  <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-limeaccent hover:bg-limehover text-obsidian text-xs font-mono uppercase tracking-wider font-bold transition-all">
-                    ${media ? 'Replace PDF / Image' : '+ Upload PDF / Image'}
-                    <input type="file" accept=".pdf,image/*,video/*" class="hidden" onchange="handleBrandMediaInput(event, '${project.id}')" />
-                  </label>
-                  ${media ? `
-                    <button onclick="deleteBrandMedia('${project.id}')"
-                            class="px-3.5 py-2.5 rounded-xl border border-red-500/40 bg-red-500/15 hover:bg-red-500/30 text-xs font-mono text-red-300 font-semibold transition-all">
-                      Delete
-                    </button>
-                  ` : ''}
-                </div>
-              ` : ''}
+              <p ${isEditMode ? 'contenteditable="true"' : ''}
+                 onblur="${hasMultiple ? `updateBrandBookField('${project.id}', '${escapeHTML(book.id)}', 'description', this.innerText)` : `updateProjectField('${project.id}', 'challenge', this.innerText)`}"
+                 class="text-sm sm:text-base text-lightsilver leading-relaxed max-w-4xl focus:outline-none">
+                ${escapeHTML(book.description || '')}
+              </p>
+
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                ${(book.tools || []).map((tool, tIdx) => `
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-charcoalelevated border hairline text-xs text-crispwhite">
+                    <span>${escapeHTML(tool)}</span>
+                    ${(!hasMultiple && isEditMode) ? `<button onclick="removeProjectTool('${project.id}', ${tIdx})" class="text-red-400 hover:text-red-300 font-bold">&times;</button>` : ''}
+                  </span>
+                `).join('')}
+                ${(!hasMultiple && isEditMode) ? `
+                  <div class="inline-flex items-center gap-1.5">
+                    <input type="text" id="newToolInput" placeholder="Add tag..." class="w-32 px-2.5 py-1 rounded-lg bg-charcoalelevated border hairline text-xs text-crispwhite focus:outline-none focus:border-limeaccent" />
+                    <button onclick="addProjectTool('${project.id}')" class="px-2.5 py-1 rounded-lg bg-limeaccent text-obsidian font-mono text-xs font-semibold">+ Add</button>
+                  </div>
+                ` : ''}
+              </div>
             </div>
 
-            <p ${isEditMode ? 'contenteditable="true"' : ''}
-               onblur="updateProjectField('${project.id}', 'challenge', this.innerText)"
-               class="text-sm sm:text-base text-lightsilver leading-relaxed max-w-4xl focus:outline-none">
-              ${escapeHTML(project.challenge || project.solution || '')}
-            </p>
-
-            <div class="flex flex-wrap items-center gap-2 pt-1">
-              ${(project.tools || []).map((tool, tIdx) => `
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-charcoalelevated border hairline text-xs text-crispwhite">
-                  <span>${escapeHTML(tool)}</span>
-                  ${isEditMode ? `<button onclick="removeProjectTool('${project.id}', ${tIdx})" class="text-red-400 hover:text-red-300 font-bold">&times;</button>` : ''}
-                </span>
-              `).join('')}
-              ${isEditMode ? `
-                <div class="inline-flex items-center gap-1.5">
-                  <input type="text" id="newToolInput" placeholder="Add tag..." class="w-32 px-2.5 py-1 rounded-lg bg-charcoalelevated border hairline text-xs text-crispwhite focus:outline-none focus:border-limeaccent" />
-                  <button onclick="addProjectTool('${project.id}')" class="px-2.5 py-1 rounded-lg bg-limeaccent text-obsidian font-mono text-xs font-semibold">+ Add</button>
-                </div>
-              ` : ''}
+            <div ondragover="event.preventDefault()"
+                 ondrop="handleBrandMediaDrop(event, '${project.id}', '${hasMultiple ? escapeHTML(book.id) : ''}')"
+                 class="w-full bg-obsidian flex items-center justify-center">
+              ${media && media.url
+                ? (media.type === 'pdf'
+                    ? `<iframe src="${media.url}#toolbar=0&navpanes=0&view=FitH" class="w-full h-[82vh] border-0 bg-obsidian" title="${escapeHTML(book.title)}"></iframe>`
+                    : (media.type === 'video'
+                        ? `<video webkit-playsinline preload="metadata" src="${media.url}" class="w-full h-auto block" muted loop playsinline autoplay></video>`
+                        : `<img onclick="openLightbox('${media.url}', '${escapeHTML(book.title)}')" src="${media.url}" alt="${escapeHTML(book.title)}" class="cursor-pointer w-full h-auto block select-none" />`))
+                : `<div class="w-full min-h-[280px] flex flex-col items-center justify-center p-10 text-center space-y-3">
+                     ${isEditMode ? `
+                       <label class="cursor-pointer px-5 py-3 rounded-xl bg-limeaccent hover:bg-limehover text-obsidian font-mono text-xs font-bold uppercase tracking-wider transition-all">
+                         + Upload Brand PDF or Image
+                         <input type="file" accept=".pdf,image/*,video/*" class="hidden" onchange="handleBrandMediaInput(event, '${project.id}', '${hasMultiple ? escapeHTML(book.id) : ''}')" />
+                       </label>
+                       <span class="font-mono text-xs text-lightsilver/70">Or drag &amp; drop your Brand Guide PDF / Image anywhere here</span>
+                     ` : ''}
+                   </div>`}
             </div>
           </div>
+        `;
+      };
 
-          <!-- ONE Single PDF / Image Presentation Canvas (No Slides!) -->
-          <div ondragover="event.preventDefault()"
-               ondrop="handleBrandMediaDrop(event, '${project.id}')"
-               class="w-full bg-obsidian flex items-center justify-center">
-            ${media && media.url
-              ? (media.type === 'pdf'
-                  ? `<iframe src="${media.url}#toolbar=0&navpanes=0&view=FitH" class="w-full h-[82vh] border-0 bg-obsidian" title="${escapeHTML(project.title)} Brand Guide"></iframe>`
-                  : (media.type === 'video'
-                      ? `<video webkit-playsinline preload="metadata" src="${media.url}" class="w-full h-auto block" muted loop playsinline autoplay></video>`
-                      : `<img onclick="openLightbox('${media.url}', '${escapeHTML(project.title)}')" src="${media.url}" alt="${escapeHTML(project.title)}" class="cursor-pointer w-full h-auto block select-none" />`))
-              : `<div class="w-full min-h-[280px] flex flex-col items-center justify-center p-10 text-center space-y-3">
-                   ${isEditMode ? `
-                     <label class="cursor-pointer px-5 py-3 rounded-xl bg-limeaccent hover:bg-limehover text-obsidian font-mono text-xs font-bold uppercase tracking-wider transition-all">
-                       + Upload Brand PDF or Image
-                       <input type="file" accept=".pdf,image/*,video/*" class="hidden" onchange="handleBrandMediaInput(event, '${project.id}')" />
-                     </label>
-                     <span class="font-mono text-xs text-lightsilver/70">Or drag &amp; drop your Brand Guide PDF / Image anywhere here</span>
-                   ` : ''}
-                 </div>`}
+      const switcherHtml = books.length > 1 ? `
+        <div class="rounded-2xl border hairline bg-charcoal p-5 sm:p-7 space-y-4 shadow-card">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-limeaccent font-semibold block">Brand Books &amp; Identity Systems</span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-crispwhite mt-1">${escapeHTML(project.title)} — ${books.length} Brand Books</h2>
+            </div>
+            <button type="button"
+                    onclick="openCaseStudyModal('${project.id}', 'all')"
+                    class="px-3.5 py-2 rounded-xl border text-xs font-mono uppercase tracking-wider font-semibold transition-all ${selectedBookId === 'all' ? 'border-limeaccent bg-limeaccent text-obsidian' : 'hairline bg-charcoalelevated text-lightsilver hover:text-crispwhite hover:border-limeaccent'}">
+              All Brand Books (${books.length})
+            </button>
           </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${books.map((book, idx) => {
+              const isActive = selectedBookId === book.id;
+              return `
+                <button type="button"
+                        onclick="openCaseStudyModal('${project.id}', '${escapeHTML(book.id)}')"
+                        class="text-left rounded-xl border p-3 transition-all flex items-center gap-3.5 ${isActive ? 'border-limeaccent bg-limeaccent/10 shadow-sm' : 'hairline bg-charcoalelevated/70 hover:border-limeaccent/70'}">
+                  <div class="w-20 h-14 rounded-lg overflow-hidden bg-obsidian border hairline shrink-0">
+                    ${book.coverImage
+                      ? `<img src="${book.coverImage}" alt="${escapeHTML(book.title)}" class="w-full h-full object-cover" />`
+                      : `<div class="w-full h-full flex items-center justify-center font-mono text-xs text-limeaccent">PDF</div>`}
+                  </div>
+                  <div class="min-w-0 flex-1 space-y-0.5">
+                    <span class="block font-mono text-[10px] uppercase tracking-wider text-limeaccent font-semibold">0${idx + 1} / ${escapeHTML(book.clientYear || 'Brand Book')}</span>
+                    <span class="block font-serif text-base sm:text-lg font-bold text-crispwhite truncate">${escapeHTML(book.title)}</span>
+                    <span class="block font-mono text-[11px] text-lightsilver truncate">${escapeHTML((book.media && book.media.name) || 'Brand Guide PDF')}</span>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      content.innerHTML = `
+        <div class="space-y-8">
+          ${switcherHtml}
+          ${booksToRender.map(renderBookCard).join('')}
         </div>
       `;
     };
@@ -2239,7 +2406,10 @@
     window.addEventListener('DOMContentLoaded', async () => {
       const saved = await loadFromIDB();
       if (saved && typeof portfolioState === 'object' && Array.isArray(saved.projects)) {
-        portfolioState.projects = saved.projects;
+        portfolioState.projects = saved.projects.filter(p => p.id !== 'win-logo-brand-penta');
+        if (typeof window._ensureLogoBrandBooks === 'function') {
+          window._ensureLogoBrandBooks();
+        }
         if (typeof renderProjects === 'function') {
           try { renderProjects(); } catch (e) {}
         }
@@ -2271,48 +2441,42 @@
     };
 
     // Also allow pasting a direct PDF or Image URL in Logo & Brand Edit Mode (great for live GitHub visitors!)
-    window.promptBrandMediaUrl = function (projectId) {
+    window.promptBrandMediaUrl = function (projectId, bookId) {
       const url = prompt('Paste a direct link to your Brand Guide PDF or Image (e.g. ./brand-guide.pdf or https://...):');
       if (!url || !url.trim()) return;
       const cleanUrl = url.trim();
       const project = portfolioState.projects.find(p => p.id === projectId);
       if (!project) return;
       const isPdf = /\.pdf(\?|$)/i.test(cleanUrl);
-      project.brandMedia = {
+      const mediaObj = {
         url: cleanUrl,
         name: cleanUrl.split('/').pop() || 'Brand-Guide.pdf',
         type: isPdf ? 'pdf' : 'image'
       };
-      if (!isPdf) {
-        if (!Array.isArray(project.slots) || project.slots.length === 0) {
-          project.slots = [{ image: cleanUrl, label: project.title, aspect: 'aspect-[16/10]', fit: 'contain' }];
-        } else {
-          project.slots[0].image = cleanUrl;
+      if (Array.isArray(project.brandBooks) && bookId) {
+        const book = project.brandBooks.find(b => b.id === bookId);
+        if (book) {
+          book.media = mediaObj;
+          if (!isPdf) book.coverImage = cleanUrl;
+        }
+        if (bookId === 'playtrix' || project.brandBooks[0]?.id === bookId) {
+          project.brandMedia = mediaObj;
+        }
+      } else {
+        project.brandMedia = mediaObj;
+        if (!isPdf) {
+          if (!Array.isArray(project.slots) || project.slots.length === 0) {
+            project.slots = [{ image: cleanUrl, label: project.title, aspect: 'aspect-[16/10]', fit: 'contain' }];
+          } else {
+            project.slots[0].image = cleanUrl;
+          }
         }
       }
       window.savePortfolioState();
-      if (typeof openCaseStudyModal === 'function') openCaseStudyModal(projectId);
-    };
-
-    // Inject "+ Paste PDF / Image URL" button into Logo & Brand modal when Edit Mode is active
-    const prevOpenModal = window.openCaseStudyModal;
-    window.openCaseStudyModal = function (projectId) {
-      if (typeof prevOpenModal === 'function') prevOpenModal(projectId);
-      const project = portfolioState.projects.find(p => p.id === projectId);
-      if (!project || project.category !== 'Logo & Brand' || !isEditMode) return;
-
-      const content = document.getElementById('caseStudyModalContent');
-      if (!content) return;
-      const uploadLabel = Array.from(content.querySelectorAll('label')).find(l => l.textContent.includes('PDF / Image'));
-      if (uploadLabel && !content.querySelector('#pasteBrandUrlBtn')) {
-        const btn = document.createElement('button');
-        btn.id = 'pasteBrandUrlBtn';
-        btn.type = 'button';
-        btn.onclick = () => window.promptBrandMediaUrl(project.id);
-        btn.className = 'px-3.5 py-2.5 rounded-xl border hairline bg-charcoalelevated hover:border-limeaccent text-xs font-mono uppercase tracking-wider text-crispwhite font-semibold transition-all';
-        btn.textContent = 'Paste PDF URL';
-        uploadLabel.parentElement.insertBefore(btn, uploadLabel.nextSibling);
+      if (typeof savePortfolioToStorage === 'function') {
+        try { savePortfolioToStorage(false); } catch (e) {}
       }
+      if (typeof openCaseStudyModal === 'function') openCaseStudyModal(projectId);
     };
   })();
 </script>
@@ -2328,14 +2492,49 @@
 
       let updated = false;
 
+      // Remove legacy separate Penta card so Penta lives inside the Logo & Brand window
+      const legacyLen = portfolioState.projects.length;
+      portfolioState.projects = portfolioState.projects.filter(p => p.id !== 'win-logo-brand-penta');
+      if (portfolioState.projects.length !== legacyLen) {
+        updated = true;
+      }
+
       const brandProj = portfolioState.projects.find(p => p.id === 'win-logo-brand' || p.category === 'Logo & Brand');
       if (brandProj) {
+        if (!brandProj.role) {
+          brandProj.role = 'Brand Identity & Logo Designer';
+          updated = true;
+        }
+        if (!brandProj.clientYear || brandProj.clientYear === 'Playtrix • 2026') {
+          brandProj.clientYear = 'Playtrix & Penta • 2026';
+          updated = true;
+        }
+        if (!brandProj.challenge) {
+          brandProj.challenge = 'Comprehensive brand guidelines and logo books built around geometric precision, clear brand architecture, and cohesive light/dark visual systems.';
+          updated = true;
+        }
+        if (!Array.isArray(brandProj.tools) || brandProj.tools.length === 0) {
+          brandProj.tools = ['Brand Guidelines', 'Logo Design', 'Visual Identity', 'Adobe Illustrator'];
+          updated = true;
+        }
+
         if (!Array.isArray(brandProj.slots) || brandProj.slots.length === 0) {
-          brandProj.slots = [{ image: COVER_PATH, label: 'Playtrix Brand Guidelines', aspect: 'aspect-[16/10]', fit: 'cover' }];
+          brandProj.slots = [
+            { image: COVER_PATH, label: 'Playtrix — Brand Guidelines', aspect: 'aspect-[16/10]', fit: 'cover' },
+            { image: PENTA_COVER_PATH, label: 'Penta — Logo Book Cover', aspect: 'aspect-[4/3]', fit: 'cover' },
+            { image: '', label: 'Identity Frame 03', aspect: 'aspect-[4/3]' },
+            { image: '', label: 'Identity Frame 04', aspect: 'aspect-[4/3]' }
+          ];
           updated = true;
-        } else if (!brandProj.slots[0].image) {
-          brandProj.slots[0].image = COVER_PATH;
-          updated = true;
+        } else {
+          if (!brandProj.slots[0].image) {
+            brandProj.slots[0].image = COVER_PATH;
+            updated = true;
+          }
+          if (!brandProj.slots[1] || !brandProj.slots[1].image) {
+            brandProj.slots[1] = { image: PENTA_COVER_PATH, label: 'Penta — Logo Book Cover', aspect: 'aspect-[4/3]', fit: 'cover' };
+            updated = true;
+          }
         }
 
         if (!brandProj.brandMedia || !brandProj.brandMedia.url) {
@@ -2346,53 +2545,42 @@
           };
           updated = true;
         }
-      }
 
-      let pentaProj = portfolioState.projects.find(p => p.id === 'win-logo-brand-penta');
-      if (!pentaProj) {
-        pentaProj = {
-          id: 'win-logo-brand-penta',
-          title: 'Penta — Logo & Brand',
-          category: 'Logo & Brand',
-          role: 'Brand Identity & Logo Designer',
-          clientYear: 'Penta • 2026',
-          challenge: 'Logo book and brand identity system for Penta, built around a 360° Business Transformation mark where four dots—Research, Strategy, Branding, and Marketing—connect into one circle of Growth.',
-          solution: 'Developed the full Penta logo lockup, custom geometric wordmark, symbol meaning framework, and light/dark brand applications.',
-          tools: ['Logo Design', 'Brand Guidelines', 'Adobe Illustrator', 'Visual Identity'],
-          brandMedia: {
-            url: PENTA_PDF_PATH,
-            name: 'penta logo book.pdf',
-            type: 'pdf'
-          },
-          slots: [
-            { label: 'Penta — Logo Book Cover', image: PENTA_COVER_PATH, aspect: 'aspect-[16/10]', fit: 'cover' },
-            { label: 'Identity Frame 02', image: '', aspect: 'aspect-[4/3]' },
-            { label: 'Identity Frame 03', image: '', aspect: 'aspect-[4/3]' },
-            { label: 'Identity Frame 04', image: '', aspect: 'aspect-[4/3]' }
-          ]
-        };
-        const logoBrandIdx = portfolioState.projects.findIndex(p => p.id === 'win-logo-brand');
-        if (logoBrandIdx !== -1) {
-          portfolioState.projects.splice(logoBrandIdx + 1, 0, pentaProj);
-        } else {
-          portfolioState.projects.push(pentaProj);
-        }
-        updated = true;
-      } else {
-        if (!Array.isArray(pentaProj.slots) || pentaProj.slots.length === 0) {
-          pentaProj.slots = [{ image: PENTA_COVER_PATH, label: 'Penta — Logo Book Cover', aspect: 'aspect-[16/10]', fit: 'cover' }];
+        if (!Array.isArray(brandProj.brandBooks) || brandProj.brandBooks.length === 0) {
+          brandProj.brandBooks = [
+            {
+              id: 'playtrix',
+              title: 'Playtrix — Brand Guidelines',
+              role: 'Brand Identity & Logo Designer',
+              clientYear: 'Playtrix • 2026',
+              description: 'Complete brand identity guidelines for Playtrix covering logo construction, clear space, color palette, typography, and brand applications.',
+              tools: ['Brand Guidelines', 'Logo Design', 'Visual Identity'],
+              coverImage: COVER_PATH,
+              media: brandProj.brandMedia || { url: PDF_PATH, name: 'test brand 1.pdf', type: 'pdf' }
+            },
+            {
+              id: 'penta',
+              title: 'Penta — Logo Book',
+              role: 'Brand Identity & Logo Designer',
+              clientYear: 'Penta • 2026',
+              description: 'Logo book and brand identity system for Penta, built around a 360° Business Transformation mark where four dots—Research, Strategy, Branding, and Marketing—connect into one circle of Growth.',
+              tools: ['Logo Design', 'Brand Guidelines', 'Adobe Illustrator', 'Visual Identity'],
+              coverImage: PENTA_COVER_PATH,
+              media: { url: PENTA_PDF_PATH, name: 'penta logo book.pdf', type: 'pdf' }
+            }
+          ];
           updated = true;
-        } else if (!pentaProj.slots[0].image) {
-          pentaProj.slots[0].image = PENTA_COVER_PATH;
-          updated = true;
-        }
-
-        if (!pentaProj.brandMedia || !pentaProj.brandMedia.url) {
-          pentaProj.brandMedia = {
-            url: PENTA_PDF_PATH,
-            name: 'penta logo book.pdf',
-            type: 'pdf'
-          };
+        } else if (!brandProj.brandBooks.some(b => b.id === 'penta')) {
+          brandProj.brandBooks.push({
+            id: 'penta',
+            title: 'Penta — Logo Book',
+            role: 'Brand Identity & Logo Designer',
+            clientYear: 'Penta • 2026',
+            description: 'Logo book and brand identity system for Penta, built around a 360° Business Transformation mark where four dots—Research, Strategy, Branding, and Marketing—connect into one circle of Growth.',
+            tools: ['Logo Design', 'Brand Guidelines', 'Adobe Illustrator', 'Visual Identity'],
+            coverImage: PENTA_COVER_PATH,
+            media: { url: PENTA_PDF_PATH, name: 'penta logo book.pdf', type: 'pdf' }
+          });
           updated = true;
         }
       }
@@ -2401,12 +2589,16 @@
         if (typeof savePortfolioState === 'function') {
           try { savePortfolioState(); } catch (e) {}
         }
+        if (typeof savePortfolioToStorage === 'function') {
+          try { savePortfolioToStorage(false); } catch (e) {}
+        }
         if (typeof renderProjects === 'function') {
           try { renderProjects(); } catch (e) {}
         }
       }
     }
 
+    window._ensureLogoBrandBooks = ensureLogoBrandCover;
     ensureLogoBrandCover();
     document.addEventListener('DOMContentLoaded', ensureLogoBrandCover);
     setTimeout(ensureLogoBrandCover, 300);
