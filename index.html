@@ -2607,25 +2607,39 @@
 </script>
 <script id="zheer-header-fix">
   (function () {
-    function lockNavbarAndCleanStorage() {
-      // 1. Clean any "Download PDF" corruption from localStorage
+    function enforceCleanHeadingsAndNav() {
+      // 1. Clean corrupted section heading from localStorage & portfolioState
       try {
         for (let i = 0; i < localStorage.length; i++) {
           const key = localStorage.key(i);
-          const val = localStorage.getItem(key);
-          if (val && /download pdf/i.test(val)) {
-            const fixed = val.replace(/Download PDF\s*(\\u2197|↗)?/gi, 'ZHEER SAMAD');
-            localStorage.setItem(key, fixed);
-          }
+          const rawVal = localStorage.getItem(key);
+          if (!rawVal || !rawVal.includes('zher11samad@gmail.com')) continue;
+          try {
+            const parsed = JSON.parse(rawVal);
+            if (parsed && typeof parsed === 'object') {
+              let changed = false;
+              const fixFields = (obj) => {
+                if (!obj || typeof obj !== 'object') return;
+                for (const k of Object.keys(obj)) {
+                  if (typeof obj[k] === 'string' && obj[k].trim() === 'zher11samad@gmail.com' && !/email|mail/i.test(k)) {
+                    obj[k] = 'Selected Works';
+                    changed = true;
+                  } else if (typeof obj[k] === 'object' && k !== 'projects') {
+                    fixFields(obj[k]);
+                  }
+                }
+              };
+              fixFields(parsed);
+              if (changed) localStorage.setItem(key, JSON.stringify(parsed));
+            }
+          } catch (err) {}
         }
       } catch (e) {}
 
-      // 2. Permanently lock Navbar title to ZHEER SAMAD & subtitle to PORTFOLIO & ARCHIVE
-      const navBrandLinks = document.querySelectorAll('header a, nav a');
-      navBrandLinks.forEach(a => {
+      // 2. Lock Navbar title to ZHEER SAMAD & subtitle to PORTFOLIO & ARCHIVE
+      document.querySelectorAll('header a, nav a').forEach(a => {
         if (a.textContent && a.textContent.includes('PORTFOLIO & ARCHIVE')) {
-          const spans = a.querySelectorAll('span, div, p');
-          spans.forEach(el => {
+          a.querySelectorAll('span, div, p').forEach(el => {
             if (el.children.length === 0) {
               const t = el.textContent.trim();
               if (t !== 'Z' && t !== 'PORTFOLIO & ARCHIVE' && t !== 'ZHEER SAMAD') {
@@ -2636,17 +2650,19 @@
         }
       });
 
-      // Fallback: fix any element in header/nav containing "DOWNLOAD PDF"
-      document.querySelectorAll('header *, nav *').forEach(el => {
-        if (el.children.length === 0 && /download pdf/i.test(el.textContent)) {
-          el.textContent = 'ZHEER SAMAD';
+      // 3. Lock the Selected Works H1/H2/H3 heading so it never displays an email address
+      document.querySelectorAll('h1, h2, h3').forEach(h => {
+        if (h.closest('#caseStudyModalContent')) return;
+        const t = (h.textContent || '').trim();
+        if (t === 'zher11samad@gmail.com' || /download pdf|upload|drop image/i.test(t)) {
+          h.textContent = 'Selected Works';
         }
       });
     }
 
-    lockNavbarAndCleanStorage();
-    document.addEventListener('DOMContentLoaded', lockNavbarAndCleanStorage);
-    setInterval(lockNavbarAndCleanStorage, 500);
+    enforceCleanHeadingsAndNav();
+    document.addEventListener('DOMContentLoaded', enforceCleanHeadingsAndNav);
+    setInterval(enforceCleanHeadingsAndNav, 400);
   })();
 </script>
 </body></html>
