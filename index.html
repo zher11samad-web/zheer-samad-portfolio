@@ -2174,55 +2174,55 @@
         '+ Upload PDF / Image'
       ];
 
-      // 1. Fix any corrupted fields inside portfolioState
+      // 1. Clean any corrupted values saved in localStorage
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          const val = localStorage.getItem(key);
+          if (val && badStrings.some(b => val.includes(b))) {
+            let fixed = val
+              .replace(/\+ Upload Brand Guide/gi, 'ZHEER SAMAD')
+              .replace(/Upload \/ Replace/gi, 'zher11samad@gmail.com')
+              .replace(/Drop image here or click Upload \/ Replace above/gi, 'LinkedIn')
+              .replace(/Replace PDF \/ Image/gi, 'zher11samad@gmail.com')
+              .replace(/\+ Upload PDF \/ Image/gi, 'zher11samad@gmail.com');
+            localStorage.setItem(key, fixed);
+          }
+        }
+      } catch (e) {}
+
+      // 2. Clean portfolioState in memory
       if (typeof portfolioState === 'object' && portfolioState) {
-        let changed = false;
         const cleanObj = (obj) => {
           if (!obj || typeof obj !== 'object') return;
           for (const k of Object.keys(obj)) {
-            if (typeof obj[k] === 'string' && badStrings.some(b => obj[k].includes(b))) {
-              if (k.toLowerCase().includes('name') || k.toLowerCase().includes('brand')) obj[k] = 'ZHEER SAMAD';
-              else if (k.toLowerCase().includes('email')) obj[k] = 'zher11samad@gmail.com';
-              else if (k.toLowerCase().includes('linkedin')) obj[k] = 'LinkedIn';
-              else obj[k] = '';
-              changed = true;
+            if (typeof obj[k] === 'string') {
+              if (obj[k].includes('+ Upload Brand Guide')) obj[k] = 'ZHEER SAMAD';
+              else if (obj[k].includes('Upload / Replace') && !obj[k].includes('Drop')) obj[k] = 'zher11samad@gmail.com';
+              else if (obj[k].includes('Drop image here or click Upload / Replace')) obj[k] = 'LinkedIn';
             } else if (typeof obj[k] === 'object') {
               cleanObj(obj[k]);
             }
           }
         };
         cleanObj(portfolioState);
-        if (changed && typeof savePortfolioState === 'function') {
-          try { savePortfolioState(); } catch (e) {}
-        }
       }
 
-      // 2. Immediately restore Navbar brand title & Hero contact buttons in DOM
-      document.querySelectorAll('header span, nav span, header a, nav a').forEach(el => {
-        if (badStrings.some(b => el.textContent && el.textContent.trim().toLowerCase() === b.toLowerCase())) {
-          el.textContent = 'ZHEER SAMAD';
-        }
-      });
-
-      document.querySelectorAll('a[href^="mailto:"], button, a').forEach(el => {
-        const txt = (el.textContent || '').trim();
-        if (txt === 'Upload / Replace' || txt === '+ Upload Brand Guide') {
-          const span = el.querySelector('span') || el;
-          span.textContent = 'zher11samad@gmail.com';
-        }
-        if (txt.includes('Drop image here or click Upload / Replace')) {
-          const span = el.querySelector('span') || el;
-          span.textContent = 'LinkedIn';
+      // 3. Immediately fix the visible buttons & header on the page
+      document.querySelectorAll('a, button, span').forEach(el => {
+        if (el.children.length === 0) {
+          const t = el.textContent.trim();
+          if (t === '+ Upload Brand Guide') el.textContent = 'ZHEER SAMAD';
+          else if (t === 'Upload / Replace') el.textContent = 'zher11samad@gmail.com';
+          else if (t === 'Drop image here or click Upload / Replace above') el.textContent = 'LinkedIn';
         }
       });
     }
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', fixCorruptedHeaderAndContact);
-    } else {
-      fixCorruptedHeaderAndContact();
-    }
-    setTimeout(fixCorruptedHeaderAndContact, 300);
+    fixCorruptedHeaderAndContact();
+    document.addEventListener('DOMContentLoaded', fixCorruptedHeaderAndContact);
+    setTimeout(fixCorruptedHeaderAndContact, 250);
+    setTimeout(fixCorruptedHeaderAndContact, 900);
   })();
 </script>
 </body></html>
