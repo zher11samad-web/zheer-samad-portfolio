@@ -277,6 +277,41 @@
     }
   }
 </style>
+<style id="zheer-card-glow-style">
+  .zheer-glow-card {
+    position: relative;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+  }
+  .zheer-glow-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(101, 245, 23, 0.55) !important;
+    box-shadow:
+      0 0 0 1px rgba(101, 245, 23, 0.35),
+      0 12px 36px -6px rgba(101, 245, 23, 0.24),
+      0 0 60px -12px rgba(101, 245, 23, 0.16) !important;
+  }
+  /* Subtle cursor-following radial ambient light inside the card */
+  .zheer-glow-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(
+      520px circle at var(--glow-x, 50%) var(--glow-y, 35%),
+      rgba(101, 245, 23, 0.13),
+      transparent 65%
+    );
+    z-index: 2;
+  }
+  .zheer-glow-card:hover::before {
+    opacity: 1;
+  }
+</style>
 </head>
 <body class="bg-slatebg text-crispwhite antialiased selection:bg-limeaccent selection:text-obsidian">
     <div id="bgImgWrap" style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#232526;">
@@ -2668,26 +2703,34 @@
 <script id="zheer-full-card-click">
   (function () {
     function makeProjectCardsFullyClickable() {
-      // Find all project cards that have a button calling openCaseStudyModal(...)
       const viewBtns = document.querySelectorAll('button[onclick*="openCaseStudyModal("]');
       viewBtns.forEach(btn => {
         const match = (btn.getAttribute('onclick') || '').match(/openCaseStudyModal\(\s*['"]([^'"]+)['"]\s*\)/);
         if (!match) return;
         const projectId = match[1];
 
-        // Walk up to the outer card container (<article> or card wrapper with rounded-2xl)
         const card = btn.closest('article') || btn.closest('.rounded-2xl');
-        if (!card || card.dataset.fullCardBound === projectId) return;
+        if (!card) return;
 
+        card.classList.add('zheer-glow-card');
+
+        if (card.dataset.fullCardBound === projectId) return;
         card.dataset.fullCardBound = projectId;
         card.style.cursor = 'pointer';
 
+        // Track mouse position for dynamic radial light glow
+        card.addEventListener('mousemove', function (e) {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--glow-x', x + 'px');
+          card.style.setProperty('--glow-y', y + 'px');
+        });
+
         card.addEventListener('click', function (e) {
-          // Do not trigger modal when Studio Edit Mode is active and user is editing/uploading/deleting
           if (typeof isEditMode !== 'undefined' && isEditMode) {
             if (e.target.closest('[contenteditable="true"], input, label, button')) return;
           }
-          // Avoid double-firing if user clicked the VIEW MORE button or an element that already opens the modal
           if (e.target.closest('button[onclick*="openCaseStudyModal("]')) return;
           if (e.target.closest('[onclick*="openCaseStudyModal("]')) return;
 
@@ -2701,7 +2744,6 @@
     makeProjectCardsFullyClickable();
     document.addEventListener('DOMContentLoaded', makeProjectCardsFullyClickable);
 
-    // Re-apply automatically whenever renderProjects() re-renders cards or filter tabs change
     const origRender = window.renderProjects;
     if (typeof origRender === 'function') {
       window.renderProjects = function () {
