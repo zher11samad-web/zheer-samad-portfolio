@@ -1994,49 +1994,55 @@
 </script>
 <script id="zheer-brand-sections">
   (function () {
-    window.addBrandPresentationImage = function (projectId) {
-      const project = portfolioState.projects.find(p => p.id === projectId);
-      if (!project) return;
-      if (!Array.isArray(project.slots)) project.slots = [];
-      project.slots.push({
-        image: '',
-        label: '',
-        aspect: 'aspect-[16/10]',
-        fit: 'contain'
-      });
-      if (typeof savePortfolioState === 'function') savePortfolioState();
-      openCaseStudyModal(projectId);
-    };
-
-    window.deleteBrandPresentationImage = function (projectId, sIdx) {
-      const project = portfolioState.projects.find(p => p.id === projectId);
-      if (!project || !Array.isArray(project.slots)) return;
-      project.slots.splice(sIdx, 1);
-      if (typeof savePortfolioState === 'function') savePortfolioState();
-      openCaseStudyModal(projectId);
-    };
-
-    window.handleBrandGuideUpload = function (event, projectId) {
-      const file = event.target.files && event.target.files[0];
+    window.handleBrandMediaUpload = function (file, projectId) {
       if (!file) return;
       const project = portfolioState.projects.find(p => p.id === projectId);
       if (!project) return;
 
       const reader = new FileReader();
       reader.onload = function (e) {
-        project.brandGuideUrl = e.target.result;
-        project.brandGuideName = file.name;
+        const dataUrl = e.target.result;
+        const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+        project.brandMedia = {
+          url: dataUrl,
+          name: file.name,
+          type: isPdf ? 'pdf' : (file.type && file.type.startsWith('video/') ? 'video' : 'image')
+        };
+        // Keep cover thumbnail synced if image
+        if (!isPdf && project.brandMedia.type === 'image') {
+          if (!Array.isArray(project.slots) || project.slots.length === 0) {
+            project.slots = [{ image: dataUrl, label: project.title, aspect: 'aspect-[16/10]', fit: 'contain' }];
+          } else {
+            project.slots[0].image = dataUrl;
+          }
+        }
         if (typeof savePortfolioState === 'function') savePortfolioState();
         openCaseStudyModal(projectId);
       };
       reader.readAsDataURL(file);
     };
 
-    window.removeBrandGuide = function (projectId) {
+    window.handleBrandMediaInput = function (event, projectId) {
+      const file = event.target.files && event.target.files[0];
+      if (file) handleBrandMediaUpload(file, projectId);
+    };
+
+    window.handleBrandMediaDrop = function (event, projectId) {
+      event.preventDefault();
+      event.stopPropagation();
+      const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+      if (file) handleBrandMediaUpload(file, projectId);
+    };
+
+    window.deleteBrandMedia = function (projectId) {
       const project = portfolioState.projects.find(p => p.id === projectId);
       if (!project) return;
+      delete project.brandMedia;
       delete project.brandGuideUrl;
       delete project.brandGuideName;
+      if (Array.isArray(project.slots)) {
+        project.slots = project.slots.map(s => ({ ...s, image: '' }));
+      }
       if (typeof savePortfolioState === 'function') savePortfolioState();
       openCaseStudyModal(projectId);
     };
@@ -2047,22 +2053,29 @@
       const project = portfolioState.projects.find(p => p.id === projectId);
       if (!project || project.category !== 'Logo & Brand') return;
 
-      if (project.brandSections) {
-        delete project.brandSections;
-        if (typeof savePortfolioState === 'function') {
-          try { savePortfolioState(); } catch (e) {}
+      // Migrate any existing single uploaded image/PDF automatically
+      let media = project.brandMedia || null;
+      if (!media && project.brandGuideUrl) {
+        media = {
+          url: project.brandGuideUrl,
+          name: project.brandGuideName || 'Brand-Guide.pdf',
+          type: project.brandGuideUrl.startsWith('data:application/pdf') ? 'pdf' : 'image'
+        };
+      } else if (!media && Array.isArray(project.slots)) {
+        const firstFilled = project.slots.find(s => s && s.image);
+        if (firstFilled) {
+          const isPdf = firstFilled.image.startsWith('data:application/pdf');
+          const isVid = firstFilled.image.startsWith('data:video/');
+          media = {
+            url: firstFilled.image,
+            name: firstFilled.label || project.title,
+            type: isPdf ? 'pdf' : (isVid ? 'video' : 'image')
+          };
         }
       }
 
       const content = document.getElementById('caseStudyModalContent');
       if (!content) return;
-
-      const allSlots = Array.isArray(project.slots) ? project.slots : [];
-      const visibleSlots = isEditMode
-        ? allSlots.map((slot, idx) => ({ slot, idx }))
-        : allSlots.map((slot, idx) => ({ slot, idx })).filter(item => item.slot && item.slot.image);
-
-      const hasGuide = Boolean(project.brandGuideUrl);
 
       content.innerHTML = `
         <div class="rounded-2xl border hairline bg-charcoal overflow-hidden shadow-card">
@@ -2082,32 +2095,25 @@
                 </h2>
               </div>
 
-              <div class="flex flex-wrap items-center gap-2 shrink-0">
-                ${hasGuide ? `
-                  <a href="${project.brandGuideUrl}" target="_blank" download="${escapeHTML(project.brandGuideName || 'Brand-Guide.pdf')}"
-                     class="px-4 py-2.5 rounded-xl border hairline-lime bg-charcoalelevated hover:bg-limeaccent hover:text-obsidian text-xs font-mono uppercase tracking-wider text-limeaccent font-bold transition-all inline-flex items-center gap-2">
-                    <span>Brand Guide</span>
-                    <span aria-hidden="true">&nearr;</span>
-                  </a>
-                ` : ''}
-
-                ${isEditMode ? `
-                  <label class="cursor-pointer px-4 py-2.5 rounded-xl border hairline bg-charcoalelevated hover:border-limeaccent text-xs font-mono uppercase tracking-wider text-crispwhite font-semibold transition-all">
-                    ${hasGuide ? 'Replace Guide PDF' : '+ Upload Brand Guide'}
-                    <input type="file" accept=".pdf,image/*" class="hidden" onchange="handleBrandGuideUpload(event, '${project.id}')" />
+              ${isEditMode ? `
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-limeaccent hover:bg-limehover text-obsidian text-xs font-mono uppercase tracking-wider font-bold transition-all">
+                    ${media ? 'Replace PDF / Image' : '+ Upload PDF / Image'}
+                    <input type="file" accept=".pdf,image/*,video/*" class="hidden" onchange="handleBrandMediaInput(event, '${project.id}')" />
                   </label>
-                  ${hasGuide ? `
-                    <button onclick="removeBrandGuide('${project.id}')"
-                            class="px-3 py-2.5 rounded-xl border border-red-500/40 bg-red-500/15 hover:bg-red-500/30 text-xs font-mono text-red-300 font-semibold transition-all">
-                      Remove Guide
+                  ${media ? `
+                    <button onclick="deleteBrandMedia('${project.id}')"
+                            class="px-3.5 py-2.5 rounded-xl border border-red-500/40 bg-red-500/15 hover:bg-red-500/30 text-xs font-mono text-red-300 font-semibold transition-all">
+                      Delete
                     </button>
                   ` : ''}
-                  <button onclick="addBrandPresentationImage('${project.id}')"
-                          class="px-4 py-2.5 rounded-xl bg-limeaccent hover:bg-limehover text-obsidian text-xs font-mono uppercase tracking-wider font-bold transition-all">
-                    + Add Image
-                  </button>
-                ` : ''}
-              </div>
+                </div>
+              ` : (media && media.type === 'pdf' ? `
+                <a href="${media.url}" download="${escapeHTML(media.name || 'Brand-Guide.pdf')}" target="_blank"
+                   class="px-4 py-2.5 rounded-xl border hairline-lime bg-charcoalelevated hover:bg-limeaccent hover:text-obsidian text-xs font-mono uppercase tracking-wider text-limeaccent font-bold transition-all shrink-0">
+                  Download PDF &nearr;
+                </a>
+              ` : '')}
             </div>
 
             <p ${isEditMode ? 'contenteditable="true"' : ''}
@@ -2132,59 +2138,26 @@
             </div>
           </div>
 
-          <!-- ONE Single Continuous Presentation Area -->
-          ${visibleSlots.length === 0 ? `
-            <div class="w-full min-h-[260px] bg-obsidian flex items-center justify-center p-10">
-              ${isEditMode ? `
-                <button onclick="addBrandPresentationImage('${project.id}')" class="px-5 py-3 rounded-xl bg-limeaccent hover:bg-limehover text-obsidian font-mono text-xs font-bold uppercase tracking-wider">
-                  + Upload Brand Presentation Image
-                </button>
-              ` : ''}
-            </div>
-          ` : `
-            <div class="w-full flex flex-col bg-obsidian">
-              ${visibleSlots.map(({ slot, idx: sIdx }) => {
-                const imgSrc = slot.image || '';
-                const isVideo = typeof imgSrc === 'string' && (imgSrc.startsWith('data:video/') || /\.(mp4|webm|mov)(\?|$)/i.test(imgSrc));
-
-                return `
-                  <div class="w-full flex flex-col ${isEditMode ? 'border-b border-dashed border-limeaccent/40' : ''}">
-                    ${isEditMode ? `
-                      <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-2.5 bg-charcoalelevated border-b hairline">
-                        <span class="font-mono text-[11px] uppercase tracking-wider text-limeaccent font-semibold">
-                          Slide ${String(sIdx + 1).padStart(2, '0')}
-                        </span>
-                        <div class="flex items-center gap-2">
-                          <label class="cursor-pointer px-3 py-1 rounded-lg border hairline-lime bg-charcoal hover:bg-limeaccent hover:text-obsidian text-[11px] font-mono text-limeaccent font-semibold transition-all">
-                            Upload / Replace
-                            <input type="file" accept="image/*,video/*" class="hidden" onchange="handleSlotFileUpload(event, 'projectSlot', '${project.id}', ${sIdx})" />
-                          </label>
-                          <button onclick="deleteBrandPresentationImage('${project.id}', ${sIdx})"
-                                  class="px-3 py-1 rounded-lg border border-red-500/40 bg-red-500/15 hover:bg-red-500/30 text-[11px] font-mono text-red-300 font-semibold transition-all">
-                            Delete
-                          </button>
-                        </div>
-                      </div>
-                    ` : ''}
-
-                    <div onclick="${imgSrc ? `openLightbox('${imgSrc}', '${escapeHTML(project.title)}')` : ''}"
-                         ondragover="handleSlotDragOver(event)"
-                         ondragleave="handleSlotDragLeave(event)"
-                         ondrop="handleSlotDrop(event, 'projectSlot', '${project.id}', ${sIdx})"
-                         class="${imgSrc ? 'cursor-pointer' : ''} group relative w-full bg-obsidian flex items-center justify-center">
-                      ${imgSrc
-                        ? (isVideo
-                            ? `<video webkit-playsinline preload="metadata" src="${imgSrc}" class="w-full h-auto block" muted loop playsinline autoplay></video>`
-                            : `<img src="${imgSrc}" alt="${escapeHTML(project.title)}" class="w-full h-auto block select-none" />`)
-                        : `<div class="w-full py-14 px-6 text-center bg-charcoal/30">
-                             <span class="font-mono text-xs text-lightsilver/70">Drop image here or click Upload / Replace above</span>
-                           </div>`}
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          `}
+          <!-- ONE Single PDF / Image Presentation Canvas (No Slides!) -->
+          <div ondragover="event.preventDefault()"
+               ondrop="handleBrandMediaDrop(event, '${project.id}')"
+               class="w-full bg-obsidian flex items-center justify-center">
+            ${media && media.url
+              ? (media.type === 'pdf'
+                  ? `<iframe src="${media.url}#toolbar=0&navpanes=0&view=FitH" class="w-full h-[82vh] border-0 bg-obsidian" title="${escapeHTML(project.title)} Brand Guide"></iframe>`
+                  : (media.type === 'video'
+                      ? `<video webkit-playsinline preload="metadata" src="${media.url}" class="w-full h-auto block" muted loop playsinline autoplay></video>`
+                      : `<img onclick="openLightbox('${media.url}', '${escapeHTML(project.title)}')" src="${media.url}" alt="${escapeHTML(project.title)}" class="cursor-pointer w-full h-auto block select-none" />`))
+              : `<div class="w-full min-h-[280px] flex flex-col items-center justify-center p-10 text-center space-y-3">
+                   ${isEditMode ? `
+                     <label class="cursor-pointer px-5 py-3 rounded-xl bg-limeaccent hover:bg-limehover text-obsidian font-mono text-xs font-bold uppercase tracking-wider transition-all">
+                       + Upload Brand PDF or Image
+                       <input type="file" accept=".pdf,image/*,video/*" class="hidden" onchange="handleBrandMediaInput(event, '${project.id}')" />
+                     </label>
+                     <span class="font-mono text-xs text-lightsilver/70">Or drag &amp; drop your Brand Guide PDF / Image anywhere here</span>
+                   ` : ''}
+                 </div>`}
+          </div>
         </div>
       `;
     };
