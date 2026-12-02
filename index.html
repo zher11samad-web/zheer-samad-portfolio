@@ -2385,4 +2385,48 @@
     };
   })();
 </script>
+<script id="zheer-brand-cover-restore">
+  (function () {
+    const COVER_PATH = './all%20works/logos%20and%20brand/playtrix/test-brand-1-cover.jpg';
+    const PDF_PATH = './all%20works/logos%20and%20brand/playtrix/test%20brand%201.pdf';
+
+    function ensureLogoBrandCover() {
+      if (typeof portfolioState !== 'object' || !Array.isArray(portfolioState.projects)) return;
+      const brandProj = portfolioState.projects.find(p => p.id === 'win-logo-brand' || p.category === 'Logo & Brand');
+      if (!brandProj) return;
+
+      let updated = false;
+      if (!Array.isArray(brandProj.slots) || brandProj.slots.length === 0) {
+        brandProj.slots = [{ image: COVER_PATH, label: 'Playtrix Brand Guidelines', aspect: 'aspect-[16/10]', fit: 'cover' }];
+        updated = true;
+      } else if (!brandProj.slots[0].image) {
+        brandProj.slots[0].image = COVER_PATH;
+        updated = true;
+      }
+
+      if (!brandProj.brandMedia || !brandProj.brandMedia.url) {
+        brandProj.brandMedia = {
+          url: PDF_PATH,
+          name: 'test brand 1.pdf',
+          type: 'pdf'
+        };
+        updated = true;
+      }
+
+      if (updated) {
+        if (typeof savePortfolioState === 'function') {
+          try { savePortfolioState(); } catch (e) {}
+        }
+        if (typeof renderProjects === 'function') {
+          try { renderProjects(); } catch (e) {}
+        }
+      }
+    }
+
+    ensureLogoBrandCover();
+    document.addEventListener('DOMContentLoaded', ensureLogoBrandCover);
+    setTimeout(ensureLogoBrandCover, 300);
+    setTimeout(ensureLogoBrandCover, 1000);
+  })();
+</script>
 </body></html>
