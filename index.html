@@ -2754,4 +2754,69 @@
     setInterval(makeProjectCardsFullyClickable, 500);
   })();
 </script>
+<script id="zheer-mobile-speed">
+  (function () {
+    const isMobile = window.matchMedia('(max-width: 768px)').matches || ('ontouchstart' in window);
+
+    // 1. Optimize all images & videos dynamically for fast mobile loading
+    const mediaObserver = ('IntersectionObserver' in window)
+      ? new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            if (el.tagName === 'VIDEO') {
+              if (el.dataset.deferredSrc && !el.src) {
+                el.src = el.dataset.deferredSrc;
+                el.load();
+              }
+              el.play().catch(() => {});
+            }
+            obs.unobserve(el);
+          });
+        }, { rootMargin: '250px 0px' })
+      : null;
+
+    function optimizeMediaElements() {
+      const imgs = document.querySelectorAll('img');
+      imgs.forEach((img, idx) => {
+        // Keep the hero portrait eager & high priority; lazy-load everything below the fold
+        if (idx === 0 || img.closest('#hero, header')) {
+          img.setAttribute('fetchpriority', 'high');
+          img.setAttribute('decoding', 'async');
+        } else {
+          if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
+          img.setAttribute('decoding', 'async');
+        }
+      });
+
+      const vids = document.querySelectorAll('video');
+      vids.forEach(vid => {
+        // Never preload multi-MB videos on initial mobile load
+        vid.setAttribute('preload', 'none');
+        if (isMobile && vid.src && !vid.closest('#caseStudyModalContent')) {
+          vid.dataset.deferredSrc = vid.src;
+          vid.removeAttribute('src');
+          vid.pause();
+        }
+        if (mediaObserver) mediaObserver.observe(vid);
+      });
+    }
+
+    // 2. Reduce heavy hover/glow mousemove work on touch phones
+    if (isMobile) {
+      document.documentElement.classList.add('zheer-mobile-perf');
+    }
+
+    optimizeMediaElements();
+    document.addEventListener('DOMContentLoaded', optimizeMediaElements);
+
+    const origRender = window.renderProjects;
+    if (typeof origRender === 'function') {
+      window.renderProjects = function () {
+        origRender.apply(this, arguments);
+        optimizeMediaElements();
+      };
+    }
+  })();
+</script>
 </body></html>
