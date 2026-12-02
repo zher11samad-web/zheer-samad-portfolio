@@ -2165,64 +2165,100 @@
 </script>
 <script id="zheer-header-fix">
   (function () {
-    function fixCorruptedHeaderAndContact() {
-      const badStrings = [
-        '+ Upload Brand Guide',
-        'Upload / Replace',
-        'Drop image here or click Upload / Replace above',
-        'Replace PDF / Image',
-        '+ Upload PDF / Image'
-      ];
+    const junkMarkers = [
+      'upload',
+      'drop image',
+      'drag & drop',
+      'brand guide',
+      'replace pdf',
+      'zher11samad@gmail.com'
+    ];
 
-      // 1. Clean any corrupted values saved in localStorage
+    function isCorruptedText(str) {
+      if (typeof str !== 'string') return false;
+      const lower = str.toLowerCase();
+      return (
+        lower.includes('upload') ||
+        lower.includes('drop image') ||
+        lower.includes('drag & drop') ||
+        lower.includes('replace pdf') ||
+        lower.includes('brand guide')
+      );
+    }
+
+    function restoreAllSiteCopy() {
+      // 1. Clean any corrupted siteCopy / text fields in localStorage while preserving projects & media
       try {
         for (let i = 0; i < localStorage.length; i++) {
           const key = localStorage.key(i);
-          const val = localStorage.getItem(key);
-          if (val && badStrings.some(b => val.includes(b))) {
-            let fixed = val
-              .replace(/\+ Upload Brand Guide/gi, 'ZHEER SAMAD')
-              .replace(/Upload \/ Replace/gi, 'zher11samad@gmail.com')
-              .replace(/Drop image here or click Upload \/ Replace above/gi, 'LinkedIn')
-              .replace(/Replace PDF \/ Image/gi, 'zher11samad@gmail.com')
-              .replace(/\+ Upload PDF \/ Image/gi, 'zher11samad@gmail.com');
-            localStorage.setItem(key, fixed);
-          }
+          const rawVal = localStorage.getItem(key);
+          if (!rawVal) continue;
+          try {
+            const parsed = JSON.parse(rawVal);
+            if (parsed && typeof parsed === 'object') {
+              // If siteCopy or top-level text keys got corrupted, reset them to clean defaults
+              if (parsed.siteCopy && typeof parsed.siteCopy === 'object') {
+                for (const k of Object.keys(parsed.siteCopy)) {
+                  if (isCorruptedText(parsed.siteCopy[k]) || parsed.siteCopy[k] === 'zher11samad@gmail.com') {
+                    delete parsed.siteCopy[k];
+                  }
+                }
+              }
+              for (const k of Object.keys(parsed)) {
+                if (k !== 'projects' && typeof parsed[k] === 'string' && isCorruptedText(parsed[k])) {
+                  delete parsed[k];
+                }
+              }
+              localStorage.setItem(key, JSON.stringify(parsed));
+            }
+          } catch (err) {}
         }
       } catch (e) {}
 
-      // 2. Clean portfolioState in memory
-      if (typeof portfolioState === 'object' && portfolioState) {
-        const cleanObj = (obj) => {
-          if (!obj || typeof obj !== 'object') return;
-          for (const k of Object.keys(obj)) {
-            if (typeof obj[k] === 'string') {
-              if (obj[k].includes('+ Upload Brand Guide')) obj[k] = 'ZHEER SAMAD';
-              else if (obj[k].includes('Upload / Replace') && !obj[k].includes('Drop')) obj[k] = 'zher11samad@gmail.com';
-              else if (obj[k].includes('Drop image here or click Upload / Replace')) obj[k] = 'LinkedIn';
-            } else if (typeof obj[k] === 'object') {
-              cleanObj(obj[k]);
-            }
-          }
-        };
-        cleanObj(portfolioState);
-      }
+      // 2. Restore exact original text on the page elements
+      // Navbar subtitle under ZHEER SAMAD
+      document.querySelectorAll('header span, nav span, header p, nav p').forEach(el => {
+        const t = (el.textContent || '').trim();
+        if (isCorruptedText(t)) {
+          el.textContent = 'PORTFOLIO & ARCHIVE';
+        }
+      });
 
-      // 3. Immediately fix the visible buttons & header on the page
-      document.querySelectorAll('a, button, span').forEach(el => {
-        if (el.children.length === 0) {
-          const t = el.textContent.trim();
-          if (t === '+ Upload Brand Guide') el.textContent = 'ZHEER SAMAD';
-          else if (t === 'Upload / Replace') el.textContent = 'zher11samad@gmail.com';
-          else if (t === 'Drop image here or click Upload / Replace above') el.textContent = 'LinkedIn';
+      // Green Email button
+      document.querySelectorAll('a[href^="mailto:"], #heroEmailBtn, [data-field="emailLabel"], [data-field="heroEmail"]').forEach(el => {
+        const target = el.querySelector('span') || el;
+        if (isCorruptedText(target.textContent)) {
+          target.textContent = 'zher11samad@gmail.com';
+        }
+      });
+
+      // Any other buttons/links on the main page (outside the modal) with corrupted upload/drop text
+      document.querySelectorAll('main a, main button, section a, section button').forEach(el => {
+        if (el.closest('#caseStudyModalContent')) return;
+        el.querySelectorAll('span').forEach(sp => {
+          const t = (sp.textContent || '').trim();
+          if (t.toLowerCase().includes('drag & drop') || t.toLowerCase().includes('upload')) {
+            sp.textContent = 'zher11samad@gmail.com';
+          } else if (t.toLowerCase().includes('drop image')) {
+            sp.textContent = 'LinkedIn';
+          }
+        });
+      });
+
+      // 01 / SELECTED WORKS heading that got turned into zher11samad@gmail.com
+      document.querySelectorAll('h1, h2, h3').forEach(h => {
+        if (h.closest('#caseStudyModalContent')) return;
+        const t = (h.textContent || '').trim();
+        if (t === 'zher11samad@gmail.com' || isCorruptedText(t)) {
+          h.textContent = 'Selected Works';
         }
       });
     }
 
-    fixCorruptedHeaderAndContact();
-    document.addEventListener('DOMContentLoaded', fixCorruptedHeaderAndContact);
-    setTimeout(fixCorruptedHeaderAndContact, 250);
-    setTimeout(fixCorruptedHeaderAndContact, 900);
+    restoreAllSiteCopy();
+    document.addEventListener('DOMContentLoaded', restoreAllSiteCopy);
+    setTimeout(restoreAllSiteCopy, 200);
+    setTimeout(restoreAllSiteCopy, 800);
   })();
 </script>
 </body></html>
