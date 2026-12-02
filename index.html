@@ -2665,4 +2665,51 @@
     setInterval(enforceCleanHeadingsAndNav, 400);
   })();
 </script>
+<script id="zheer-full-card-click">
+  (function () {
+    function makeProjectCardsFullyClickable() {
+      // Find all project cards that have a button calling openCaseStudyModal(...)
+      const viewBtns = document.querySelectorAll('button[onclick*="openCaseStudyModal("]');
+      viewBtns.forEach(btn => {
+        const match = (btn.getAttribute('onclick') || '').match(/openCaseStudyModal\(\s*['"]([^'"]+)['"]\s*\)/);
+        if (!match) return;
+        const projectId = match[1];
+
+        // Walk up to the outer card container (<article> or card wrapper with rounded-2xl)
+        const card = btn.closest('article') || btn.closest('.rounded-2xl');
+        if (!card || card.dataset.fullCardBound === projectId) return;
+
+        card.dataset.fullCardBound = projectId;
+        card.style.cursor = 'pointer';
+
+        card.addEventListener('click', function (e) {
+          // Do not trigger modal when Studio Edit Mode is active and user is editing/uploading/deleting
+          if (typeof isEditMode !== 'undefined' && isEditMode) {
+            if (e.target.closest('[contenteditable="true"], input, label, button')) return;
+          }
+          // Avoid double-firing if user clicked the VIEW MORE button or an element that already opens the modal
+          if (e.target.closest('button[onclick*="openCaseStudyModal("]')) return;
+          if (e.target.closest('[onclick*="openCaseStudyModal("]')) return;
+
+          if (typeof openCaseStudyModal === 'function') {
+            openCaseStudyModal(projectId);
+          }
+        });
+      });
+    }
+
+    makeProjectCardsFullyClickable();
+    document.addEventListener('DOMContentLoaded', makeProjectCardsFullyClickable);
+
+    // Re-apply automatically whenever renderProjects() re-renders cards or filter tabs change
+    const origRender = window.renderProjects;
+    if (typeof origRender === 'function') {
+      window.renderProjects = function () {
+        origRender.apply(this, arguments);
+        makeProjectCardsFullyClickable();
+      };
+    }
+    setInterval(makeProjectCardsFullyClickable, 500);
+  })();
+</script>
 </body></html>
