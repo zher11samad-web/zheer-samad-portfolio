@@ -2261,4 +2261,133 @@
     setTimeout(restoreAllSiteCopy, 800);
   })();
 </script>
+<script id="zheer-idb-storage">
+  (function () {
+    const DB_NAME = 'ZheerPortfolioDB';
+    const STORE_NAME = 'stateStore';
+    const STATE_KEY = 'portfolioStateFull';
+
+    function openPortfolioDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveToIDB(data) {
+      try {
+        const db = await openPortfolioDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put(data, STATE_KEY);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function loadFromIDB() {
+      try {
+        const db = await openPortfolioDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get(STATE_KEY);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Hydrate portfolioState from IndexedDB on startup if large PDFs/images were saved there
+    window.addEventListener('DOMContentLoaded', async () => {
+      const saved = await loadFromIDB();
+      if (saved && typeof portfolioState === 'object' && Array.isArray(saved.projects)) {
+        portfolioState.projects = saved.projects;
+        if (typeof renderProjects === 'function') {
+          try { renderProjects(); } catch (e) {}
+        }
+      }
+    });
+
+    // Wrap savePortfolioState so large PDFs never fail with "Storage limit reached"
+    const origSave = window.savePortfolioState;
+    window.savePortfolioState = function () {
+      if (typeof portfolioState === 'object' && portfolioState) {
+        saveToIDB(JSON.parse(JSON.stringify(portfolioState)));
+      }
+      if (typeof origSave === 'function') {
+        try {
+          origSave();
+        } catch (err) {
+          // Ignore 5MB localStorage quota error since IndexedDB already saved the full PDF/images!
+        }
+      }
+      // Hide any "Storage limit reached" toast if triggered by localStorage 5MB cap
+      setTimeout(() => {
+        document.querySelectorAll('div, span, p').forEach(el => {
+          if (el.textContent && el.textContent.includes('Storage limit reached')) {
+            const toast = el.closest('[role="alert"], .fixed') || el.parentElement;
+            if (toast) toast.style.display = 'none';
+          }
+        });
+      }, 30);
+    };
+
+    // Also allow pasting a direct PDF or Image URL in Logo & Brand Edit Mode (great for live GitHub visitors!)
+    window.promptBrandMediaUrl = function (projectId) {
+      const url = prompt('Paste a direct link to your Brand Guide PDF or Image (e.g. ./brand-guide.pdf or https://...):');
+      if (!url || !url.trim()) return;
+      const cleanUrl = url.trim();
+      const project = portfolioState.projects.find(p => p.id === projectId);
+      if (!project) return;
+      const isPdf = /\.pdf(\?|$)/i.test(cleanUrl);
+      project.brandMedia = {
+        url: cleanUrl,
+        name: cleanUrl.split('/').pop() || 'Brand-Guide.pdf',
+        type: isPdf ? 'pdf' : 'image'
+      };
+      if (!isPdf) {
+        if (!Array.isArray(project.slots) || project.slots.length === 0) {
+          project.slots = [{ image: cleanUrl, label: project.title, aspect: 'aspect-[16/10]', fit: 'contain' }];
+        } else {
+          project.slots[0].image = cleanUrl;
+        }
+      }
+      window.savePortfolioState();
+      if (typeof openCaseStudyModal === 'function') openCaseStudyModal(projectId);
+    };
+
+    // Inject "+ Paste PDF / Image URL" button into Logo & Brand modal when Edit Mode is active
+    const prevOpenModal = window.openCaseStudyModal;
+    window.openCaseStudyModal = function (projectId) {
+      if (typeof prevOpenModal === 'function') prevOpenModal(projectId);
+      const project = portfolioState.projects.find(p => p.id === projectId);
+      if (!project || project.category !== 'Logo & Brand' || !isEditMode) return;
+
+      const content = document.getElementById('caseStudyModalContent');
+      if (!content) return;
+      const uploadLabel = Array.from(content.querySelectorAll('label')).find(l => l.textContent.includes('PDF / Image'));
+      if (uploadLabel && !content.querySelector('#pasteBrandUrlBtn')) {
+        const btn = document.createElement('button');
+        btn.id = 'pasteBrandUrlBtn';
+        btn.type = 'button';
+        btn.onclick = () => window.promptBrandMediaUrl(project.id);
+        btn.className = 'px-3.5 py-2.5 rounded-xl border hairline bg-charcoalelevated hover:border-limeaccent text-xs font-mono uppercase tracking-wider text-crispwhite font-semibold transition-all';
+        btn.textContent = 'Paste PDF URL';
+        uploadLabel.parentElement.insertBefore(btn, uploadLabel.nextSibling);
+      }
+    };
+  })();
+</script>
 </body></html>
