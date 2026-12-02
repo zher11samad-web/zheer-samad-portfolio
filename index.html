@@ -767,6 +767,27 @@
           ]
         },
         {
+          id: 'win-logo-brand-penta',
+          title: 'Penta — Logo & Brand',
+          category: 'Logo & Brand',
+          role: 'Brand Identity & Logo Designer',
+          clientYear: 'Penta • 2026',
+          challenge: 'Logo book and brand identity system for Penta, built around a 360° Business Transformation mark where four dots—Research, Strategy, Branding, and Marketing—connect into one circle of Growth.',
+          solution: 'Developed the full Penta logo lockup, custom geometric wordmark, symbol meaning framework, and light/dark brand applications.',
+          tools: ['Logo Design', 'Brand Guidelines', 'Adobe Illustrator', 'Visual Identity'],
+          brandMedia: {
+            url: './all%20works/logos%20and%20brand/penta/penta%20logo%20book.pdf',
+            name: 'penta logo book.pdf',
+            type: 'pdf'
+          },
+          slots: [
+            { label: 'Penta — Logo Book Cover', image: './all%20works/logos%20and%20brand/penta/penta-logo-book-cover.jpg', aspect: 'aspect-[16/10]', fit: 'cover' },
+            { label: 'Identity Frame 02', image: '', aspect: 'aspect-[4/3]' },
+            { label: 'Identity Frame 03', image: '', aspect: 'aspect-[4/3]' },
+            { label: 'Identity Frame 04', image: '', aspect: 'aspect-[4/3]' }
+          ]
+        },
+        {
           id: 'win-social-media',
           title: 'Social Media Campaigns',
           category: 'Social Media Campaigns',
@@ -910,14 +931,22 @@
             }
           }
           if (!target.projects) return;
-          for (const defProj of DEFAULT_STATE.projects) {
+          for (let i = 0; i < DEFAULT_STATE.projects.length; i++) {
+            const defProj = DEFAULT_STATE.projects[i];
             const cur = target.projects.find(p => p.id === defProj.id);
             if (cur) {
               if (defProj.id === 'win-automotive' || defProj.id === 'win-social-media' || !cur.slots || cur.slots.length < defProj.slots.length || !cur.slots[0].image) {
                 Object.assign(cur, JSON.parse(JSON.stringify(defProj)));
               }
             } else {
-              target.projects.push(JSON.parse(JSON.stringify(defProj)));
+              const prevDef = i > 0 ? DEFAULT_STATE.projects[i - 1] : null;
+              const prevIdx = prevDef ? target.projects.findIndex(p => p.id === prevDef.id) : -1;
+              const copy = JSON.parse(JSON.stringify(defProj));
+              if (prevIdx !== -1) {
+                target.projects.splice(prevIdx + 1, 0, copy);
+              } else {
+                target.projects.push(copy);
+              }
             }
           }
         }
@@ -1065,7 +1094,7 @@
                 ${coverSlot.image
                   ? (isVideo
                       ? `<video webkit-playsinline src="${coverSlot.image}" poster="${coverSlot.image.replace(/\.mp4$/i, '.jpg')}" preload="metadata" class="w-full h-full ${coverFitClass}" muted loop playsinline autoplay></video>`
-                      : `<img loading="lazy" decoding="async" src="${coverSlot.image}" alt="${escapeHTML(project.title)}" class="w-full h-full ${coverFitClass} group-hover:scale-[1.02] transition-transform duration-500" />`)
+                      : `<img loading="lazy" decoding="async" ${project.brandMedia && project.brandMedia.type === 'pdf' ? `onclick="openCaseStudyModal('${project.id}')"` : ''} src="${coverSlot.image}" alt="${escapeHTML(project.title)}" class="${project.brandMedia && project.brandMedia.type === 'pdf' ? 'cursor-pointer ' : ''}w-full h-full ${coverFitClass} group-hover:scale-[1.02] transition-transform duration-500" />`)
                   : `<div onclick="openImageSlotModal('projectSlot', '${project.id}', 0)" class="cursor-pointer w-full h-full">${renderPlaceholderSVG(coverSlot.label, 'Click or drag visual into window')}</div>`
                 }
 
@@ -1127,7 +1156,7 @@
             </div>
 
             <div class="px-5 py-3.5 border-t hairline bg-charcoalelevated/70 flex items-center justify-between">
-              <span class="text-xs font-mono text-lightsilver">${project.slots.filter(s => s.image).length || project.slots.length} Visuals</span>
+              <span class="text-xs font-mono text-lightsilver">${(project.brandMedia && project.brandMedia.type === 'pdf' && !project.slots.slice(1).some(s => s.image)) ? 'Brand Guide PDF' : `${project.slots.filter(s => s.image).length || project.slots.length} Visuals`}</span>
               <button onclick="openCaseStudyModal('${project.id}')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border hairline-lime bg-limeaccent/10 hover:bg-limeaccent hover:text-obsidian text-limeaccent text-xs font-mono uppercase tracking-wider font-semibold transition-all shadow-sm focus-visible:ring-2 focus-visible:ring-limeaccent">
                 <span>View More</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
@@ -2291,28 +2320,81 @@
   (function () {
     const COVER_PATH = './all%20works/logos%20and%20brand/playtrix/test-brand-1-cover.jpg';
     const PDF_PATH = './all%20works/logos%20and%20brand/playtrix/test%20brand%201.pdf';
+    const PENTA_COVER_PATH = './all%20works/logos%20and%20brand/penta/penta-logo-book-cover.jpg';
+    const PENTA_PDF_PATH = './all%20works/logos%20and%20brand/penta/penta%20logo%20book.pdf';
 
     function ensureLogoBrandCover() {
       if (typeof portfolioState !== 'object' || !Array.isArray(portfolioState.projects)) return;
-      const brandProj = portfolioState.projects.find(p => p.id === 'win-logo-brand' || p.category === 'Logo & Brand');
-      if (!brandProj) return;
 
       let updated = false;
-      if (!Array.isArray(brandProj.slots) || brandProj.slots.length === 0) {
-        brandProj.slots = [{ image: COVER_PATH, label: 'Playtrix Brand Guidelines', aspect: 'aspect-[16/10]', fit: 'cover' }];
-        updated = true;
-      } else if (!brandProj.slots[0].image) {
-        brandProj.slots[0].image = COVER_PATH;
-        updated = true;
+
+      const brandProj = portfolioState.projects.find(p => p.id === 'win-logo-brand' || p.category === 'Logo & Brand');
+      if (brandProj) {
+        if (!Array.isArray(brandProj.slots) || brandProj.slots.length === 0) {
+          brandProj.slots = [{ image: COVER_PATH, label: 'Playtrix Brand Guidelines', aspect: 'aspect-[16/10]', fit: 'cover' }];
+          updated = true;
+        } else if (!brandProj.slots[0].image) {
+          brandProj.slots[0].image = COVER_PATH;
+          updated = true;
+        }
+
+        if (!brandProj.brandMedia || !brandProj.brandMedia.url) {
+          brandProj.brandMedia = {
+            url: PDF_PATH,
+            name: 'test brand 1.pdf',
+            type: 'pdf'
+          };
+          updated = true;
+        }
       }
 
-      if (!brandProj.brandMedia || !brandProj.brandMedia.url) {
-        brandProj.brandMedia = {
-          url: PDF_PATH,
-          name: 'test brand 1.pdf',
-          type: 'pdf'
+      let pentaProj = portfolioState.projects.find(p => p.id === 'win-logo-brand-penta');
+      if (!pentaProj) {
+        pentaProj = {
+          id: 'win-logo-brand-penta',
+          title: 'Penta — Logo & Brand',
+          category: 'Logo & Brand',
+          role: 'Brand Identity & Logo Designer',
+          clientYear: 'Penta • 2026',
+          challenge: 'Logo book and brand identity system for Penta, built around a 360° Business Transformation mark where four dots—Research, Strategy, Branding, and Marketing—connect into one circle of Growth.',
+          solution: 'Developed the full Penta logo lockup, custom geometric wordmark, symbol meaning framework, and light/dark brand applications.',
+          tools: ['Logo Design', 'Brand Guidelines', 'Adobe Illustrator', 'Visual Identity'],
+          brandMedia: {
+            url: PENTA_PDF_PATH,
+            name: 'penta logo book.pdf',
+            type: 'pdf'
+          },
+          slots: [
+            { label: 'Penta — Logo Book Cover', image: PENTA_COVER_PATH, aspect: 'aspect-[16/10]', fit: 'cover' },
+            { label: 'Identity Frame 02', image: '', aspect: 'aspect-[4/3]' },
+            { label: 'Identity Frame 03', image: '', aspect: 'aspect-[4/3]' },
+            { label: 'Identity Frame 04', image: '', aspect: 'aspect-[4/3]' }
+          ]
         };
+        const logoBrandIdx = portfolioState.projects.findIndex(p => p.id === 'win-logo-brand');
+        if (logoBrandIdx !== -1) {
+          portfolioState.projects.splice(logoBrandIdx + 1, 0, pentaProj);
+        } else {
+          portfolioState.projects.push(pentaProj);
+        }
         updated = true;
+      } else {
+        if (!Array.isArray(pentaProj.slots) || pentaProj.slots.length === 0) {
+          pentaProj.slots = [{ image: PENTA_COVER_PATH, label: 'Penta — Logo Book Cover', aspect: 'aspect-[16/10]', fit: 'cover' }];
+          updated = true;
+        } else if (!pentaProj.slots[0].image) {
+          pentaProj.slots[0].image = PENTA_COVER_PATH;
+          updated = true;
+        }
+
+        if (!pentaProj.brandMedia || !pentaProj.brandMedia.url) {
+          pentaProj.brandMedia = {
+            url: PENTA_PDF_PATH,
+            name: 'penta logo book.pdf',
+            type: 'pdf'
+          };
+          updated = true;
+        }
       }
 
       if (updated) {
