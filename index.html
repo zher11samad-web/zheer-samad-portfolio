@@ -2000,7 +2000,7 @@
       if (!Array.isArray(project.slots)) project.slots = [];
       project.slots.push({
         image: '',
-        label: 'Brand Visual ' + (project.slots.length + 1),
+        label: '',
         aspect: 'aspect-[16/10]',
         fit: 'contain'
       });
@@ -2022,7 +2022,6 @@
       const project = portfolioState.projects.find(p => p.id === projectId);
       if (!project || project.category !== 'Logo & Brand') return;
 
-      // Clear any old broken brandSections data so project.slots always renders directly
       if (project.brandSections) {
         delete project.brandSections;
         if (typeof savePortfolioState === 'function') {
@@ -2033,11 +2032,15 @@
       const content = document.getElementById('caseStudyModalContent');
       if (!content) return;
 
-      const slots = Array.isArray(project.slots) ? project.slots : [];
+      const allSlots = Array.isArray(project.slots) ? project.slots : [];
+      // In normal view, show ONLY slots that actually have an image/video (zero empty slot text!)
+      const visibleSlots = isEditMode
+        ? allSlots.map((slot, idx) => ({ slot, idx }))
+        : allSlots.map((slot, idx) => ({ slot, idx })).filter(item => item.slot && item.slot.image);
 
       content.innerHTML = `
         <div class="rounded-2xl border hairline bg-charcoal overflow-hidden shadow-card">
-          <!-- ONE Single Unified Text Block at the Top -->
+          <!-- ONE Single Unified Header -->
           <div class="p-6 sm:p-10 border-b hairline space-y-4">
             <div class="flex flex-wrap items-start justify-between gap-4">
               <div class="space-y-2 max-w-3xl">
@@ -2067,7 +2070,6 @@
               ${escapeHTML(project.challenge || project.solution || '')}
             </p>
 
-            <!-- Clean Deliverables / Tags Row -->
             <div class="flex flex-wrap items-center gap-2 pt-1">
               ${(project.tools || []).map((tool, tIdx) => `
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-charcoalelevated border hairline text-xs text-crispwhite">
@@ -2084,15 +2086,18 @@
             </div>
           </div>
 
-          <!-- Seamless Scrollable Brand Presentation (All Images Combined in One Stream) -->
-          ${slots.length === 0 ? `
-            <div class="p-12 text-center space-y-3">
-              <p class="text-sm text-lightsilver">No brand visuals uploaded yet.</p>
-              ${isEditMode ? `<button onclick="addBrandPresentationImage('${project.id}')" class="px-4 py-2 rounded-xl bg-limeaccent text-obsidian font-mono text-xs font-semibold">+ Add First Image</button>` : ''}
+          <!-- ONE Single Continuous Presentation Area (Zero Repeated Empty Text) -->
+          ${visibleSlots.length === 0 ? `
+            <div class="w-full min-h-[260px] bg-obsidian flex items-center justify-center p-10">
+              ${isEditMode ? `
+                <button onclick="addBrandPresentationImage('${project.id}')" class="px-5 py-3 rounded-xl bg-limeaccent hover:bg-limehover text-obsidian font-mono text-xs font-bold uppercase tracking-wider">
+                  + Upload Brand Presentation Image
+                </button>
+              ` : ''}
             </div>
           ` : `
             <div class="w-full flex flex-col bg-obsidian">
-              ${slots.map((slot, sIdx) => {
+              ${visibleSlots.map(({ slot, idx: sIdx }) => {
                 const imgSrc = slot.image || '';
                 const isVideo = typeof imgSrc === 'string' && (imgSrc.startsWith('data:video/') || /\.(mp4|webm|mov)(\?|$)/i.test(imgSrc));
 
@@ -2101,7 +2106,7 @@
                     ${isEditMode ? `
                       <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-2.5 bg-charcoalelevated border-b hairline">
                         <span class="font-mono text-[11px] uppercase tracking-wider text-limeaccent font-semibold">
-                          Image ${String(sIdx + 1).padStart(2, '0')}
+                          Slide ${String(sIdx + 1).padStart(2, '0')}
                         </span>
                         <div class="flex items-center gap-2">
                           <label class="cursor-pointer px-3 py-1 rounded-lg border hairline-lime bg-charcoal hover:bg-limeaccent hover:text-obsidian text-[11px] font-mono text-limeaccent font-semibold transition-all">
@@ -2116,18 +2121,17 @@
                       </div>
                     ` : ''}
 
-                    <div onclick="openLightbox('${imgSrc}', '${escapeHTML(slot.label || project.title)}')"
+                    <div onclick="${imgSrc ? `openLightbox('${imgSrc}', '${escapeHTML(project.title)}')` : ''}"
                          ondragover="handleSlotDragOver(event)"
                          ondragleave="handleSlotDragLeave(event)"
                          ondrop="handleSlotDrop(event, 'projectSlot', '${project.id}', ${sIdx})"
-                         class="cursor-pointer group relative w-full bg-obsidian flex items-center justify-center">
+                         class="${imgSrc ? 'cursor-pointer' : ''} group relative w-full bg-obsidian flex items-center justify-center">
                       ${imgSrc
                         ? (isVideo
                             ? `<video webkit-playsinline preload="metadata" src="${imgSrc}" class="w-full h-auto block" muted loop playsinline autoplay></video>`
-                            : `<img src="${imgSrc}" alt="${escapeHTML(slot.label || project.title)}" class="w-full h-auto block select-none" />`)
-                        : `<div class="w-full py-16 px-6 text-center bg-charcoal/40 space-y-1">
-                             <span class="font-mono text-xs uppercase tracking-wider text-lightsilver block">Empty Visual Slot #${sIdx + 1}</span>
-                             <span class="text-xs text-lightsilver/70 block">${isEditMode ? 'Drop an image here or click Upload / Replace above' : 'No image uploaded'}</span>
+                            : `<img src="${imgSrc}" alt="${escapeHTML(project.title)}" class="w-full h-auto block select-none" />`)
+                        : `<div class="w-full py-14 px-6 text-center bg-charcoal/30">
+                             <span class="font-mono text-xs text-lightsilver/70">Drop image here or click Upload / Replace above</span>
                            </div>`}
                     </div>
                   </div>
