@@ -2016,6 +2016,31 @@
       openCaseStudyModal(projectId);
     };
 
+    window.handleBrandGuideUpload = function (event, projectId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const project = portfolioState.projects.find(p => p.id === projectId);
+      if (!project) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        project.brandGuideUrl = e.target.result;
+        project.brandGuideName = file.name;
+        if (typeof savePortfolioState === 'function') savePortfolioState();
+        openCaseStudyModal(projectId);
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.removeBrandGuide = function (projectId) {
+      const project = portfolioState.projects.find(p => p.id === projectId);
+      if (!project) return;
+      delete project.brandGuideUrl;
+      delete project.brandGuideName;
+      if (typeof savePortfolioState === 'function') savePortfolioState();
+      openCaseStudyModal(projectId);
+    };
+
     const origOpenModal = window.openCaseStudyModal;
     window.openCaseStudyModal = function (projectId) {
       origOpenModal(projectId);
@@ -2033,10 +2058,11 @@
       if (!content) return;
 
       const allSlots = Array.isArray(project.slots) ? project.slots : [];
-      // In normal view, show ONLY slots that actually have an image/video (zero empty slot text!)
       const visibleSlots = isEditMode
         ? allSlots.map((slot, idx) => ({ slot, idx }))
         : allSlots.map((slot, idx) => ({ slot, idx })).filter(item => item.slot && item.slot.image);
+
+      const hasGuide = Boolean(project.brandGuideUrl);
 
       content.innerHTML = `
         <div class="rounded-2xl border hairline bg-charcoal overflow-hidden shadow-card">
@@ -2056,12 +2082,32 @@
                 </h2>
               </div>
 
-              ${isEditMode ? `
-                <button onclick="addBrandPresentationImage('${project.id}')"
-                        class="px-4 py-2.5 rounded-xl bg-limeaccent hover:bg-limehover text-obsidian text-xs font-mono uppercase tracking-wider font-bold transition-all shrink-0">
-                  + Add Image
-                </button>
-              ` : ''}
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                ${hasGuide ? `
+                  <a href="${project.brandGuideUrl}" target="_blank" download="${escapeHTML(project.brandGuideName || 'Brand-Guide.pdf')}"
+                     class="px-4 py-2.5 rounded-xl border hairline-lime bg-charcoalelevated hover:bg-limeaccent hover:text-obsidian text-xs font-mono uppercase tracking-wider text-limeaccent font-bold transition-all inline-flex items-center gap-2">
+                    <span>Brand Guide</span>
+                    <span aria-hidden="true">&nearr;</span>
+                  </a>
+                ` : ''}
+
+                ${isEditMode ? `
+                  <label class="cursor-pointer px-4 py-2.5 rounded-xl border hairline bg-charcoalelevated hover:border-limeaccent text-xs font-mono uppercase tracking-wider text-crispwhite font-semibold transition-all">
+                    ${hasGuide ? 'Replace Guide PDF' : '+ Upload Brand Guide'}
+                    <input type="file" accept=".pdf,image/*" class="hidden" onchange="handleBrandGuideUpload(event, '${project.id}')" />
+                  </label>
+                  ${hasGuide ? `
+                    <button onclick="removeBrandGuide('${project.id}')"
+                            class="px-3 py-2.5 rounded-xl border border-red-500/40 bg-red-500/15 hover:bg-red-500/30 text-xs font-mono text-red-300 font-semibold transition-all">
+                      Remove Guide
+                    </button>
+                  ` : ''}
+                  <button onclick="addBrandPresentationImage('${project.id}')"
+                          class="px-4 py-2.5 rounded-xl bg-limeaccent hover:bg-limehover text-obsidian text-xs font-mono uppercase tracking-wider font-bold transition-all">
+                    + Add Image
+                  </button>
+                ` : ''}
+              </div>
             </div>
 
             <p ${isEditMode ? 'contenteditable="true"' : ''}
@@ -2086,7 +2132,7 @@
             </div>
           </div>
 
-          <!-- ONE Single Continuous Presentation Area (Zero Repeated Empty Text) -->
+          <!-- ONE Single Continuous Presentation Area -->
           ${visibleSlots.length === 0 ? `
             <div class="w-full min-h-[260px] bg-obsidian flex items-center justify-center p-10">
               ${isEditMode ? `
