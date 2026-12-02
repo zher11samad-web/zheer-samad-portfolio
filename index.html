@@ -3410,4 +3410,18 @@
     setInterval(injectSyncToPhoneButton, 500);
   })();
 </script>
+<script id="zheer-live-year">
+  (function () {
+    function updateLiveCopyrightYear() {
+      const year = String(new Date().getFullYear());
+      document.querySelectorAll('footer *, p, span, div').forEach(el => {
+        if (el.children.length === 0 && /©\s*20\d{2}/.test(el.textContent)) {
+          el.textContent = el.textContent.replace(/©\s*20\d{2}/g, '© ' + year);
+        }
+      });
+    }
+    updateLiveCopyrightYear();
+    document.addEventListener('DOMContentLoaded', updateLiveCopyrightYear);
+  })();
+</script>
 </body></html>
