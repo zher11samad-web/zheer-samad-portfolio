@@ -2163,4 +2163,66 @@
     };
   })();
 </script>
+<script id="zheer-header-fix">
+  (function () {
+    function fixCorruptedHeaderAndContact() {
+      const badStrings = [
+        '+ Upload Brand Guide',
+        'Upload / Replace',
+        'Drop image here or click Upload / Replace above',
+        'Replace PDF / Image',
+        '+ Upload PDF / Image'
+      ];
+
+      // 1. Fix any corrupted fields inside portfolioState
+      if (typeof portfolioState === 'object' && portfolioState) {
+        let changed = false;
+        const cleanObj = (obj) => {
+          if (!obj || typeof obj !== 'object') return;
+          for (const k of Object.keys(obj)) {
+            if (typeof obj[k] === 'string' && badStrings.some(b => obj[k].includes(b))) {
+              if (k.toLowerCase().includes('name') || k.toLowerCase().includes('brand')) obj[k] = 'ZHEER SAMAD';
+              else if (k.toLowerCase().includes('email')) obj[k] = 'zher11samad@gmail.com';
+              else if (k.toLowerCase().includes('linkedin')) obj[k] = 'LinkedIn';
+              else obj[k] = '';
+              changed = true;
+            } else if (typeof obj[k] === 'object') {
+              cleanObj(obj[k]);
+            }
+          }
+        };
+        cleanObj(portfolioState);
+        if (changed && typeof savePortfolioState === 'function') {
+          try { savePortfolioState(); } catch (e) {}
+        }
+      }
+
+      // 2. Immediately restore Navbar brand title & Hero contact buttons in DOM
+      document.querySelectorAll('header span, nav span, header a, nav a').forEach(el => {
+        if (badStrings.some(b => el.textContent && el.textContent.trim().toLowerCase() === b.toLowerCase())) {
+          el.textContent = 'ZHEER SAMAD';
+        }
+      });
+
+      document.querySelectorAll('a[href^="mailto:"], button, a').forEach(el => {
+        const txt = (el.textContent || '').trim();
+        if (txt === 'Upload / Replace' || txt === '+ Upload Brand Guide') {
+          const span = el.querySelector('span') || el;
+          span.textContent = 'zher11samad@gmail.com';
+        }
+        if (txt.includes('Drop image here or click Upload / Replace')) {
+          const span = el.querySelector('span') || el;
+          span.textContent = 'LinkedIn';
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', fixCorruptedHeaderAndContact);
+    } else {
+      fixCorruptedHeaderAndContact();
+    }
+    setTimeout(fixCorruptedHeaderAndContact, 300);
+  })();
+</script>
 </body></html>
