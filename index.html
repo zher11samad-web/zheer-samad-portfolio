@@ -765,7 +765,7 @@
             type: 'pdf'
           },
           slots: [
-            { label: 'Logo & Brand — Main Visual', image: '', aspect: 'aspect-[16/10]' },
+            { label: 'Logo & Brand — Main Visual', image: './all%20works/logos%20and%20brand/playtrix/test-brand-1-cover.jpg', aspect: 'aspect-[16/10]', fit: 'cover' },
             { label: 'Identity Frame 02', image: '', aspect: 'aspect-[4/3]' },
             { label: 'Identity Frame 03', image: '', aspect: 'aspect-[4/3]' },
             { label: 'Identity Frame 04', image: '', aspect: 'aspect-[4/3]' }
@@ -922,6 +922,9 @@
                 if (!cur.brandMedia && !cur.brandMediaDeleted && defProj.brandMedia) {
                   cur.brandMedia = JSON.parse(JSON.stringify(defProj.brandMedia));
                 }
+                if ((!cur.slots || !cur.slots[0] || !cur.slots[0].image) && !cur.brandMediaDeleted && defProj.slots && defProj.slots[0] && defProj.slots[0].image) {
+                  cur.slots = JSON.parse(JSON.stringify(defProj.slots));
+                }
               } else if (defProj.id === 'win-automotive' || defProj.id === 'win-social-media' || !cur.slots || cur.slots.length < defProj.slots.length || !cur.slots[0].image) {
                 Object.assign(cur, JSON.parse(JSON.stringify(defProj)));
               }
@@ -1074,7 +1077,7 @@
                 ${coverSlot.image
                   ? (isVideo
                       ? `<video webkit-playsinline src="${coverSlot.image}" poster="${coverSlot.image.replace(/\.mp4$/i, '.jpg')}" preload="metadata" class="w-full h-full ${coverFitClass}" muted loop playsinline autoplay></video>`
-                      : `<img loading="lazy" decoding="async" src="${coverSlot.image}" alt="${escapeHTML(project.title)}" class="w-full h-full ${coverFitClass} group-hover:scale-[1.02] transition-transform duration-500" />`)
+                      : `<img loading="lazy" decoding="async" ${project.brandMedia && project.brandMedia.type === 'pdf' ? `onclick="openCaseStudyModal('${project.id}')"` : ''} src="${coverSlot.image}" alt="${escapeHTML(project.title)}" class="${project.brandMedia && project.brandMedia.type === 'pdf' ? 'cursor-pointer ' : ''}w-full h-full ${coverFitClass} group-hover:scale-[1.02] transition-transform duration-500" />`)
                   : (project.brandMedia && project.brandMedia.type === 'pdf'
                       ? `<div onclick="openCaseStudyModal('${project.id}')" class="cursor-pointer w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#2D2F31] via-[#232526] to-[#1D1F20] relative overflow-hidden select-none">
                            <div class="relative z-10 w-12 h-12 rounded-xl border border-limeaccent/60 bg-charcoal text-limeaccent flex items-center justify-center mb-3 group-hover:scale-110 group-hover:bg-limeaccent group-hover:text-obsidian transition-all">
@@ -1148,7 +1151,7 @@
             </div>
 
             <div class="px-5 py-3.5 border-t hairline bg-charcoalelevated/70 flex items-center justify-between">
-              <span class="text-xs font-mono text-lightsilver">${(project.brandMedia && project.brandMedia.type === 'pdf' && !project.slots.some(s => s.image)) ? 'Brand Guide PDF' : `${project.slots.filter(s => s.image).length || project.slots.length} Visuals`}</span>
+              <span class="text-xs font-mono text-lightsilver">${(project.brandMedia && project.brandMedia.type === 'pdf' && !project.slots.slice(1).some(s => s.image)) ? 'Brand Guide PDF' : `${project.slots.filter(s => s.image).length || project.slots.length} Visuals`}</span>
               <button onclick="openCaseStudyModal('${project.id}')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border hairline-lime bg-limeaccent/10 hover:bg-limeaccent hover:text-obsidian text-limeaccent text-xs font-mono uppercase tracking-wider font-semibold transition-all shadow-sm focus-visible:ring-2 focus-visible:ring-limeaccent">
                 <span>View More</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
@@ -2341,8 +2344,13 @@
           : null;
         portfolioState.projects = saved.projects;
         const savedLogoBrand = portfolioState.projects.find(p => p.id === 'win-logo-brand');
-        if (savedLogoBrand && !savedLogoBrand.brandMedia && !savedLogoBrand.brandMediaDeleted && defaultLogoBrand && defaultLogoBrand.brandMedia) {
-          savedLogoBrand.brandMedia = JSON.parse(JSON.stringify(defaultLogoBrand.brandMedia));
+        if (savedLogoBrand && !savedLogoBrand.brandMediaDeleted && defaultLogoBrand) {
+          if (!savedLogoBrand.brandMedia && defaultLogoBrand.brandMedia) {
+            savedLogoBrand.brandMedia = JSON.parse(JSON.stringify(defaultLogoBrand.brandMedia));
+          }
+          if ((!savedLogoBrand.slots || !savedLogoBrand.slots[0] || !savedLogoBrand.slots[0].image) && defaultLogoBrand.slots && defaultLogoBrand.slots[0] && defaultLogoBrand.slots[0].image) {
+            savedLogoBrand.slots = JSON.parse(JSON.stringify(defaultLogoBrand.slots));
+          }
         }
         if (typeof renderProjects === 'function') {
           try { renderProjects(); } catch (e) {}
