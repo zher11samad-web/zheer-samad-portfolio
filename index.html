@@ -2819,4 +2819,53 @@
     }
   })();
 </script>
+<script id="zheer-phone-sync">
+  (function () {
+    // 1. Auto-load baked-in Laptop Sync State if present so phones & all devices see laptop edits immediately
+    window.ZHEER_SYNCED_STATE = window.ZHEER_SYNCED_STATE || null;
+    if (window.ZHEER_SYNCED_STATE && typeof portfolioState === 'object') {
+      if (Array.isArray(window.ZHEER_SYNCED_STATE.projects)) {
+        portfolioState.projects = window.ZHEER_SYNCED_STATE.projects;
+      }
+      if (window.ZHEER_SYNCED_STATE.siteCopy) {
+        portfolioState.siteCopy = Object.assign({}, portfolioState.siteCopy || {}, window.ZHEER_SYNCED_STATE.siteCopy);
+      }
+      if (typeof renderProjects === 'function') {
+        try { renderProjects(); } catch (e) {}
+      }
+    }
+
+    // 2. Add "Sync to Phone" button inside the Studio Edit Mode bar
+    function injectSyncToPhoneButton() {
+      if (typeof isEditMode === 'undefined' || !isEditMode) return;
+      if (document.getElementById('zheerSyncToPhoneBtn')) return;
+
+      const importBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Import Backup JSON'));
+      if (!importBtn) return;
+
+      const syncBtn = document.createElement('button');
+      syncBtn.id = 'zheerSyncToPhoneBtn';
+      syncBtn.type = 'button';
+      syncBtn.className = 'px-3.5 py-1.5 rounded-lg bg-limeaccent hover:bg-limehover text-obsidian font-mono text-xs font-bold uppercase tracking-wider transition-all';
+      syncBtn.textContent = 'Sync to Phone';
+      syncBtn.title = 'Download sync file to publish your laptop edits to your phone';
+      syncBtn.onclick = function () {
+        if (typeof savePortfolioState === 'function') savePortfolioState();
+        const payload = JSON.stringify(portfolioState, null, 2);
+        const blob = new Blob([payload], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'portfolio-sync.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        alert('Saved portfolio-sync.json! Now double-click "Sync-To-Phone.bat" on your Desktop to update your phone.');
+      };
+
+      importBtn.parentElement.insertBefore(syncBtn, importBtn);
+    }
+
+    setInterval(injectSyncToPhoneButton, 500);
+  })();
+</script>
 </body></html>
