@@ -1992,4 +1992,217 @@
     }, true);
   })();
 </script>
+<script id="zheer-brand-sections">
+  (function () {
+    function ensureBrandSections(project) {
+      if (!project || project.category !== 'Logo & Brand') return;
+      if (Array.isArray(project.brandSections) && project.brandSections.length > 0) return;
+
+      const slots = Array.isArray(project.slots) ? project.slots : [];
+      const defaults = [
+        {
+          id: 'sec_logo_' + project.id,
+          tag: '01 / LOGO MARK & CONSTRUCTION',
+          title: 'Primary Logo System & Clearspace',
+          description: 'Core brand mark, geometric proportions, monogram construction, and monochrome variations engineered for legibility across all scales.',
+          slotIndexes: slots.length > 0 ? [0] : []
+        },
+        {
+          id: 'sec_color_' + project.id,
+          tag: '02 / COLOR PALETTE & TYPOGRAPHY',
+          title: 'Visual Tone, Color Tokens & Type Hierarchy',
+          description: 'Primary and accent color system paired with display and editorial typography defining the brand voice.',
+          slotIndexes: slots.length > 1 ? [1] : []
+        },
+        {
+          id: 'sec_apps_' + project.id,
+          tag: '03 / BRAND APPLICATIONS & MOCKUPS',
+          title: 'Real-World Touchpoints & Packaging',
+          description: 'Applied brand identity across stationery, signage, packaging, and digital surfaces.',
+          slotIndexes: slots.length > 2 ? slots.slice(2).map((_, idx) => idx + 2) : []
+        }
+      ];
+
+      project.brandSections = defaults;
+      if (typeof savePortfolioState === 'function') {
+        try { savePortfolioState(); } catch (e) {}
+      }
+    }
+
+    window.updateBrandSectionField = function (projectId, secIdx, field, value) {
+      const project = portfolioState.projects.find(p => p.id === projectId);
+      if (!project || !project.brandSections || !project.brandSections[secIdx]) return;
+      project.brandSections[secIdx][field] = value.trim();
+      if (typeof savePortfolioState === 'function') savePortfolioState();
+    };
+
+    window.deleteBrandSection = function (projectId, secIdx) {
+      const project = portfolioState.projects.find(p => p.id === projectId);
+      if (!project || !project.brandSections) return;
+      project.brandSections.splice(secIdx, 1);
+      if (typeof savePortfolioState === 'function') savePortfolioState();
+      openCaseStudyModal(projectId);
+    };
+
+    window.addBrandSection = function (projectId) {
+      const project = portfolioState.projects.find(p => p.id === projectId);
+      if (!project) return;
+      ensureBrandSections(project);
+      const nextNum = String(project.brandSections.length + 1).padStart(2, '0');
+      project.brandSections.push({
+        id: 'sec_' + Date.now(),
+        tag: nextNum + ' / BRAND SECTION',
+        title: 'New Brand Identity Section',
+        description: 'Click in Studio Edit Mode to describe this brand identity pillar, guidelines, or visual system.',
+        slotIndexes: []
+      });
+      if (typeof savePortfolioState === 'function') savePortfolioState();
+      openCaseStudyModal(projectId);
+    };
+
+    window.addFrameToBrandSection = function (projectId, secIdx) {
+      const project = portfolioState.projects.find(p => p.id === projectId);
+      if (!project) return;
+      ensureBrandSections(project);
+      if (!Array.isArray(project.slots)) project.slots = [];
+      const newSlotIdx = project.slots.length;
+      project.slots.push({
+        image: '',
+        label: 'Brand Visual Frame ' + (newSlotIdx + 1),
+        aspect: 'aspect-[16/10]',
+        fit: 'contain'
+      });
+      project.brandSections[secIdx].slotIndexes.push(newSlotIdx);
+      if (typeof savePortfolioState === 'function') savePortfolioState();
+      openCaseStudyModal(projectId);
+    };
+
+    const origOpenModal = window.openCaseStudyModal;
+    window.openCaseStudyModal = function (projectId) {
+      origOpenModal(projectId);
+      const project = portfolioState.projects.find(p => p.id === projectId);
+      if (!project || project.category !== 'Logo & Brand') return;
+
+      ensureBrandSections(project);
+      const content = document.getElementById('caseStudyModalContent');
+      if (!content) return;
+
+      // Replace the flat Project Visuals block with spacious modular Brand Sections
+      const headings = content.querySelectorAll('h3');
+      let flatVisualsWrapper = null;
+      headings.forEach(h => {
+        if (h.textContent && h.textContent.includes('Project Visuals')) {
+          flatVisualsWrapper = h.closest('.space-y-4');
+        }
+      });
+
+      const brandSectionsHtml = `
+        <div class="space-y-10 pt-4">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b hairline pb-4">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-limeaccent font-semibold block">Modular Brand Book</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-crispwhite mt-1">Brand Identity Sections</h3>
+            </div>
+            ${isEditMode ? `
+              <button onclick="addBrandSection('${project.id}')" class="px-4 py-2.5 rounded-xl border hairline-lime bg-charcoal hover:bg-limeaccent hover:text-obsidian text-xs font-mono uppercase tracking-wider text-limeaccent font-semibold transition-all">
+                + Add Brand Section
+              </button>
+            ` : ''}
+          </div>
+
+          ${project.brandSections.length === 0 ? `
+            <div class="rounded-2xl border hairline bg-charcoal p-8 text-center space-y-3">
+              <p class="text-sm text-lightsilver">No brand sections yet for this identity.</p>
+              ${isEditMode ? `<button onclick="addBrandSection('${project.id}')" class="px-4 py-2 rounded-xl bg-limeaccent text-obsidian font-mono text-xs font-semibold">+ Create First Section</button>` : ''}
+            </div>
+          ` : project.brandSections.map((sec, secIdx) => {
+            const validIndexes = (sec.slotIndexes || []).filter(idx => project.slots && project.slots[idx]);
+            return `
+              <section class="rounded-3xl border hairline bg-charcoal/95 p-6 sm:p-8 space-y-6 shadow-card">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b hairline pb-5">
+                  <div class="space-y-2 max-w-3xl">
+                    <span ${isEditMode ? 'contenteditable="true"' : ''}
+                          onblur="updateBrandSectionField('${project.id}', ${secIdx}, 'tag', this.innerText)"
+                          class="font-mono text-[11px] uppercase tracking-[0.22em] text-limeaccent font-semibold block focus:outline-none">
+                      ${escapeHTML(sec.tag)}
+                    </span>
+                    <h4 ${isEditMode ? 'contenteditable="true"' : ''}
+                        onblur="updateBrandSectionField('${project.id}', ${secIdx}, 'title', this.innerText)"
+                        class="font-serif text-2xl sm:text-3xl font-bold text-crispwhite leading-snug focus:outline-none">
+                      ${escapeHTML(sec.title)}
+                    </h4>
+                    <p ${isEditMode ? 'contenteditable="true"' : ''}
+                       onblur="updateBrandSectionField('${project.id}', ${secIdx}, 'description', this.innerText)"
+                       class="text-sm sm:text-base text-lightsilver leading-relaxed pt-1 focus:outline-none">
+                      ${escapeHTML(sec.description)}
+                    </p>
+                  </div>
+
+                  ${isEditMode ? `
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                      <button onclick="addFrameToBrandSection('${project.id}', ${secIdx})"
+                              class="px-3 py-1.5 rounded-xl border hairline-lime bg-charcoalelevated hover:bg-limeaccent/15 text-[11px] font-mono text-limeaccent font-medium transition-all">
+                        + Add Visual Frame
+                      </button>
+                      <button onclick="deleteBrandSection('${project.id}', ${secIdx})"
+                              class="px-3 py-1.5 rounded-xl border border-red-500/40 bg-red-500/10 hover:bg-red-500/20 text-[11px] font-mono text-red-300 font-medium transition-all">
+                        Delete Section
+                      </button>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <div class="grid grid-cols-1 ${validIndexes.length > 1 ? 'md:grid-cols-2' : ''} gap-6 items-start">
+                  ${validIndexes.map(sIdx => {
+                    const slot = project.slots[sIdx];
+                    const modalFitClass = slot.fit === 'contain' ? 'object-contain p-4' : 'object-cover';
+                    const modalBgClass = slot.fit === 'contain' ? 'bg-obsidian/95' : 'bg-charcoalelevated';
+                    const isVideo = typeof slot.image === 'string' && (slot.image.startsWith('data:video/') || /\.(mp4|webm|mov)(\?|$)/i.test(slot.image));
+                    return `
+                      <div class="rounded-2xl border hairline bg-charcoalelevated/60 p-4 space-y-3">
+                        <div onclick="openLightbox('${slot.image}', '${escapeHTML(slot.label)}')"
+                             ondragover="handleSlotDragOver(event)"
+                             ondragleave="handleSlotDragLeave(event)"
+                             ondrop="handleSlotDrop(event, 'projectSlot', '${project.id}', ${sIdx})"
+                             class="cursor-pointer group relative w-full ${slot.aspect || 'aspect-[16/10]'} rounded-xl ${modalBgClass} border hairline overflow-hidden transition-colors flex items-center justify-center">
+                          ${slot.image
+                            ? (isVideo
+                                ? `<video webkit-playsinline preload="metadata" src="${slot.image}" class="w-full h-full ${modalFitClass}" muted loop playsinline autoplay></video>`
+                                : `<img src="${slot.image}" alt="${escapeHTML(slot.label)}" class="w-full h-full ${modalFitClass} transition-transform duration-500 group-hover:scale-[1.02]" />`)
+                            : `<div class="text-center p-6 space-y-1">
+                                 <span class="font-mono text-xs uppercase tracking-wider text-lightsilver block">Empty Brand Frame</span>
+                                 <span class="text-[11px] text-lightsilver/70 block">${isEditMode ? 'Drop an image here or upload below' : 'No visual uploaded yet'}</span>
+                               </div>`}
+                        </div>
+                        <div class="flex items-center justify-between gap-2 px-1">
+                          <span ${isEditMode ? 'contenteditable="true"' : ''}
+                                onblur="updateSlotLabel('${project.id}', ${sIdx}, this.innerText)"
+                                class="font-mono text-xs text-lightsilver tracking-wide focus:outline-none">
+                            ${escapeHTML(slot.label || 'Brand Plate')}
+                          </span>
+                          ${isEditMode ? `
+                            <label class="cursor-pointer px-2.5 py-1 rounded-lg border hairline bg-charcoal hover:border-limeaccent text-[11px] font-mono text-limeaccent">
+                              Upload
+                              <input type="file" accept="image/*,video/*" class="hidden" onchange="handleSlotFileUpload(event, 'projectSlot', '${project.id}', ${sIdx})" />
+                            </label>
+                          ` : ''}
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </section>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      if (flatVisualsWrapper) {
+        flatVisualsWrapper.outerHTML = brandSectionsHtml;
+      } else {
+        content.insertAdjacentHTML('beforeend', brandSectionsHtml);
+      }
+    };
+  })();
+</script>
 </body></html>
