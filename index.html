@@ -292,13 +292,6 @@
       justify-content: center !important;
       gap: 2.5rem !important;
     }
-  /* Scroll performance override */
-    .scroll-reveal {
-      opacity: 1 !important;
-      transform: none !important;
-      transition: none !important;
-      will-change: auto !important;
-    }
 </style>
   <style id="zheer-mobile-header">
     @media (max-width: 767px) {
@@ -350,13 +343,6 @@
         flex-shrink: 0 !important;
       }
     }
-  /* Scroll performance override */
-    .scroll-reveal {
-      opacity: 1 !important;
-      transform: none !important;
-      transition: none !important;
-      will-change: auto !important;
-    }
 </style>
   <style id="zheer-card-glow-style">
     .zheer-glow-card {
@@ -394,13 +380,6 @@
     .zheer-mobile-perf .zheer-glow-card::before {
       display: none !important;
     }
-  /* Scroll performance override */
-    .scroll-reveal {
-      opacity: 1 !important;
-      transform: none !important;
-      transition: none !important;
-      will-change: auto !important;
-    }
 </style>
     
   <style id="modal-aspect-fix">
@@ -426,13 +405,43 @@
       object-fit: contain !important;
       display: block !important;
     }
-  /* Scroll performance override */
-    .scroll-reveal {
-      opacity: 1 !important;
-      transform: none !important;
-      transition: none !important;
-      will-change: auto !important;
+</style>
+<style id="mobile-visual-fit">
+  .scroll-reveal { opacity: 1 !important; transform: none !important; transition: none !important; will-change: auto !important; }
+  .mobile-pdf-open { display: none; }
+  @media (max-width: 767px) {
+    #projectsGrid [data-project-card] img,
+    #projectsGrid [data-project-card] video,
+    #caseStudyModalContent .modal-media-frame > img,
+    #caseStudyModalContent .modal-media-frame > video,
+    #heroImageContainer > img,
+    #heroImageContainer > video {
+      object-fit: contain !important;
     }
+    #caseStudyModalContent .modal-media-frame {
+      min-height: 0 !important;
+      max-height: 72svh !important;
+      height: auto !important;
+    }
+    #caseStudyModalContent .modal-media-frame > img,
+    #caseStudyModalContent .modal-media-frame > video {
+      max-height: 72svh !important;
+    }
+    .desktop-pdf-viewer { display: none !important; }
+    .mobile-pdf-open {
+      display: flex;
+      min-height: 64svh;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      color: #5EE82E;
+      font: 600 1rem var(--font-inter);
+      text-decoration: underline;
+      text-underline-offset: .25rem;
+      background: #181A1B;
+    }
+  }
 </style>
 </head>
 <body class="bg-slatebg text-crispwhite antialiased selection:bg-limeaccent selection:text-obsidian">
@@ -941,8 +950,8 @@
             solution: 'Developed full brand identity systems including primary lockups, custom wordmarks, symbol meaning frameworks, typography, color palettes, and real-world applications.',
             tools: ['Brand Guidelines', 'Logo Design', 'Visual Identity', 'Adobe Illustrator'],
             brandMedia: {
-              url: './all%20works/logos%20and%20brand/playtrix/test%20brand%201.pdf',
-              name: 'test brand 1.pdf',
+              url: './all%20works/logos%20and%20brand/playtrix/test%20brand%203.pdf',
+              name: 'test brand 3.pdf',
               type: 'pdf'
             },
             brandBooks: [
@@ -955,8 +964,8 @@
                 tools: ['Brand Guidelines', 'Logo Design', 'Visual Identity'],
                 coverImage: './all%20works/logos%20and%20brand/playtrix/test-brand-1-cover.jpg',
                 media: {
-                  url: './all%20works/logos%20and%20brand/playtrix/test%20brand%201.pdf',
-                  name: 'test brand 1.pdf',
+                  url: './all%20works/logos%20and%20brand/playtrix/test%20brand%203.pdf',
+                  name: 'test brand 3.pdf',
                   type: 'pdf'
                 }
               },
@@ -1983,7 +1992,7 @@
                    class="w-full bg-obsidian flex items-center justify-center">
                 ${media && media.url
                   ? (media.type === 'pdf'
-                      ? `<iframe src="${escapeHTML(media.url)}#toolbar=0&navpanes=0&view=FitH" class="w-full h-[82vh] border-0 bg-obsidian" title="${escapeHTML(book.title)}"></iframe>`
+                      ? `<iframe src="${escapeHTML(media.url)}#toolbar=0&navpanes=0&view=FitH" class="desktop-pdf-viewer w-full h-[82vh] border-0 bg-obsidian" title="${escapeHTML(book.title)}"></iframe><a class="mobile-pdf-open" href="${escapeHTML(media.url)}" target="_blank" rel="noopener">Open PDF</a>`
                       : (media.type === 'video'
                           ? `<video webkit-playsinline preload="metadata" src="${escapeHTML(media.url)}" controls muted loop playsinline autoplay class="w-full h-auto block"></video>`
                           : `<img data-lightbox-src="${escapeHTML(media.url)}" data-lightbox-label="${escapeHTML(book.title)}" onclick="openLightbox(this.dataset.lightboxSrc, this.dataset.lightboxLabel)" src="${escapeHTML(media.url)}" alt="${escapeHTML(book.title)}" class="cursor-pointer w-full h-auto block select-none" />`))
