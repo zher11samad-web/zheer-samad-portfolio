@@ -1992,7 +1992,7 @@
                    class="w-full bg-obsidian flex items-center justify-center">
                 ${media && media.url
                   ? (media.type === 'pdf'
-                      ? `<iframe src="${escapeHTML(media.url)}#toolbar=0&navpanes=0&view=FitH" class="desktop-pdf-viewer w-full h-[82vh] border-0 bg-obsidian" title="${escapeHTML(book.title)}"></iframe><a class="mobile-pdf-open" href="${escapeHTML(media.url)}" target="_blank" rel="noopener">Open PDF</a>`
+                      ? `<iframe src="${escapeHTML(media.url)}#toolbar=0&navpanes=0&view=FitH" class="desktop-pdf-viewer w-full h-[82vh] border-0 bg-obsidian" title="${escapeHTML(book.title)}"></iframe><a class="mobile-pdf-open" href="${escapeHTML(media.url)}" >Open PDF</a>`
                       : (media.type === 'video'
                           ? `<video webkit-playsinline preload="metadata" src="${escapeHTML(media.url)}" controls muted loop playsinline autoplay class="w-full h-auto block"></video>`
                           : `<img data-lightbox-src="${escapeHTML(media.url)}" data-lightbox-label="${escapeHTML(book.title)}" onclick="openLightbox(this.dataset.lightboxSrc, this.dataset.lightboxLabel)" src="${escapeHTML(media.url)}" alt="${escapeHTML(book.title)}" class="cursor-pointer w-full h-auto block select-none" />`))
