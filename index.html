@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
@@ -292,7 +292,14 @@
       justify-content: center !important;
       gap: 2.5rem !important;
     }
-  </style>
+  /* Scroll performance override */
+    .scroll-reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+      will-change: auto !important;
+    }
+</style>
   <style id="zheer-mobile-header">
     @media (max-width: 767px) {
       header {
@@ -343,7 +350,14 @@
         flex-shrink: 0 !important;
       }
     }
-  </style>
+  /* Scroll performance override */
+    .scroll-reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+      will-change: auto !important;
+    }
+</style>
   <style id="zheer-card-glow-style">
     .zheer-glow-card {
       position: relative;
@@ -380,7 +394,14 @@
     .zheer-mobile-perf .zheer-glow-card::before {
       display: none !important;
     }
-  </style>
+  /* Scroll performance override */
+    .scroll-reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+      will-change: auto !important;
+    }
+</style>
     
   <style id="modal-aspect-fix">
     #caseStudyModalContent .modal-media-frame {
@@ -405,7 +426,14 @@
       object-fit: contain !important;
       display: block !important;
     }
-  </style>
+  /* Scroll performance override */
+    .scroll-reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+      will-change: auto !important;
+    }
+</style>
 </head>
 <body class="bg-slatebg text-crispwhite antialiased selection:bg-limeaccent selection:text-obsidian">
   <div id="bgImgWrap" style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#232526;">
@@ -2685,23 +2713,7 @@
           rootMargin: '0px 0px -15px 0px'
         });
 
-        scrollRevealExitObserver = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (!entry.isIntersecting) {
-              const rect = entry.target.getBoundingClientRect();
-              if (rect.bottom < -60) {
-                entry.target.classList.remove('revealed');
-                entry.target.classList.add('from-above');
-              } else if (rect.top > window.innerHeight + 60) {
-                entry.target.classList.remove('revealed');
-                entry.target.classList.remove('from-above');
-              }
-            }
-          });
-        }, {
-          threshold: 0,
-          rootMargin: '100px 0px 100px 0px'
-        });
+
 
         document.querySelectorAll('.scroll-reveal').forEach(el => {
           const rect = el.getBoundingClientRect();
@@ -2709,7 +2721,6 @@
             el.classList.add('revealed');
           }
           scrollRevealEnterObserver.observe(el);
-          scrollRevealExitObserver.observe(el);
         });
 
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -2727,14 +2738,13 @@
       }
 
       function observeNewElements(container) {
-        if (!container || !scrollRevealEnterObserver || !scrollRevealExitObserver) return;
+        if (!container || !scrollRevealEnterObserver) return;
         container.querySelectorAll('.scroll-reveal').forEach(el => {
           const rect = el.getBoundingClientRect();
           if (rect.top < window.innerHeight && rect.bottom > 0) {
             el.classList.add('revealed');
           }
           scrollRevealEnterObserver.observe(el);
-          scrollRevealExitObserver.observe(el);
         });
       }
 
