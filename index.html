@@ -470,6 +470,23 @@
     }
   }
 </style>
+<style id="pdfjs-mobile-viewer-style">
+@media (max-width: 767px) {
+  .mobile-pdf-preview.is-open .mobile-pdf-cover { display: none !important; }
+  .mobile-pdf-preview .mobile-pdf-controls { display: none; }
+  .mobile-pdf-preview.is-open .mobile-pdf-controls {
+    display: flex; position: sticky; top: 0; z-index: 5;
+    align-items: center; justify-content: space-around; gap: .35rem;
+    padding: .5rem; background: #232526;
+  }
+  .mobile-pdf-controls button {
+    min-height: 44px; padding: .45rem .6rem; color: #5EE82E;
+    background: #181A1B; border: 1px solid #3A3D40; border-radius: .6rem;
+  }
+  .mobile-pdf-page { color: white; font: 12px var(--font-inter); }
+  .mobile-pdf-canvas canvas { display: block; width: 100%; height: auto; margin: 0 auto 1rem; }
+}
+</style>
 </head>
 <body class="bg-slatebg text-crispwhite antialiased selection:bg-limeaccent selection:text-obsidian">
   <div id="bgImgWrap" style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#232526;">
@@ -2020,12 +2037,12 @@
                 ${media && media.url
                   ? (media.type === 'pdf'
                       ? `<iframe src="${escapeHTML(media.url)}#toolbar=0&navpanes=0&view=FitH" class="desktop-pdf-viewer w-full h-[82vh] border-0 bg-obsidian" title="${escapeHTML(book.title)}"></iframe><div class="mobile-pdf-preview">
-  <button type="button" class="mobile-pdf-cover" onclick="this.parentElement.classList.add('is-open')">
+  <button type="button" class="mobile-pdf-cover" onclick="openMobilePdfPreview(this)">
     <img src="${escapeHTML(book.coverImage || '')}" alt="${escapeHTML(book.title)} cover" />
     <span>View brand book</span>
   </button>
-  <button type="button" class="mobile-pdf-close" onclick="this.parentElement.classList.remove('is-open')">Close PDF</button>
-  <iframe src="${escapeHTML(media.url)}#toolbar=0&navpanes=0&view=FitH" title="${escapeHTML(book.title)} PDF"></iframe>
+  <div class="mobile-pdf-controls"><button type="button" onclick="changeMobilePdfPage(this, -1)">Previous</button><span class="mobile-pdf-page">Page 1</span><button type="button" onclick="changeMobilePdfPage(this, 1)">Next</button><button type="button" onclick="closeMobilePdfPreview(this)">Close PDF</button></div>
+  <div class="mobile-pdf-canvas"></div>
 </div>`
                       : (media.type === 'video'
                           ? `<video webkit-playsinline preload="metadata" src="${escapeHTML(media.url)}" controls muted loop playsinline autoplay class="w-full h-auto block"></video>`
@@ -2977,6 +2994,75 @@
       }
     })();
   </script>
+<script type="module" id="pdfjs-viewer-script">
+const pdfjs = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.min.mjs');
+pdfjs.GlobalWorkerOptions.workerSrc =
+  'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.worker.min.mjs';
+
+const states = new WeakMap();
+
+window.openMobilePdfPreview = async function(button) {
+  const box = button.parentElement;
+  box.classList.add('is-open');
+  const host = box.querySelector('.mobile-pdf-canvas');
+  const label = box.querySelector('.mobile-pdf-page');
+
+  try {
+    let state = states.get(box);
+    if (!state) {
+      const doc = await pdfjs.getDocument(button.dataset.pdfUrl).promise;
+      state = { doc, page: 1, busy: false };
+      states.set(box, state);
+    }
+
+    async function render() {
+      if (state.busy) return;
+      state.busy = true;
+      try {
+        const page = await state.doc.getPage(state.page);
+        const base = page.getViewport({ scale: 1 });
+        const scale = Math.min((host.clientWidth || 360) / base.width, 2);
+        const viewport = page.getViewport({ scale });
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.ceil(viewport.width * ratio);
+        canvas.height = Math.ceil(viewport.height * ratio);
+        canvas.style.width = '100%';
+        canvas.style.height = 'auto';
+        host.replaceChildren(canvas);
+        label.textContent = `Page ${state.page} / ${state.doc.numPages}`;
+        await page.render({
+          canvasContext: canvas.getContext('2d'),
+          viewport,
+          transform: ratio === 1 ? null : [ratio, 0, 0, ratio, 0, 0]
+        }).promise;
+      } finally {
+        state.busy = false;
+      }
+    }
+
+    box._renderPdfPage = render;
+    await render();
+  } catch (error) {
+    host.textContent = 'Could not load the PDF. Check your connection and try again.';
+    console.error('PDF viewer error:', error);
+  }
+};
+
+window.changeMobilePdfPage = async function(button, amount) {
+  const box = button.closest('.mobile-pdf-preview');
+  const state = states.get(box);
+  if (!state) return;
+  state.page = Math.max(1, Math.min(state.doc.numPages, state.page + amount));
+  await box._renderPdfPage();
+};
+
+window.closeMobilePdfPreview = function(button) {
+  const box = button.closest('.mobile-pdf-preview');
+  box.classList.remove('is-open');
+  box.querySelector('.mobile-pdf-canvas').replaceChildren();
+};
+</script>
 </body>
 </html>
 
