@@ -381,16 +381,34 @@
       display: none !important;
     }
   </style>
-  <style id="modal-aspect-fix">
-    #caseStudyModalContent [class*="aspect-"] {
-      aspect-ratio: 4/5 !important;
-      min-height: 320px !important;
+    <style id="modal-aspect-fix">
+    #caseStudyModalContent .modal-media-frame {
+      display: block !important;
+      position: relative !important;
       width: 100% !important;
+      height: 440px !important;
+      min-height: 320px !important;
+      overflow: hidden !important;
     }
-    #caseStudyModalContent [class*="aspect-[16/"],
-    #caseStudyModalContent [class*="aspect-[4/3]"] {
-      aspect-ratio: 16/10 !important;
+    #caseStudyModalContent .modal-media-frame.is-landscape {
+      height: 340px !important;
       min-height: 260px !important;
+    }
+    @media (max-width: 640px) {
+      #caseStudyModalContent .modal-media-frame {
+        height: 360px !important;
+      }
+      #caseStudyModalContent .modal-media-frame.is-landscape {
+        height: 240px !important;
+      }
+    }
+    #caseStudyModalContent .modal-media-frame > img,
+    #caseStudyModalContent .modal-media-frame > video {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      display: block !important;
     }
   </style>
 </head>
@@ -1815,6 +1833,7 @@
                 const isVid = isVideoSource(slotSrc);
                 const modalBgClass = slot.fit === 'contain' ? 'bg-obsidian/90' : 'bg-charcoalelevated';
                 const fitClass = slot.fit === 'contain' ? 'object-contain' : 'object-cover';
+                const isLandscape = /16\/|4\/3/.test(slot.aspect || '');
                 return `
                   <div class="rounded-2xl border hairline bg-charcoal p-3 space-y-3 flex flex-col justify-between">
                     <div data-lightbox-src="${escapeHTML(slotSrc)}"
@@ -1823,7 +1842,7 @@
                          ondragover="handleSlotDragOver(event)"
                          ondragleave="handleSlotDragLeave(event)"
                          ondrop="handleSlotDrop(event, 'projectSlot', '${escapeHTML(project.id)}', ${sIdx})"
-                         class="cursor-pointer group relative w-full ${slot.aspect || 'aspect-[4/5]'} rounded-xl ${modalBgClass} border hairline overflow-hidden transition-colors flex items-center justify-center">
+                         class="modal-media-frame ${isLandscape ? 'is-landscape' : ''} cursor-pointer group relative w-full ${slot.aspect || 'aspect-[4/5]'} rounded-xl ${modalBgClass} border hairline overflow-hidden transition-colors">
                       ${slotSrc
                         ? `${isVid
                             ? `<video webkit-playsinline preload="metadata" src="${escapeHTML(slotSrc)}" controls muted loop autoplay playsinline class="w-full h-full ${fitClass} bg-obsidian"></video>`
@@ -2912,3 +2931,4 @@
   </script>
 </body>
 </html>
+
