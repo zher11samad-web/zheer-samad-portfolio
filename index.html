@@ -443,6 +443,33 @@
     }
   }
 </style>
+<style id="mobile-pdf-cover-view">
+  .mobile-pdf-preview { display: none; }
+  @media (max-width: 767px) {
+    .desktop-pdf-viewer { display: none !important; }
+    .mobile-pdf-preview { display: block; width: 100%; background: #181A1B; }
+    .mobile-pdf-cover {
+      display: flex; width: 100%; min-height: 60svh; padding: 1rem;
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 1rem; color: #5EE82E; background: #181A1B;
+      border: 0; font: 600 1rem var(--font-inter);
+    }
+    .mobile-pdf-cover img {
+      display: block; width: 100%; max-width: 420px; max-height: 55svh;
+      object-fit: contain; border-radius: .75rem;
+    }
+    .mobile-pdf-close, .mobile-pdf-preview iframe { display: none; }
+    .mobile-pdf-preview.is-open .mobile-pdf-cover { display: none; }
+    .mobile-pdf-preview.is-open .mobile-pdf-close {
+      display: block; min-height: 44px; margin: .75rem 1rem;
+      padding: .6rem 1rem; color: #5EE82E; background: #232526;
+      border: 1px solid rgba(255,255,255,.2); border-radius: .75rem;
+    }
+    .mobile-pdf-preview.is-open iframe {
+      display: block; width: 100%; height: 72svh; border: 0; background: #181A1B;
+    }
+  }
+</style>
 </head>
 <body class="bg-slatebg text-crispwhite antialiased selection:bg-limeaccent selection:text-obsidian">
   <div id="bgImgWrap" style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#232526;">
@@ -1992,7 +2019,14 @@
                    class="w-full bg-obsidian flex items-center justify-center">
                 ${media && media.url
                   ? (media.type === 'pdf'
-                      ? `<iframe src="${escapeHTML(media.url)}#toolbar=0&navpanes=0&view=FitH" class="desktop-pdf-viewer w-full h-[82vh] border-0 bg-obsidian" title="${escapeHTML(book.title)}"></iframe><a class="mobile-pdf-open" href="${escapeHTML(media.url)}" >Open PDF</a>`
+                      ? `<iframe src="${escapeHTML(media.url)}#toolbar=0&navpanes=0&view=FitH" class="desktop-pdf-viewer w-full h-[82vh] border-0 bg-obsidian" title="${escapeHTML(book.title)}"></iframe><div class="mobile-pdf-preview">
+  <button type="button" class="mobile-pdf-cover" onclick="this.parentElement.classList.add('is-open')">
+    <img src="${escapeHTML(book.coverImage || '')}" alt="${escapeHTML(book.title)} cover" />
+    <span>View brand book</span>
+  </button>
+  <button type="button" class="mobile-pdf-close" onclick="this.parentElement.classList.remove('is-open')">Close PDF</button>
+  <iframe src="${escapeHTML(media.url)}#toolbar=0&navpanes=0&view=FitH" title="${escapeHTML(book.title)} PDF"></iframe>
+</div>`
                       : (media.type === 'video'
                           ? `<video webkit-playsinline preload="metadata" src="${escapeHTML(media.url)}" controls muted loop playsinline autoplay class="w-full h-auto block"></video>`
                           : `<img data-lightbox-src="${escapeHTML(media.url)}" data-lightbox-label="${escapeHTML(book.title)}" onclick="openLightbox(this.dataset.lightboxSrc, this.dataset.lightboxLabel)" src="${escapeHTML(media.url)}" alt="${escapeHTML(book.title)}" class="cursor-pointer w-full h-auto block select-none" />`))
