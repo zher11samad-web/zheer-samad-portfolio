@@ -459,7 +459,7 @@
               <p data-editable="true" data-field="title" onblur="updateHeroField('title', this.innerText)" class="font-mono text-xs sm:text-sm uppercase tracking-[0.22em] text-limeaccent font-semibold">Graphic Designer &amp; 3D Artist | AI Creative Technologist</p>
             </div>
 
-            <p data-editable="true" data-field="heroBio" onblur="updateHeroField('heroBio', this.innerText)" class="text-lightsilver text-base sm:text-lg leading-relaxed max-w-2xl font-light">Graphic designer and 3D artist with a background in interior design. Holding a bachelor's degree from the College of Arts at Salahaddin University, my work combines architectural precision with creative visual storytelling across brand identities, commercial campaigns, 3D Visualization, and film set decoration.</p>
+            <p data-editable="true" data-field="heroBio" onblur="updateHeroField('heroBio', this.innerText)" class="text-lightsilver text-base sm:text-lg leading-relaxed max-w-2xl font-light">Graphic designer and 3D artist with a background in interior design. Holding a bachelor's degree from the College of Arts at Salahaddin University, my work combines architectural precision with creative visual storytelling across brand identities, commercial campaigns, 3D visualization, and film set decoration.</p>
 
             <div class="pt-2 flex flex-wrap items-center gap-3">
               <a href="mailto:zhersamad111@gmail.com" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-limeaccent text-obsidian font-semibold text-sm hover:bg-limehover shadow-limeglow transition-all" target="_blank" rel="noopener noreferrer">
@@ -1931,7 +1931,10 @@
                          class="modal-media-frame ${isLandscape ? 'is-landscape' : ''} cursor-pointer group relative w-full ${frameAspectClass} rounded-xl ${modalBgClass} border hairline overflow-hidden transition-colors">
                       ${slotSrc
                         ? `${isVid
-                            ? `<video webkit-playsinline preload="metadata" src="${escapeHTML(slotSrc)}#t=0.1" controls muted loop playsinline class="w-full h-auto ${fitClass} bg-obsidian" onerror="this.outerHTML='<div class=\\'p-6 text-center font-mono text-xs text-lightsilver\\'>Video file not uploaded yet to GitHub: ${escapeHTML(slot.label)}</div>'"></video>`
+                            ? `<video webkit-playsinline preload="metadata" src="${escapeHTML(slotSrc)}#t=0.1" controls muted loop playsinline onplay="this.nextElementSibling && this.nextElementSibling.classList.add('hidden')" onpause="this.nextElementSibling && this.nextElementSibling.classList.remove('hidden')" class="w-full h-auto ${fitClass} bg-obsidian cursor-pointer" onerror="this.outerHTML='<div class=\\'p-6 text-center font-mono text-xs text-lightsilver\\'>Video file not uploaded yet to GitHub: ${escapeHTML(slot.label)}</div>'"></video>
+                               <div onclick="event.stopPropagation(); const v = this.previousElementSibling; if (v && v.tagName === 'VIDEO') v.play().catch(()=>{});" class="cursor-pointer absolute inset-0 bg-obsidian/25 hover:bg-obsidian/10 transition-colors flex items-center justify-center">
+                                 <span class="w-14 h-14 rounded-full bg-charcoal/90 border hairline-lime text-limeaccent flex items-center justify-center text-base shadow-limeglow hover:scale-110 hover:bg-limeaccent hover:text-obsidian transition-all">&#9658;</span>
+                               </div>`
                             : `<img loading="lazy" decoding="async" src="${escapeHTML(slotSrc)}" alt="${escapeHTML(slot.label)}" class="w-full h-auto ${fitClass} group-hover:scale-[1.01] transition-transform duration-300" />`
                           }
                           ${!isVid ? `<div class="pointer-events-none absolute inset-0 bg-obsidian/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
@@ -2049,7 +2052,7 @@
                   ? (media.type === 'pdf'
                       ? `<iframe loading="lazy" src="${escapeHTML(safeMediaUrl)}#toolbar=0&navpanes=0&view=FitH" class="w-full h-[82vh] border-0 bg-obsidian" title="${escapeHTML(book.title)}"></iframe>`
                       : (media.type === 'video'
-                          ? `<video webkit-playsinline preload="metadata" src="${escapeHTML(safeMediaUrl)}" controls muted loop playsinline class="w-full h-auto block"></video>`
+                          ? `<video webkit-playsinline preload="metadata" src="${escapeHTML(safeMediaUrl)}#t=0.1" controls muted loop playsinline class="w-full h-auto block"></video>`
                           : `<img loading="lazy" decoding="async" data-lightbox-src="${escapeHTML(safeMediaUrl)}" data-lightbox-label="${escapeHTML(book.title)}" onclick="openLightbox(this.dataset.lightboxSrc, this.dataset.lightboxLabel)" src="${escapeHTML(safeMediaUrl)}" alt="${escapeHTML(book.title)}" class="cursor-pointer w-full h-auto block select-none" />`))
                   : `<div class="w-full min-h-[280px] flex flex-col items-center justify-center p-10 text-center space-y-3">
                        ${isEditMode ? `
@@ -2846,7 +2849,7 @@
         ? new IntersectionObserver((entries) => {
             entries.forEach(entry => {
               const vid = entry.target;
-              if (vid.closest('#projectsGrid')) return;
+              if (vid.closest('#projectsGrid, #caseStudyModalContent')) return;
               if (entry.isIntersecting) {
                 vid.play().catch(() => {});
               } else {
@@ -2874,7 +2877,7 @@
           vid.setAttribute('muted', '');
           vid.setAttribute('playsinline', '');
           vid.setAttribute('webkit-playsinline', '');
-          if (vid.closest('#projectsGrid')) {
+          if (vid.closest('#projectsGrid, #caseStudyModalContent')) {
             vid.pause();
             return;
           }
@@ -3016,14 +3019,3 @@
   </script>
 </body>
 </html>
-```
-
-### How to Push This Update (Takes 15 Seconds):
-1. **Export/save** the updated **`index.html`** into **`C:\Users\Zheer\Desktop\skill`** (delete the old `index.html` and rename the downloaded file to `index.html`).
-2. Run in PowerShell inside `C:\Users\Zheer\Desktop\skill`:
-```powershell
-git add index.html
-git commit -m "Show static video cover frames on 3D Product & Arts Videos card"
-git push
-```
-3. Wait **30 seconds** and refresh (`Ctrl + Shift + R`) — the card cover and mini-thumbnails will now show the real first frame of your 3D videos without autoplaying!
