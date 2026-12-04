@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-25T19:55:00Z",
+  "title": "Design System: Zheer Samad Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "canvas": { "role": "neutral", "displayName": "Slate Canvas", "canonical": "#7E8183" },
+      "surface": { "role": "neutral", "displayName": "Deep Charcoal", "canonical": "#232526" },
+      "surface-elevated": { "role": "neutral", "displayName": "Elevated Charcoal", "canonical": "#2D2F31" },
+      "primary": { "role": "primary", "displayName": "Lime Accent", "canonical": "#5EE82E" },
+      "text": { "role": "neutral", "displayName": "Crisp White", "canonical": "#FFFFFF" },
+      "text-muted": { "role": "neutral", "displayName": "Light Silver", "canonical": "#D6D8DA" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero name and section headers." },
+      "body": { "displayName": "Body", "purpose": "General reading and descriptions." },
+      "label": { "displayName": "Label", "purpose": "Navigation and metadata labels." }
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast action button.",
+      "html": "<button class=\"ds-btn-primary\">GET IN TOUCH</button>",
+      "css": ".ds-btn-primary { background: #5EE82E; color: #181A1B; padding: 12px 20px; border-radius: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; border: none; cursor: pointer; transition: background 0.2s; } .ds-btn-primary:hover { background: #6FF53F; }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Container for works and case studies.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-inner\">PROJECT TITLE</div></div>",
+      "css": ".ds-card { background: #232526; border: 1px solid rgba(255, 255, 255, 0.11); border-radius: 24px; padding: 40px; color: #FFFFFF; font-family: 'Cormorant Garamond', serif; font-size: 24px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Slate Studio",
+    "overview": "Architectural, high-contrast, editorial, and tactile. The system combines minimalist spatial precision with bold poster-like overlap, crisp grid discipline, and sharp lime accents on matte charcoal surfaces.",
+    "keyCharacteristics": [
+      "Grid Discipline: 56px architectural grid as the foundation.",
+      "High-Contrast Accents: Neon lime (#5EE82E) used sparingly for interaction and focus.",
+      "Editorial Typography: Dramatic serif displays paired with utilitarian mono labels.",
+      "Matte Surfaces: Deep charcoal cards (#232526) over a medium slate gray canvas (#7E8183)."
+    ],
+    "rules": [
+      { "name": "The Rarity Rule", "body": "The lime accent must occupy less than 5% of the visual field. Its power comes from its scarcity against the matte charcoal backdrop.", "section": "colors" },
+      { "name": "The Hairline Rule", "body": "Borders are always 1px (hairline) and use low-opacity white (11%) to maintain a sharp, technical architectural feel without adding visual bulk.", "section": "colors" },
+      { "name": "The Matte Depth Rule", "body": "Elements should feel like physical matte boards laid on a slate table. Overlap and border contrast define order; shadows are reserved for high-intensity 'glow' effects around lime accents only.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do maintain the 56px grid alignment for all major section transitions.",
+      "Do use JetBrains Mono for all metadata and interactive labels.",
+      "Do ensure the Lime Accent is always paired with a dark background for maximum 'glow.'"
+    ],
+    "donts": [
+      "Don't use gradients on surfaces; maintain the matte solid-color aesthetic.",
+      "Don't use standard sans-serif fonts for large editorial headlines.",
+      "Don't add heavy drop shadows to text; use contrast and size for hierarchy."
+    ]
+  }
+}
