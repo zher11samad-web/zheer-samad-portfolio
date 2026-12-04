@@ -752,7 +752,7 @@
     </div>
     <div class="relative max-w-7xl max-h-[88vh] flex flex-col items-center justify-center" onclick="event.stopPropagation()">
       <img decoding="async" id="lightboxImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Full Artwork Preview" class="max-w-full max-h-[82vh] w-auto h-auto object-contain rounded-xl shadow-card" />
-      <video webkit-playsinline preload="metadata" id="lightboxVideo" controls muted loop autoplay playsinline class="hidden max-w-full max-h-[82vh] rounded-xl shadow-card bg-obsidian"></video>
+      <video webkit-playsinline preload="none" id="lightboxVideo" controls muted loop autoplay playsinline class="hidden max-w-full max-h-[82vh] rounded-xl shadow-card bg-obsidian"></video>
       <p id="lightboxCaption" class="mt-3 text-center font-mono text-xs text-lightsilver tracking-wider uppercase"></p>
     </div>
   </div>
@@ -1095,6 +1095,21 @@
           return encodeAssetUrl(thumbPath);
         }
         return encodeAssetUrl(clean);
+      }
+
+      function getVideoThumbUrl(src) {
+        if (!src || typeof src !== 'string') return '';
+        let clean = src.replace(/^\.\//, '');
+        try {
+          clean = decodeURI(clean);
+        } catch (e) {}
+        if (/^all works\//i.test(clean)) {
+          const thumbPath = clean
+            .replace(/^all works\//i, 'all works/thumbs/')
+            .replace(/\.(mp4|webm|mov|ogg)(\?|$)/i, '.jpg');
+          return encodeAssetUrl(thumbPath);
+        }
+        return '';
       }
 
       function isVideoSource(src) {
@@ -1614,6 +1629,7 @@
           const rawCoverSrc = coverSlot.image && coverSlot.image !== '__IDB_MEDIA__' ? coverSlot.image : '';
           const coverSrc = encodeAssetUrl(rawCoverSrc);
           const isVideo = isVideoSource(rawCoverSrc);
+          const videoCoverThumb = isVideo ? getVideoThumbUrl(rawCoverSrc) : '';
           const coverFitClass = coverSlot.fit === 'contain' ? 'object-contain' : 'object-cover';
           const coverBgClass = coverSlot.fit === 'contain' ? 'bg-obsidian/90' : 'bg-charcoalelevated';
 
@@ -1626,8 +1642,8 @@
                      class="relative aspect-[16/10] w-full ${coverBgClass} border-b hairline overflow-hidden transition-colors flex items-center justify-center">
                   ${coverSrc
                     ? (isVideo
-                        ? `<div class="relative w-full h-full bg-obsidian overflow-hidden">
-                             <video webkit-playsinline preload="metadata" muted playsinline src="${escapeHTML(coverSrc)}#t=0.1" class="w-full h-full ${coverFitClass} pointer-events-none group-hover:scale-[1.02] transition-transform duration-500"></video>
+                        ? `<div class="relative w-full h-full bg-obsidian overflow-hidden flex items-center justify-center">
+                             ${videoCoverThumb ? `<img loading="lazy" decoding="async" src="${escapeHTML(videoCoverThumb)}" alt="${escapeHTML(project.title)}" onerror="this.style.display='none'" class="w-full h-full ${coverFitClass} group-hover:scale-[1.02] transition-transform duration-500" />` : ''}
                              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/20 to-transparent flex flex-col items-center justify-center">
                                <span class="w-12 h-12 rounded-full bg-charcoal/90 border hairline-lime text-limeaccent flex items-center justify-center text-sm shadow-limeglow group-hover:scale-110 group-hover:bg-limeaccent group-hover:text-obsidian transition-all">&#9658;</span>
                                <span class="mt-2 px-2.5 py-0.5 rounded-md bg-charcoal/90 border hairline-lime text-[10px] font-mono text-limeaccent uppercase tracking-widest font-semibold">3D Motion • ${project.slots.length} Videos</span>
@@ -1687,6 +1703,7 @@
                       const fullSlotSrc = encodeAssetUrl(rawThumbSrc);
                       const thumbSrc = getThumbAssetUrl(rawThumbSrc);
                       const slotIsVideo = isVideoSource(rawThumbSrc);
+                      const slotVideoThumb = slotIsVideo ? getVideoThumbUrl(rawThumbSrc) : '';
                       const thumbBgClass = slot.fit === 'contain' ? 'bg-obsidian/80' : 'bg-charcoalelevated';
                       const shortClipTitle = (slot.label || '').replace(/^3D Product & Arts Videos\s*-\s*/i, '');
                       return `
@@ -1698,8 +1715,8 @@
                              class="cursor-pointer relative aspect-[4/3] rounded-lg border hairline ${thumbBgClass} overflow-hidden hover:border-limeaccent transition-colors flex items-center justify-center">
                           ${thumbSrc
                             ? (slotIsVideo
-                                ? `<div class="relative w-full h-full bg-obsidian overflow-hidden">
-                                     <video webkit-playsinline preload="metadata" muted playsinline src="${escapeHTML(fullSlotSrc)}#t=0.1" class="w-full h-full object-cover pointer-events-none"></video>
+                                ? `<div class="relative w-full h-full bg-obsidian overflow-hidden flex items-center justify-center">
+                                     ${slotVideoThumb ? `<img loading="lazy" decoding="async" src="${escapeHTML(slotVideoThumb)}" alt="${escapeHTML(shortClipTitle)}" onerror="this.style.display='none'" class="w-full h-full object-cover" />` : ''}
                                      <div class="pointer-events-none absolute inset-0 bg-obsidian/45 flex flex-col items-center justify-center p-1 text-center">
                                        <span class="w-5 h-5 rounded-full bg-charcoal/90 border hairline-lime flex items-center justify-center text-limeaccent text-[8px] mb-0.5">&#9658;</span>
                                        <span class="font-mono text-[8px] text-crispwhite truncate w-full px-1 drop-shadow">${escapeHTML(shortClipTitle)}</span>
@@ -1916,6 +1933,7 @@
                 const rawSlotSrc = slot.image && slot.image !== '__IDB_MEDIA__' ? slot.image : '';
                 const slotSrc = encodeAssetUrl(rawSlotSrc);
                 const isVid = isVideoSource(rawSlotSrc);
+                const vidPoster = isVid ? getVideoThumbUrl(rawSlotSrc) : '';
                 const modalBgClass = slot.fit === 'contain' ? 'bg-obsidian/90' : 'bg-charcoalelevated';
                 const fitClass = isVid ? 'object-contain' : (slot.fit === 'contain' ? 'object-contain' : 'object-cover');
                 const isLandscape = /16\/|4\/3/.test(slot.aspect || '');
@@ -1931,7 +1949,7 @@
                          class="modal-media-frame ${isLandscape ? 'is-landscape' : ''} cursor-pointer group relative w-full ${frameAspectClass} rounded-xl ${modalBgClass} border hairline overflow-hidden transition-colors">
                       ${slotSrc
                         ? `${isVid
-                            ? `<video webkit-playsinline preload="metadata" src="${escapeHTML(slotSrc)}#t=0.1" controls muted loop playsinline onplay="this.nextElementSibling && this.nextElementSibling.classList.add('hidden')" onpause="this.nextElementSibling && this.nextElementSibling.classList.remove('hidden')" class="w-full h-auto ${fitClass} bg-obsidian cursor-pointer" onerror="this.outerHTML='<div class=\\'p-6 text-center font-mono text-xs text-lightsilver\\'>Video file not uploaded yet to GitHub: ${escapeHTML(slot.label)}</div>'"></video>
+                            ? `<video webkit-playsinline preload="none" ${vidPoster ? `poster="${escapeHTML(vidPoster)}"` : ''} src="${escapeHTML(slotSrc)}" controls muted loop playsinline onplay="this.nextElementSibling && this.nextElementSibling.classList.add('hidden')" onpause="this.nextElementSibling && this.nextElementSibling.classList.remove('hidden')" class="w-full h-auto ${fitClass} bg-obsidian cursor-pointer" onerror="this.outerHTML='<div class=\\'p-6 text-center font-mono text-xs text-lightsilver\\'>Video file not uploaded yet to GitHub: ${escapeHTML(slot.label)}</div>'"></video>
                                <div onclick="event.stopPropagation(); const v = this.previousElementSibling; if (v && v.tagName === 'VIDEO') v.play().catch(()=>{});" class="cursor-pointer absolute inset-0 bg-obsidian/25 hover:bg-obsidian/10 transition-colors flex items-center justify-center">
                                  <span class="w-14 h-14 rounded-full bg-charcoal/90 border hairline-lime text-limeaccent flex items-center justify-center text-base shadow-limeglow hover:scale-110 hover:bg-limeaccent hover:text-obsidian transition-all">&#9658;</span>
                                </div>`
@@ -2052,7 +2070,7 @@
                   ? (media.type === 'pdf'
                       ? `<iframe loading="lazy" src="${escapeHTML(safeMediaUrl)}#toolbar=0&navpanes=0&view=FitH" class="w-full h-[82vh] border-0 bg-obsidian" title="${escapeHTML(book.title)}"></iframe>`
                       : (media.type === 'video'
-                          ? `<video webkit-playsinline preload="metadata" src="${escapeHTML(safeMediaUrl)}#t=0.1" controls muted loop playsinline class="w-full h-auto block"></video>`
+                          ? `<video webkit-playsinline preload="none" src="${escapeHTML(safeMediaUrl)}" controls muted loop playsinline class="w-full h-auto block"></video>`
                           : `<img loading="lazy" decoding="async" data-lightbox-src="${escapeHTML(safeMediaUrl)}" data-lightbox-label="${escapeHTML(book.title)}" onclick="openLightbox(this.dataset.lightboxSrc, this.dataset.lightboxLabel)" src="${escapeHTML(safeMediaUrl)}" alt="${escapeHTML(book.title)}" class="cursor-pointer w-full h-auto block select-none" />`))
                   : `<div class="w-full min-h-[280px] flex flex-col items-center justify-center p-10 text-center space-y-3">
                        ${isEditMode ? `
