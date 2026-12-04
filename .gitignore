@@ -1,4 +1,9 @@
 ﻿*.orig
 *.backup-*
+*.bak-*
 *.ps1
+*.zip
+*.exe
 *.mov
+all works/3d videos/
+publish_site/
