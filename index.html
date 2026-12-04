@@ -1206,6 +1206,12 @@
         return { valid: true };
       }
 
+      function sanitizeMissingAssetPath(path) {
+        if (!path || typeof path !== 'string') return path;
+        if (/test-brand-1-cover\.jpg|penta-logo-book-cover\.jpg/i.test(path)) return '';
+        return path;
+      }
+
       function normalizePortfolioState(candidate) {
         const base = deepClone(DEFAULT_STATE);
         if (!candidate || typeof candidate !== 'object') return base;
@@ -1236,6 +1242,19 @@
         }
 
         merged.projects = merged.projects.filter(p => p && p.id !== 'win-logo-brand-penta');
+
+        merged.projects.forEach(p => {
+          if (Array.isArray(p.slots)) {
+            p.slots.forEach(s => {
+              if (s && s.image) s.image = sanitizeMissingAssetPath(s.image);
+            });
+          }
+          if (Array.isArray(p.brandBooks)) {
+            p.brandBooks.forEach(b => {
+              if (b && b.coverImage) b.coverImage = sanitizeMissingAssetPath(b.coverImage);
+            });
+          }
+        });
 
         for (let i = 0; i < base.projects.length; i++) {
           const defProj = base.projects[i];
