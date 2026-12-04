@@ -362,8 +362,9 @@
       position: relative !important;
       width: 100% !important;
       height: auto !important;
-      min-height: 220px !important;
-      max-height: 78vh !important;
+      aspect-ratio: auto !important;
+      min-height: 0 !important;
+      max-height: 82vh !important;
       overflow: hidden !important;
       background-color: #181A1B !important;
     }
@@ -373,9 +374,10 @@
       inset: auto !important;
       width: 100% !important;
       height: auto !important;
-      max-height: 78vh !important;
+      max-height: 82vh !important;
       object-fit: contain !important;
       display: block !important;
+      margin: 0 auto !important;
     }
   </style>
 </head>
@@ -1915,8 +1917,9 @@
                 const slotSrc = encodeAssetUrl(rawSlotSrc);
                 const isVid = isVideoSource(rawSlotSrc);
                 const modalBgClass = slot.fit === 'contain' ? 'bg-obsidian/90' : 'bg-charcoalelevated';
-                const fitClass = slot.fit === 'contain' ? 'object-contain' : 'object-cover';
+                const fitClass = isVid ? 'object-contain' : (slot.fit === 'contain' ? 'object-contain' : 'object-cover');
                 const isLandscape = /16\/|4\/3/.test(slot.aspect || '');
+                const frameAspectClass = slotSrc ? '' : (slot.aspect || 'aspect-[4/5]');
                 return `
                   <div class="rounded-2xl border hairline bg-charcoal p-3 space-y-3 flex flex-col justify-between">
                     <div data-lightbox-src="${escapeHTML(slotSrc)}"
@@ -1925,11 +1928,11 @@
                          ondragover="handleSlotDragOver(event)"
                          ondragleave="handleSlotDragLeave(event)"
                          ondrop="handleSlotDrop(event, 'projectSlot', '${escapeHTML(project.id)}', ${sIdx})"
-                         class="modal-media-frame ${isLandscape ? 'is-landscape' : ''} cursor-pointer group relative w-full ${slot.aspect || 'aspect-[4/5]'} rounded-xl ${modalBgClass} border hairline overflow-hidden transition-colors">
+                         class="modal-media-frame ${isLandscape ? 'is-landscape' : ''} cursor-pointer group relative w-full ${frameAspectClass} rounded-xl ${modalBgClass} border hairline overflow-hidden transition-colors">
                       ${slotSrc
                         ? `${isVid
-                            ? `<video webkit-playsinline preload="metadata" src="${escapeHTML(slotSrc)}#t=0.1" controls muted loop playsinline class="w-full h-full ${fitClass} bg-obsidian" onerror="this.outerHTML='<div class=\\'p-6 text-center font-mono text-xs text-lightsilver\\'>Video file not uploaded yet to GitHub: ${escapeHTML(slot.label)}</div>'"></video>`
-                            : `<img loading="lazy" decoding="async" src="${escapeHTML(slotSrc)}" alt="${escapeHTML(slot.label)}" class="w-full h-full ${fitClass} group-hover:scale-[1.01] transition-transform duration-300" />`
+                            ? `<video webkit-playsinline preload="metadata" src="${escapeHTML(slotSrc)}#t=0.1" controls muted loop playsinline class="w-full h-auto ${fitClass} bg-obsidian" onerror="this.outerHTML='<div class=\\'p-6 text-center font-mono text-xs text-lightsilver\\'>Video file not uploaded yet to GitHub: ${escapeHTML(slot.label)}</div>'"></video>`
+                            : `<img loading="lazy" decoding="async" src="${escapeHTML(slotSrc)}" alt="${escapeHTML(slot.label)}" class="w-full h-auto ${fitClass} group-hover:scale-[1.01] transition-transform duration-300" />`
                           }
                           ${!isVid ? `<div class="pointer-events-none absolute inset-0 bg-obsidian/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <span class="px-3.5 py-1.5 rounded-xl bg-limeaccent text-obsidian font-mono text-xs font-semibold uppercase flex items-center gap-1.5 shadow-card">
