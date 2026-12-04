@@ -1624,14 +1624,12 @@
                      class="relative aspect-[16/10] w-full ${coverBgClass} border-b hairline overflow-hidden transition-colors flex items-center justify-center">
                   ${coverSrc
                     ? (isVideo
-                        ? `<div class="relative w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#262A2D] via-[#1C1F21] to-[#121416] p-6 text-center overflow-hidden">
-                             <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 400 250" fill="none">
-                               <circle cx="200" cy="125" r="85" stroke="#5EE82E" stroke-width="0.7" stroke-dasharray="4 4"/>
-                               <polygon points="200,55 265,165 135,165" stroke="#5EE82E" stroke-width="0.6" fill="none"/>
-                             </svg>
-                             <span class="relative z-10 w-14 h-14 rounded-full bg-charcoal/95 border hairline-lime text-limeaccent flex items-center justify-center text-base shadow-limeglow group-hover:scale-110 group-hover:bg-limeaccent group-hover:text-obsidian transition-all">&#9658;</span>
-                             <span class="relative z-10 mt-3 px-3 py-1 rounded-lg bg-charcoal/90 border hairline-lime text-[10px] font-mono text-limeaccent uppercase tracking-widest font-semibold">3D Motion Reel • ${project.slots.length} Videos</span>
-                             <span class="relative z-10 mt-1.5 text-[11px] font-mono text-lightsilver/80">Click to Watch &amp; Browse Clips</span>
+                        ? `<div class="relative w-full h-full bg-obsidian overflow-hidden">
+                             <video webkit-playsinline preload="metadata" muted playsinline src="${escapeHTML(coverSrc)}#t=0.1" class="w-full h-full ${coverFitClass} pointer-events-none group-hover:scale-[1.02] transition-transform duration-500"></video>
+                             <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/20 to-transparent flex flex-col items-center justify-center">
+                               <span class="w-12 h-12 rounded-full bg-charcoal/90 border hairline-lime text-limeaccent flex items-center justify-center text-sm shadow-limeglow group-hover:scale-110 group-hover:bg-limeaccent group-hover:text-obsidian transition-all">&#9658;</span>
+                               <span class="mt-2 px-2.5 py-0.5 rounded-md bg-charcoal/90 border hairline-lime text-[10px] font-mono text-limeaccent uppercase tracking-widest font-semibold">3D Motion • ${project.slots.length} Videos</span>
+                             </div>
                            </div>`
                         : `<img loading="lazy" decoding="async" src="${escapeHTML(getThumbAssetUrl(rawCoverSrc))}" data-full-src="${escapeHTML(coverSrc)}" onerror="handleGridImageFallback(this)" alt="${escapeHTML(project.title)}" class="w-full h-full ${coverFitClass} group-hover:scale-[1.02] transition-transform duration-500" />`)
                     : `<div onclick="event.stopPropagation(); openImageSlotModal('projectSlot', '${escapeHTML(project.id)}', 0)" class="cursor-pointer w-full h-full">${renderPlaceholderSVG(coverSlot.label, 'Click or drag visual into window')}</div>`
@@ -1698,9 +1696,12 @@
                              class="cursor-pointer relative aspect-[4/3] rounded-lg border hairline ${thumbBgClass} overflow-hidden hover:border-limeaccent transition-colors flex items-center justify-center">
                           ${thumbSrc
                             ? (slotIsVideo
-                                ? `<div class="relative w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#26292B] to-[#161819] p-1.5 text-center">
-                                     <span class="w-6 h-6 rounded-full bg-charcoal border hairline-lime flex items-center justify-center text-limeaccent text-[9px] mb-1">&#9658;</span>
-                                     <span class="font-mono text-[9px] text-crispwhite/90 truncate w-full px-1">${escapeHTML(shortClipTitle)}</span>
+                                ? `<div class="relative w-full h-full bg-obsidian overflow-hidden">
+                                     <video webkit-playsinline preload="metadata" muted playsinline src="${escapeHTML(fullSlotSrc)}#t=0.1" class="w-full h-full object-cover pointer-events-none"></video>
+                                     <div class="pointer-events-none absolute inset-0 bg-obsidian/45 flex flex-col items-center justify-center p-1 text-center">
+                                       <span class="w-5 h-5 rounded-full bg-charcoal/90 border hairline-lime flex items-center justify-center text-limeaccent text-[8px] mb-0.5">&#9658;</span>
+                                       <span class="font-mono text-[8px] text-crispwhite truncate w-full px-1 drop-shadow">${escapeHTML(shortClipTitle)}</span>
+                                     </div>
                                    </div>`
                                 : `<img loading="lazy" decoding="async" src="${escapeHTML(thumbSrc)}" data-full-src="${escapeHTML(fullSlotSrc)}" onerror="handleGridImageFallback(this)" alt="${escapeHTML(slot.label)}" class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-300" />`)
                             : `<div class="w-full h-full flex flex-col items-center justify-center p-1.5 text-center">
@@ -1927,7 +1928,7 @@
                          class="modal-media-frame ${isLandscape ? 'is-landscape' : ''} cursor-pointer group relative w-full ${slot.aspect || 'aspect-[4/5]'} rounded-xl ${modalBgClass} border hairline overflow-hidden transition-colors">
                       ${slotSrc
                         ? `${isVid
-                            ? `<video webkit-playsinline preload="none" src="${escapeHTML(slotSrc)}" controls muted loop playsinline class="w-full h-full ${fitClass} bg-obsidian" onerror="this.outerHTML='<div class=\\'p-6 text-center font-mono text-xs text-lightsilver\\'>Video file not uploaded yet to GitHub: ${escapeHTML(slot.label)}</div>'"></video>`
+                            ? `<video webkit-playsinline preload="metadata" src="${escapeHTML(slotSrc)}#t=0.1" controls muted loop playsinline class="w-full h-full ${fitClass} bg-obsidian" onerror="this.outerHTML='<div class=\\'p-6 text-center font-mono text-xs text-lightsilver\\'>Video file not uploaded yet to GitHub: ${escapeHTML(slot.label)}</div>'"></video>`
                             : `<img loading="lazy" decoding="async" src="${escapeHTML(slotSrc)}" alt="${escapeHTML(slot.label)}" class="w-full h-full ${fitClass} group-hover:scale-[1.01] transition-transform duration-300" />`
                           }
                           ${!isVid ? `<div class="pointer-events-none absolute inset-0 bg-obsidian/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
@@ -2870,6 +2871,10 @@
           vid.setAttribute('muted', '');
           vid.setAttribute('playsinline', '');
           vid.setAttribute('webkit-playsinline', '');
+          if (vid.closest('#projectsGrid')) {
+            vid.pause();
+            return;
+          }
           if (videoVisibilityObserver) videoVisibilityObserver.observe(vid);
         });
       }
@@ -3008,3 +3013,14 @@
   </script>
 </body>
 </html>
+```
+
+### How to Push This Update (Takes 15 Seconds):
+1. **Export/save** the updated **`index.html`** into **`C:\Users\Zheer\Desktop\skill`** (delete the old `index.html` and rename the downloaded file to `index.html`).
+2. Run in PowerShell inside `C:\Users\Zheer\Desktop\skill`:
+```powershell
+git add index.html
+git commit -m "Show static video cover frames on 3D Product & Arts Videos card"
+git push
+```
+3. Wait **30 seconds** and refresh (`Ctrl + Shift + R`) — the card cover and mini-thumbnails will now show the real first frame of your 3D videos without autoplaying!
