@@ -1700,35 +1700,10 @@
         if (htmlSource[endIdx] === ';') endIdx++;
 
         return htmlSource.slice(0, startIdx) + `const DEFAULT_STATE = ${stateLiteral};` + htmlSource.slice(endIdx);
-      }
-
-      async function publishLiveToGitHub() {
-        if (isPublishing) return;
-        await savePortfolioToStorage(false);
-
-        let token = '';
-        try {
-          token = localStorage.getItem(GH_TOKEN_STORAGE_KEY) || '';
-        } catch (e) {}
-
-        if (!token) {
-          openGitHubPublishSettings();
-          return;
-        }
-
-        const labelEl = document.getElementById('publishLiveLabel');
-        isPublishing = true;
-        if (labelEl) labelEl.innerText = 'Publishing...';
-
-        try {
-          const apiUrl = `https://api.github.com/repos/${GH_REPO_OWNER}/${GH_REPO_NAME}/contents/index.html`;
-          const headers = {
-            'Authorization': `Bearer ${token}`,
-            'Accept': 'application/vnd.github+json',
-            'X-GitHub-Api-Version': '2022-11-28'
-          };
-
-          const getRes = await fetch(`${apiUrl}?ref=${GH_REPO_BRANCH}`, { headers });
+          const getRes = await fetch(`${apiUrl}?ref=${GH_REPO_BRANCH}&_t=${Date.now()}`, {
+            headers,
+            cache: 'no-store'
+          });
           if (!getRes.ok) {
             if (getRes.status === 401 || getRes.status === 403) {
               throw new Error('Invalid or expired GitHub token. Click GitHub Token to update it.');
@@ -1748,7 +1723,8 @@
             throw new Error('Could not locate DEFAULT_STATE block in live index.html.');
           }
 
-          const putRes = await fetch(apiUrl, {
+          const encodedPayload = utf8ToBase64(updatedLiveHtml);
+          let putRes = await fetch(apiUrl, {
             method: 'PUT',
             headers: {
               ...headers,
@@ -1756,11 +1732,35 @@
             },
             body: JSON.stringify({
               message: 'Publish live portfolio text & content edits',
-              content: utf8ToBase64(updatedLiveHtml),
+              content: encodedPayload,
               sha: fileData.sha,
               branch: GH_REPO_BRANCH
             })
           });
+
+          if (putRes.status === 409) {
+            const retryGet = await fetch(`${apiUrl}?ref=${GH_REPO_BRANCH}&_t=${Date.now() + 1}`, {
+              headers,
+              cache: 'no-store'
+            });
+            if (retryGet.ok) {
+              const latestData = await retryGet.json();
+              const retryHtml = replaceDefaultStateBlock(base64ToUtf8(latestData.content), stateLiteral) || updatedLiveHtml;
+              putRes = await fetch(apiUrl, {
+                method: 'PUT',
+                headers: {
+                  ...headers,
+                  'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                  message: 'Publish live portfolio text & content edits',
+                  content: utf8ToBase64(retryHtml),
+                  sha: latestData.sha,
+                  branch: GH_REPO_BRANCH
+                })
+              });
+            }
+          }
 
           if (!putRes.ok) {
             const errJson = await putRes.json().catch(() => ({}));
