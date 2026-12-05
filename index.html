@@ -1092,7 +1092,7 @@
           clean = decodeURI(clean);
         } catch (e) {}
         if (/^all works\//i.test(clean) && !/^all works\/thumbs\//i.test(clean)) {
-          const thumbPath = clean.replace(/^all works\//i, 'all works/thumbs/').replace(/\.png$/i, '.jpg');
+          const thumbPath = clean.replace(/^all works\//i, 'all works/thumbs/').replace(/\.(png|jpeg|webp)$/i, '.jpg');
           return encodeAssetUrl(thumbPath);
         }
         return encodeAssetUrl(clean);
@@ -1121,16 +1121,48 @@
         return typeof src === 'string' && (src.startsWith('data:application/pdf') || /\.pdf(\?|$)/i.test(src));
       }
 
+      function getAlternateCaseUrls(url) {
+        if (!url || typeof url !== 'string' || url.startsWith('data:') || url.startsWith('blob:')) return [];
+        const candidates = [];
+        const swappedExt = url.replace(/\.([a-zA-Z0-9]+)$/, (_, ext) => {
+          return '.' + (ext === ext.toLowerCase() ? ext.toUpperCase() : ext.toLowerCase());
+        });
+        if (swappedExt !== url) candidates.push(swappedExt);
+        if (/\.jpg$/i.test(url)) {
+          candidates.push(url.replace(/\.jpg$/i, '.png'));
+          candidates.push(url.replace(/\.jpg$/i, '.PNG'));
+          candidates.push(url.replace(/\.jpg$/i, '.jpeg'));
+        } else if (/\.png$/i.test(url)) {
+          candidates.push(url.replace(/\.png$/i, '.jpg'));
+          candidates.push(url.replace(/\.png$/i, '.JPG'));
+        }
+        return candidates;
+      }
+
       function handleGridImageFallback(img) {
         if (!img) return;
-        const step = img.dataset.fallbackStep || '0';
+        const step = Number(img.dataset.fallbackStep || '0');
         const fullSrc = img.dataset.fullSrc || '';
         const currentSrc = img.getAttribute('src') || '';
-        if (step === '0' && fullSrc && currentSrc !== fullSrc) {
-          img.dataset.fallbackStep = '1';
-          img.src = fullSrc;
+
+        if (!img._fallbackQueue) {
+          const queue = [];
+          if (fullSrc && fullSrc !== currentSrc) queue.push(fullSrc);
+          getAlternateCaseUrls(fullSrc || currentSrc).forEach(u => {
+            if (u !== currentSrc && !queue.includes(u)) queue.push(u);
+          });
+          getAlternateCaseUrls(currentSrc).forEach(u => {
+            if (u !== currentSrc && !queue.includes(u)) queue.push(u);
+          });
+          img._fallbackQueue = queue;
+        }
+
+        if (step < img._fallbackQueue.length) {
+          img.dataset.fallbackStep = String(step + 1);
+          img.src = img._fallbackQueue[step];
           return;
         }
+
         img.onerror = null;
         const label = img.alt || 'Portfolio Visual';
         const wrap = img.parentElement;
@@ -1942,6 +1974,7 @@
               ${(project.slots || []).map((slot, sIdx) => {
                 const rawSlotSrc = slot.image && slot.image !== '__IDB_MEDIA__' ? slot.image : '';
                 const slotSrc = encodeAssetUrl(rawSlotSrc);
+                const modalThumbSrc = getThumbAssetUrl(rawSlotSrc);
                 const isVid = isVideoSource(rawSlotSrc);
                 const vidPoster = isVid ? getVideoThumbUrl(rawSlotSrc) : '';
                 const modalBgClass = slot.fit === 'contain' ? 'bg-obsidian/90' : 'bg-charcoalelevated';
@@ -1951,8 +1984,9 @@
                 return `
                   <div class="rounded-2xl border hairline bg-charcoal p-3 space-y-3 flex flex-col justify-between">
                     <div data-lightbox-src="${escapeHTML(slotSrc)}"
+                         data-lightbox-thumb="${escapeHTML(modalThumbSrc)}"
                          data-lightbox-label="${escapeHTML(slot.label)}"
-                         onclick="if (event.target.tagName === 'VIDEO') return; if (this.dataset.lightboxSrc) openLightbox(this.dataset.lightboxSrc, this.dataset.lightboxLabel); else if (isEditMode) openImageSlotModal('projectSlot', '${escapeHTML(project.id)}', ${sIdx});"
+                         onclick="if (event.target.tagName === 'VIDEO') return; if (this.dataset.lightboxSrc) openLightbox(this.dataset.lightboxSrc, this.dataset.lightboxLabel, this.dataset.lightboxThumb); else if (isEditMode) openImageSlotModal('projectSlot', '${escapeHTML(project.id)}', ${sIdx});"
                          ondragover="handleSlotDragOver(event)"
                          ondragleave="handleSlotDragLeave(event)"
                          ondrop="handleSlotDrop(event, 'projectSlot', '${escapeHTML(project.id)}', ${sIdx})"
@@ -1963,7 +1997,7 @@
                                <div onclick="event.stopPropagation(); const v = this.previousElementSibling; if (v && v.tagName === 'VIDEO') v.play().catch(()=>{});" class="cursor-pointer absolute inset-0 bg-obsidian/25 hover:bg-obsidian/10 transition-colors flex items-center justify-center">
                                  <span class="w-14 h-14 rounded-full bg-charcoal/90 border hairline-lime text-limeaccent flex items-center justify-center text-base shadow-limeglow hover:scale-110 hover:bg-limeaccent hover:text-obsidian transition-all">&#9658;</span>
                                </div>`
-                            : `<img loading="lazy" decoding="async" src="${escapeHTML(slotSrc)}" alt="${escapeHTML(slot.label)}" class="w-full h-auto ${fitClass} group-hover:scale-[1.01] transition-transform duration-300" />`
+                            : `<img loading="lazy" decoding="async" src="${escapeHTML(modalThumbSrc)}" data-full-src="${escapeHTML(slotSrc)}" onerror="handleGridImageFallback(this)" alt="${escapeHTML(slot.label)}" class="w-full h-auto ${fitClass} group-hover:scale-[1.01] transition-transform duration-300" />`
                           }
                           ${!isVid ? `<div class="pointer-events-none absolute inset-0 bg-obsidian/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <span class="px-3.5 py-1.5 rounded-xl bg-limeaccent text-obsidian font-mono text-xs font-semibold uppercase flex items-center gap-1.5 shadow-card">
@@ -1979,7 +2013,7 @@
                         ${escapeHTML(slot.label)}
                       </span>
                       <div class="flex items-center gap-2 shrink-0">
-                        ${slotSrc ? `<button data-lightbox-src="${escapeHTML(slotSrc)}" data-lightbox-label="${escapeHTML(slot.label)}" onclick="openLightbox(this.dataset.lightboxSrc, this.dataset.lightboxLabel)" class="px-2.5 py-1.5 rounded-xl border hairline bg-charcoalelevated hover:border-limeaccent text-xs font-mono text-lightsilver hover:text-crispwhite inline-flex items-center gap-1.5 transition-all">
+                        ${slotSrc ? `<button data-lightbox-src="${escapeHTML(slotSrc)}" data-lightbox-thumb="${escapeHTML(modalThumbSrc)}" data-lightbox-label="${escapeHTML(slot.label)}" onclick="openLightbox(this.dataset.lightboxSrc, this.dataset.lightboxLabel, this.dataset.lightboxThumb)" class="px-2.5 py-1.5 rounded-xl border hairline bg-charcoalelevated hover:border-limeaccent text-xs font-mono text-lightsilver hover:text-crispwhite inline-flex items-center gap-1.5 transition-all">
                           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                           <span>Expand</span>
                         </button>` : ''}
@@ -2155,7 +2189,7 @@
         activeBrandBookId = 'all';
       }
 
-      function openLightbox(src, caption) {
+      function openLightbox(src, caption, fallbackThumb) {
         if (!src || src === '__IDB_MEDIA__') return;
         const lbImg = document.getElementById('lightboxImg');
         const lbVid = document.getElementById('lightboxVideo');
@@ -2181,6 +2215,20 @@
           }
           if (lbImg) {
             lbImg.classList.remove('hidden');
+            const fallbacks = [
+              ...(fallbackThumb && fallbackThumb !== src ? [fallbackThumb] : []),
+              ...getAlternateCaseUrls(src)
+            ];
+            let fbIdx = 0;
+            lbImg.onerror = () => {
+              if (fbIdx < fallbacks.length) {
+                const nextUrl = fallbacks[fbIdx++];
+                if (lbLink) lbLink.href = nextUrl;
+                lbImg.src = nextUrl;
+              } else {
+                lbImg.onerror = null;
+              }
+            };
             lbImg.src = src;
           }
         }
