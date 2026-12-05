@@ -420,6 +420,11 @@
           <span>Save</span>
         </button>
 
+        <button id="syncLiveBtn" onmousedown="event.preventDefault()" onclick="loadRemotePortfolioData(true)" title="Fetch latest published updates from GitHub now" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border hairline bg-charcoalelevated hover:border-limeaccent text-crispwhite text-xs font-mono font-semibold uppercase tracking-wider transition-all" aria-label="Sync Now">
+          <svg class="w-3.5 h-3.5 text-limeaccent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+          <span>Sync</span>
+        </button>
+
         <button id="publishLiveBtn" onmousedown="event.preventDefault()" onclick="publishLiveToGitHub()" title="Publish directly to GitHub so your phone & desktop update automatically" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border hairline-lime bg-limeaccent text-obsidian hover:bg-limehover text-xs font-mono font-bold uppercase tracking-wider shadow-limeglow transition-all" aria-label="Publish Live">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
           <span id="publishLiveLabel">Publish Live</span>
@@ -1835,7 +1840,7 @@
           }
 
           const cleanState = deepClone(portfolioState);
-          cleanState._meta = { updatedAt: Date.now(), schemaVersion: 10 };
+          const pubNow = Date.now(); cleanState._meta = { updatedAt: pubNow, publishedAt: pubNow, schemaVersion: 10 }; try { localStorage.setItem("zheer_last_seen_pub_v1", String(pubNow)); } catch (e) {}
           const jsonPayload = JSON.stringify(cleanState, null, 2);
           const encodedPayload = utf8ToBase64(jsonPayload);
 
@@ -1880,19 +1885,38 @@
         }
       }
 
-      async function loadRemotePortfolioData() {
+      async function loadRemotePortfolioData(manualSync = false) {
         try {
           const res = await fetch(`./portfolio-data.json?_t=${Date.now()}`, { cache: 'no-store' });
-          if (!res.ok) return;
-          const remoteData = await res.json();
-          if (!validatePortfolioData(remoteData).valid) return;
-          const remoteTime = Number(remoteData._meta?.updatedAt) || 0;
-          const localTime = Number(portfolioState?._meta?.updatedAt) || 0;
-          if (remoteTime >= localTime || localTime === 0) {
-            portfolioState = normalizePortfolioState(remoteData);
-            renderedModalCache.clear();
-            renderAll();
+          if (!res.ok) {
+            if (manualSync) showToast('Could not reach live data on GitHub.', true);
+            return;
           }
+          const remoteData = await res.json();
+          if (!validatePortfolioData(remoteData).valid) {
+            if (manualSync) showToast('No published updates found yet.');
+            return;
+          }
+          const remotePubTime = Number(remoteData._meta?.publishedAt || remoteData._meta?.updatedAt) || 0;
+          const lastSeenPubTime = Number(localStorage.getItem('zheer_last_seen_pub_v1') || '0');
+          if (remotePubTime > 0 && (manualSync || remotePubTime !== lastSeenPubTime)) {
+            localStorage.setItem('zheer_last_seen_pub_v1', String(remotePubTime));
+            portfolioState = normalizePortfolioState(remoteData);
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(createLightweightLocalStorageSnapshot(portfolioState)));
+            } catch (e) {}
+            writeStateToIDB(deepClone(portfolioState)).catch(() => {});
+            renderedModalCache.clear();
+            lightboxImageCache.clear();
+            renderAll();
+            if (manualSync) showToast('Synced! Loaded latest live version from GitHub.');
+          } else if (manualSync) {
+            showToast('Already up to date with live GitHub version.');
+          }
+        } catch (e) {
+          if (manualSync) showToast('Sync failed. Check internet connection.', true);
+        }
+      }
         } catch (e) {}
       }
 
@@ -3444,6 +3468,7 @@
       window.toggleEditMode = toggleEditMode;
       window.savePortfolioToStorage = savePortfolioToStorage;
       window.publishLiveToGitHub = publishLiveToGitHub;
+      window.loadRemotePortfolioData = loadRemotePortfolioData;
       window.openGitHubPublishSettings = openGitHubPublishSettings;
       window.closeGitHubPublishSettings = closeGitHubPublishSettings;
       window.clearGitHubToken = clearGitHubToken;
@@ -3511,6 +3536,7 @@
 
         reconcileIndexedDBState();
         loadRemotePortfolioData();
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !isEditMode) loadRemotePortfolioData(); });
       }
 
       if (document.readyState === 'loading') {
