@@ -1096,6 +1096,8 @@
       let activeModalProjectId = null;
       let activeBrandBookId = 'all';
       const renderedModalCache = new Map();
+      const lightboxImageCache = new Map();
+      let activeLightboxRequestId = 0;
       let pendingBrandUrlTarget = { projectId: null, bookId: '' };
       let dbPromise = null;
       let isSaving = false;
@@ -1651,6 +1653,55 @@
         return new TextDecoder().decode(bytes);
       }
 
+      function replaceDefaultStateBlock(htmlSource, stateLiteral) {
+        const marker = 'const DEFAULT_STATE =';
+        const startIdx = htmlSource.indexOf(marker);
+        if (startIdx === -1) return null;
+
+        const openBraceIdx = htmlSource.indexOf('{', startIdx + marker.length);
+        if (openBraceIdx === -1) return null;
+
+        let depth = 0;
+        let inString = false;
+        let quoteChar = '';
+        let escaped = false;
+        let closeBraceIdx = -1;
+
+        for (let i = openBraceIdx; i < htmlSource.length; i++) {
+          const ch = htmlSource[i];
+          if (inString) {
+            if (escaped) {
+              escaped = false;
+            } else if (ch === '\\') {
+              escaped = true;
+            } else if (ch === quoteChar) {
+              inString = false;
+            }
+            continue;
+          }
+
+          if (ch === '"' || ch === "'" || ch === '`') {
+            inString = true;
+            quoteChar = ch;
+          } else if (ch === '{') {
+            depth++;
+          } else if (ch === '}') {
+            depth--;
+            if (depth === 0) {
+              closeBraceIdx = i;
+              break;
+            }
+          }
+        }
+
+        if (closeBraceIdx === -1) return null;
+
+        let endIdx = closeBraceIdx + 1;
+        if (htmlSource[endIdx] === ';') endIdx++;
+
+        return htmlSource.slice(0, startIdx) + `const DEFAULT_STATE = ${stateLiteral};` + htmlSource.slice(endIdx);
+      }
+
       async function publishLiveToGitHub() {
         if (isPublishing) return;
         await savePortfolioToStorage(false);
@@ -1692,12 +1743,10 @@
           cleanState._meta = { updatedAt: 0, schemaVersion: 10 };
           const stateLiteral = JSON.stringify(cleanState, null, 2);
 
-          const stateRegex = /const DEFAULT_STATE = \{[\s\S]*?\n      \};/;
-          if (!stateRegex.test(currentLiveHtml)) {
+          const updatedLiveHtml = replaceDefaultStateBlock(currentLiveHtml, stateLiteral);
+          if (!updatedLiveHtml) {
             throw new Error('Could not locate DEFAULT_STATE block in live index.html.');
           }
-
-          const updatedLiveHtml = currentLiveHtml.replace(stateRegex, `const DEFAULT_STATE = ${stateLiteral};`);
 
           const putRes = await fetch(apiUrl, {
             method: 'PUT',
@@ -2389,8 +2438,56 @@
         activeBrandBookId = 'all';
       }
 
+      function loadAndCacheLightboxImage(primarySrc, fallbackList, reqId, lbImg, lbLink) {
+        const cachedEntry = lightboxImageCache.get(primarySrc);
+        if (cachedEntry && cachedEntry.status === 'loaded') {
+          if (lbLink) lbLink.href = cachedEntry.resolvedUrl;
+          lbImg.src = cachedEntry.resolvedUrl;
+          return;
+        }
+
+        const candidates = [primarySrc, ...fallbackList];
+        let idx = 0;
+
+        if (fallbackList.length > 0 && fallbackList[0]) {
+          lbImg.src = fallbackList[0];
+        }
+
+        const tryNextCandidate = () => {
+          if (idx >= candidates.length) return;
+          const candidateUrl = candidates[idx++];
+          const preloader = new Image();
+          preloader.decoding = 'async';
+          preloader.onload = () => {
+            const commitLoaded = () => {
+              lightboxImageCache.set(primarySrc, {
+                status: 'loaded',
+                resolvedUrl: candidateUrl,
+                imgRef: preloader
+              });
+              if (activeLightboxRequestId === reqId) {
+                if (lbLink) lbLink.href = candidateUrl;
+                lbImg.src = candidateUrl;
+              }
+            };
+            if (typeof preloader.decode === 'function') {
+              preloader.decode().then(commitLoaded).catch(commitLoaded);
+            } else {
+              commitLoaded();
+            }
+          };
+          preloader.onerror = () => {
+            tryNextCandidate();
+          };
+          preloader.src = candidateUrl;
+        };
+
+        tryNextCandidate();
+      }
+
       function openLightbox(src, caption, fallbackThumb) {
         if (!src || src === '__IDB_MEDIA__') return;
+        const reqId = ++activeLightboxRequestId;
         const lbImg = document.getElementById('lightboxImg');
         const lbVid = document.getElementById('lightboxVideo');
         const lbCap = document.getElementById('lightboxCaption');
@@ -2419,17 +2516,7 @@
               ...(fallbackThumb && fallbackThumb !== src ? [fallbackThumb] : []),
               ...getAlternateCaseUrls(src)
             ];
-            let fbIdx = 0;
-            lbImg.onerror = () => {
-              if (fbIdx < fallbacks.length) {
-                const nextUrl = fallbacks[fbIdx++];
-                if (lbLink) lbLink.href = nextUrl;
-                lbImg.src = nextUrl;
-              } else {
-                lbImg.onerror = null;
-              }
-            };
-            lbImg.src = src;
+            loadAndCacheLightboxImage(src, fallbacks, reqId, lbImg, lbLink);
           }
         }
         if (lbCap && caption !== undefined) lbCap.textContent = caption;
@@ -2440,6 +2527,7 @@
       }
 
       function closeLightbox() {
+        activeLightboxRequestId++;
         const modal = document.getElementById('lightboxModal');
         const lbVid = document.getElementById('lightboxVideo');
         if (lbVid) {
@@ -2808,6 +2896,7 @@
 
       function refreshCurrentViews() {
         renderedModalCache.clear();
+        lightboxImageCache.clear();
         renderHero();
         renderProjects();
         renderExperience();
@@ -2995,6 +3084,7 @@
 
               portfolioState = normalizePortfolioState(candidate);
               renderedModalCache.clear();
+              lightboxImageCache.clear();
               await savePortfolioToStorage(false);
               renderAll();
               showToast('Portfolio backup imported and saved.');
@@ -3029,6 +3119,7 @@
 
         await clearIDBState();
         renderedModalCache.clear();
+        lightboxImageCache.clear();
         portfolioState = deepClone(DEFAULT_STATE);
         renderAll();
         closeResetModal();
