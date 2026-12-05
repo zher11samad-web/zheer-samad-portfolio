@@ -1835,7 +1835,7 @@
           }
 
           const cleanState = deepClone(portfolioState);
-          const pubNow = Date.now(); cleanState._meta = { updatedAt: pubNow, publishedAt: pubNow, schemaVersion: 10 }; try { localStorage.setItem("zheer_last_seen_pub_v1", String(pubNow)); } catch (e) {}
+          cleanState._meta = { updatedAt: Date.now(), schemaVersion: 10 };
           const jsonPayload = JSON.stringify(cleanState, null, 2);
           const encodedPayload = utf8ToBase64(jsonPayload);
 
@@ -1886,21 +1886,13 @@
           if (!res.ok) return;
           const remoteData = await res.json();
           if (!validatePortfolioData(remoteData).valid) return;
-          const remotePubTime = Number(remoteData._meta?.publishedAt || remoteData._meta?.updatedAt) || 0;
-          const lastSeenPubTime = Number(localStorage.getItem('zheer_last_seen_pub_v1') || '0');
-          if (remotePubTime > 0 && remotePubTime !== lastSeenPubTime) {
-            localStorage.setItem('zheer_last_seen_pub_v1', String(remotePubTime));
+          const remoteTime = Number(remoteData._meta?.updatedAt) || 0;
+          const localTime = Number(portfolioState?._meta?.updatedAt) || 0;
+          if (remoteTime >= localTime || localTime === 0) {
             portfolioState = normalizePortfolioState(remoteData);
-            try {
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(createLightweightLocalStorageSnapshot(portfolioState)));
-            } catch (e) {}
-            writeStateToIDB(deepClone(portfolioState)).catch(() => {});
             renderedModalCache.clear();
-            lightboxImageCache.clear();
             renderAll();
           }
-        } catch (e) {}
-      }
         } catch (e) {}
       }
 
@@ -3519,7 +3511,6 @@
 
         reconcileIndexedDBState();
         loadRemotePortfolioData();
-        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !isEditMode) loadRemotePortfolioData(); });
       }
 
       if (document.readyState === 'loading') {
