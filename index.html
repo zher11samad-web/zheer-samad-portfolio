@@ -1048,6 +1048,7 @@
       let activeFilter = 'All';
       let activeModalProjectId = null;
       let activeBrandBookId = 'all';
+      const renderedModalCache = new Map();
       let pendingBrandUrlTarget = { projectId: null, bookId: '' };
       let dbPromise = null;
       let isSaving = false;
@@ -1862,10 +1863,19 @@
         const content = document.getElementById('caseStudyModalContent');
         if (!content) return;
 
-        if (project.category === 'Logo & Brand') {
-          renderBrandBooksModalContent(content, project);
+        const cacheKey = `${projectId}::${activeBrandBookId}::${isEditMode ? 'edit' : 'view'}`;
+        if (renderedModalCache.has(cacheKey)) {
+          content.replaceChildren(renderedModalCache.get(cacheKey));
         } else {
-          renderStandardProjectModalContent(content, project);
+          const wrapper = document.createElement('div');
+          wrapper.className = 'space-y-10';
+          if (project.category === 'Logo & Brand') {
+            renderBrandBooksModalContent(wrapper, project);
+          } else {
+            renderStandardProjectModalContent(wrapper, project);
+          }
+          renderedModalCache.set(cacheKey, wrapper);
+          content.replaceChildren(wrapper);
         }
 
         const modal = document.getElementById('caseStudyModal');
@@ -2138,10 +2148,7 @@
         if (content) {
           content.querySelectorAll('video').forEach(v => {
             v.pause();
-            v.removeAttribute('src');
-            v.load();
           });
-          content.innerHTML = '';
         }
         if (modal) modal.classList.add('hidden');
         activeModalProjectId = null;
@@ -2543,6 +2550,7 @@
       }
 
       function refreshCurrentViews() {
+        renderedModalCache.clear();
         renderHero();
         renderProjects();
         renderExperience();
