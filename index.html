@@ -861,6 +861,7 @@
       const ALLOWED_VIDEO_MIMES = new Set(['video/mp4', 'video/webm', 'video/quicktime', 'video/ogg']);
       const ALLOWED_PDF_MIMES = new Set(['application/pdf']);
 
+      /*__DEFAULT_STATE_START__*/
       const DEFAULT_STATE = {
         _meta: {
           updatedAt: 0,
@@ -1089,6 +1090,7 @@
           }
         ]
       };
+      /*__DEFAULT_STATE_END__*/
 
       let portfolioState = null;
       let isEditMode = false;
@@ -1654,52 +1656,33 @@
       }
 
       function replaceDefaultStateBlock(htmlSource, stateLiteral) {
+        const startTag = '/*__DEFAULT_STATE_START__*/';
+        const endTag = '/*__DEFAULT_STATE_END__*/';
+        const tagStartIdx = htmlSource.indexOf(startTag);
+        const tagEndIdx = htmlSource.indexOf(endTag);
+
+        if (tagStartIdx !== -1 && tagEndIdx !== -1 && tagEndIdx > tagStartIdx) {
+          return (
+            htmlSource.slice(0, tagStartIdx + startTag.length) +
+            `\n      const DEFAULT_STATE = ${stateLiteral};\n      ` +
+            htmlSource.slice(tagEndIdx)
+          );
+        }
+
         const marker = 'const DEFAULT_STATE =';
         const startIdx = htmlSource.indexOf(marker);
         if (startIdx === -1) return null;
 
-        const openBraceIdx = htmlSource.indexOf('{', startIdx + marker.length);
-        if (openBraceIdx === -1) return null;
-
-        let depth = 0;
-        let inString = false;
-        let quoteChar = '';
-        let escaped = false;
-        let closeBraceIdx = -1;
-
-        for (let i = openBraceIdx; i < htmlSource.length; i++) {
-          const ch = htmlSource[i];
-          if (inString) {
-            if (escaped) {
-              escaped = false;
-            } else if (ch === '\\') {
-              escaped = true;
-            } else if (ch === quoteChar) {
-              inString = false;
-            }
-            continue;
-          }
-
-          if (ch === '"' || ch === "'" || ch === '`') {
-            inString = true;
-            quoteChar = ch;
-          } else if (ch === '{') {
-            depth++;
-          } else if (ch === '}') {
-            depth--;
-            if (depth === 0) {
-              closeBraceIdx = i;
-              break;
-            }
-          }
+        const nextDeclIdx = htmlSource.indexOf('let portfolioState =', startIdx);
+        if (nextDeclIdx !== -1) {
+          return (
+            htmlSource.slice(0, startIdx) +
+            `/*__DEFAULT_STATE_START__*/\n      const DEFAULT_STATE = ${stateLiteral};\n      /*__DEFAULT_STATE_END__*/\n\n      ` +
+            htmlSource.slice(nextDeclIdx)
+          );
         }
 
-        if (closeBraceIdx === -1) return null;
-
-        let endIdx = closeBraceIdx + 1;
-        if (htmlSource[endIdx] === ';') endIdx++;
-
-        return htmlSource.slice(0, startIdx) + `const DEFAULT_STATE = ${stateLiteral};` + htmlSource.slice(endIdx);
+        return null;
       }
 
       async function publishLiveToGitHub() {
