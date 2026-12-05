@@ -1242,11 +1242,18 @@
         const isPenta = idLower.includes('penta');
 
         let graphic = '';
+        let brandTag = 'PLAYTRIX • BRAND BOOK';
+        let accentHex = '#06A2AD';
+        let coverSubtitle = 'Visual Identity & Guidelines';
+
         if (isDivine) {
           graphic = `<svg class="w-7 h-7 mb-0.5" viewBox="0 0 36 36" fill="none">
             <path d="M12 7C21 7 26 12 26 18C26 24 21 29 12 29" stroke="#E38429" stroke-width="3.2" stroke-linecap="round"/>
             <circle cx="11" cy="18" r="2.2" fill="#5EE82E"/>
           </svg>`;
+          brandTag = 'DIVINE REAL ESTATE • COVER';
+          accentHex = '#E38429';
+          coverSubtitle = 'Rebranding & Citadel Identity';
         } else if (isPenta) {
           graphic = `<svg class="w-7 h-7 text-limeaccent mb-0.5" viewBox="0 0 36 36" fill="none">
             <circle cx="18" cy="18" r="12" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/>
@@ -1255,17 +1262,25 @@
             <circle cx="18" cy="30" r="2.2" fill="#EF6444"/>
             <circle cx="6" cy="18" r="2.2" fill="#EF6444"/>
           </svg>`;
+          brandTag = 'PENTA • LOGO BOOK COVER';
+          accentHex = '#EF6444';
+          coverSubtitle = '360° Identity & Mark System';
         } else {
           graphic = `<svg class="w-7 h-7 mb-0.5" viewBox="0 0 36 36" fill="none">
             <polygon points="18,6 30,27 6,27" stroke="#06A2AD" stroke-width="1.8" fill="none"/>
             <circle cx="18" cy="19" r="3" fill="#5EE82E"/>
           </svg>`;
+          brandTag = 'PLAYTRIX • BRAND COVER';
+          accentHex = '#06A2AD';
+          coverSubtitle = 'Brand Guidelines & System';
         }
 
         return `
           <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#2B2E30] via-[#1E2022] to-[#141617] p-2 text-center select-none relative overflow-hidden">
+            <span class="block w-5 h-0.5 rounded-full mb-1" style="background:${accentHex}"></span>
             ${graphic}
-            <span class="font-mono text-[8px] uppercase tracking-widest text-limeaccent font-bold">PDF BOOK</span>
+            <span class="font-mono text-[8px] uppercase tracking-widest text-limeaccent font-bold">${escapeHTML(brandTag)}</span>
+            <span class="text-[7px] text-lightsilver/80 truncate max-w-full mt-0.5">${escapeHTML(title || coverSubtitle)}</span>
           </div>
         `;
       }
@@ -2004,45 +2019,46 @@
           const coverBgClass = coverSlot.fit === 'contain' ? 'bg-obsidian/90' : 'bg-charcoalelevated';
           const hasBrandBooks = Array.isArray(project.brandBooks) && project.brandBooks.length > 0;
 
-          return `
-            <article data-project-card="${escapeHTML(project.id)}" class="zheer-glow-card group rounded-2xl border hairline bg-charcoal shadow-card hover:shadow-cardhover hover:border-limeaccent/60 overflow-hidden flex flex-col justify-between transition-all duration-300 scroll-reveal cursor-pointer">
-              <div>
-                <div ondragover="handleSlotDragOver(event)"
-                     ondragleave="handleSlotDragLeave(event)"
-                     ondrop="handleSlotDrop(event, 'projectSlot', '${escapeHTML(project.id)}', 0)"
-                     class="relative aspect-[16/10] w-full ${coverBgClass} border-b hairline overflow-hidden transition-colors flex items-center justify-center">
-                  ${coverSrc
-                    ? (isVideo
-                        ? `<div class="relative w-full h-full bg-obsidian overflow-hidden flex items-center justify-center">
-                             ${videoCoverThumb ? `<img loading="lazy" decoding="async" src="${escapeHTML(videoCoverThumb)}" alt="${escapeHTML(project.title)}" onerror="this.style.display='none'" class="w-full h-full ${coverFitClass} group-hover:scale-[1.02] transition-transform duration-500" />` : ''}
-                             <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/20 to-transparent flex flex-col items-center justify-center">
-                               <span class="w-12 h-12 rounded-full bg-charcoal/90 border hairline-lime text-limeaccent flex items-center justify-center text-sm shadow-limeglow group-hover:scale-110 group-hover:bg-limeaccent group-hover:text-obsidian transition-all">&#9658;</span>
-                               <span class="mt-2 px-2.5 py-0.5 rounded-md bg-charcoal/90 border hairline-lime text-[10px] font-mono text-limeaccent uppercase tracking-widest font-semibold">3D Motion • ${project.slots.length} Videos</span>
-                             </div>
-                           </div>`
-                        : `<img loading="lazy" decoding="async" src="${escapeHTML(getThumbAssetUrl(rawCoverSrc))}" data-full-src="${escapeHTML(coverSrc)}" onerror="handleGridImageFallback(this)" alt="${escapeHTML(project.title)}" class="w-full h-full ${coverFitClass} group-hover:scale-[1.02] transition-transform duration-500" />`)
-                    : (hasBrandBooks
-                        ? `<div class="w-full h-full bg-gradient-to-br from-[#282B2D] via-[#1C1E20] to-[#131516] p-5 flex flex-col justify-between relative overflow-hidden">
-                             <div class="flex items-center justify-between">
-                               <span class="px-2.5 py-0.5 rounded-md bg-limeaccent/15 border hairline-lime font-mono text-[10px] uppercase tracking-widest text-limeaccent font-semibold">Brand Books Archive</span>
-                               <span class="font-mono text-[10px] text-lightsilver">${project.brandBooks.length} PDF Guides</span>
-                             </div>
-                             <div class="grid grid-cols-3 gap-2 my-auto pt-2">
-                               ${project.brandBooks.slice(0, 3).map((book, bIdx) => {
-                                 const shortNames = ['Divine', 'Playtrix', 'Penta'];
-                                 return `
-                                   <div class="rounded-lg border hairline bg-charcoal/90 overflow-hidden text-center flex flex-col">
-                                     <div class="aspect-[16/10] w-full bg-obsidian overflow-hidden flex items-center justify-center">
-                                       ${renderBrandBookGraphicSVG(book.id, book.title)}
-                                     </div>
-                                     <span class="block font-mono text-[9px] text-crispwhite truncate px-1 py-1">${escapeHTML(shortNames[bIdx] || book.title)}</span>
-                                   </div>
-                                 `;
-                               }).join('')}
-                             </div>
-                           </div>`
-                        : `<div onclick="event.stopPropagation(); openImageSlotModal('projectSlot', '${escapeHTML(project.id)}', 0)" class="cursor-pointer w-full h-full">${renderPlaceholderSVG(coverSlot.label, 'Click or drag visual into window')}</div>`)
-                  }
+                description: 'Full rebranding identity and guideline (40 pages) inspired by Erbil Citadel architecture—featuring a dual D/Dal mark, Deep Teal & Citadel Amber palette, bilingual Rabar typography, and stationary/billboard mockups.',
+                tools: ['Brand Identity', 'Rebranding', 'Adobe Illustrator', 'Bilingual Typography'],
+                coverImage: '',
+                coverTag: 'COVER PAGE 01 • DIVINE REAL ESTATE',
+                media: {
+                  url: 'all works/logos and brand/divine rebranding.pdf',
+                  name: 'divine rebranding.pdf',
+                  type: 'pdf'
+                }
+              },
+              {
+                id: 'playtrix',
+                title: 'Playtrix — Brand Guidelines',
+                role: 'Brand Identity & Logo Designer',
+                clientYear: 'Playtrix • 2026',
+                description: 'Complete 28-page brand identity guidelines for Playtrix covering geometric emblem construction, clear space, color pairing, Orbitron & Roboto typography, and apparel/gaming mockups.',
+                tools: ['Brand Guidelines', 'Logo Design', 'Visual Identity'],
+                coverImage: '',
+                coverTag: 'COVER PAGE 02 • PLAYTRIX',
+                media: {
+                  url: 'all works/logos and brand/playtrix.pdf',
+                  name: 'playtrix.pdf',
+                  type: 'pdf'
+                }
+              },
+              {
+                id: 'penta',
+                title: 'Penta — Logo Book',
+                role: 'Brand Identity & Logo Designer',
+                clientYear: 'Penta • 2026',
+                description: 'Logo book and brand identity system for Penta, built around a 360° Business Transformation mark where four dots—Research, Strategy, Branding, and Marketing—connect into one circle of Growth.',
+                tools: ['Logo Design', 'Brand Guidelines', 'Adobe Illustrator', 'Visual Identity'],
+                coverImage: '',
+                coverTag: 'COVER PAGE 03 • PENTA',
+                media: {
+                  url: 'all works/logos and brand/penta logo book.pdf',
+                  name: 'penta logo book.pdf',
+                  type: 'pdf'
+                }
+              }
 
                   <button onclick="event.stopPropagation(); openImageSlotModal('projectSlot', '${escapeHTML(project.id)}', 0)" title="Upload or replace visual" class="absolute top-3 right-3 z-20 px-2.5 py-1.5 rounded-lg bg-charcoal/90 border hairline hover:border-limeaccent text-limeaccent text-[11px] font-mono font-medium flex items-center gap-1.5 transition-all">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
