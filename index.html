@@ -391,7 +391,7 @@
   <header class="sticky top-0 z-40 bg-charcoal/95 border-b hairline shadow-card no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <a href="#top" class="flex items-center gap-3 group">
-        <div class="w-9 h-9 rounded-lg border hairline-lime bg-obsidian flex items-center justify-center font-serif text-lg font-extrabold text-limeaccent group-hover:bg-limeaccent group-hover:text-obsidian transition-colors">
+        <div id="z-secret-trigger" class="w-9 h-9 rounded-lg border hairline-lime bg-obsidian flex items-center justify-center font-serif text-lg font-extrabold text-limeaccent group-hover:bg-limeaccent group-hover:text-obsidian transition-colors">
           Z
         </div>
         <div class="block">
@@ -3095,6 +3095,9 @@
         });
       }
 
+      window.toggleEditMode = toggleEditMode;
+      window.applyEditableAttributes = applyEditableAttributes;
+
       function updateHeroField(field, value) {
         if (!portfolioState || !portfolioState.hero) return;
         const cleanVal = value.trim();
@@ -3824,24 +3827,7 @@
         });
       }
 
-      function initStudioUnlock() {
-        let zsClicks = 0;
-        let zsTimer = null;
-        const zsTarget = document.querySelector('header a[href="#top"]');
-
-        if (zsTarget) {
-          zsTarget.addEventListener('click', function (e) {
-            zsClicks++;
-            clearTimeout(zsTimer);
-            zsTimer = setTimeout(() => { zsClicks = 0; }, 1400);
-            if (zsClicks >= 3) {
-              e.preventDefault();
-              zsClicks = 0;
-              toggleEditMode();
-            }
-          });
-        }
-      }
+      function initStudioUnlock() {}
 
       window.handleGridImageFallback = handleGridImageFallback;
       window.handleBrandCoverFallback = handleBrandCoverFallback;
@@ -3996,6 +3982,23 @@
         sessionStorage.setItem(SESSION_KEY, 'true');
         const cb = pendingUnlockCallback;
         closeStudioAuthModal();
+        document.body.classList.add('edit-mode');
+        const headerControls = document.getElementById('studioHeaderControls');
+        if (headerControls) headerControls.style.display = 'flex';
+        const banner = document.getElementById('editBanner');
+        if (banner) banner.classList.remove('hidden');
+        document.querySelectorAll('[data-editable="true"]').forEach(el => {
+          el.setAttribute('contenteditable', 'true');
+        });
+        try {
+          if (typeof window.toggleEditMode === 'function') {
+            window.toggleEditMode();
+          } else if (typeof toggleEditMode === 'function') {
+            toggleEditMode();
+          }
+        } catch (err) {
+          console.error('Studio Mode toggle error:', err);
+        }
         if (typeof cb === 'function') cb();
       } else {
         errorEl.textContent = 'Invalid username or password.';
@@ -4012,6 +4015,28 @@
         closeStudioAuthModal();
       }
     });
+
+        const zIcon = document.getElementById('z-secret-trigger');
+    let zClicks = 0;
+    let zTimer = null;
+    if (zIcon) {
+      zIcon.addEventListener('click', (event) => {
+        event.preventDefault();
+        zClicks += 1;
+        clearTimeout(zTimer);
+        zTimer = setTimeout(() => { zClicks = 0; }, 900);
+        if (zClicks >= 3) {
+          zClicks = 0;
+          clearTimeout(zTimer);
+          sessionStorage.removeItem(SESSION_KEY);
+          openStudioAuthModal(() => {
+            if (typeof isEditMode !== 'undefined' && !isEditMode && typeof toggleEditMode === 'function') {
+              toggleEditMode();
+            }
+          });
+        }
+      });
+    }
 
     window.lockStudioMode = function () {
       sessionStorage.removeItem(SESSION_KEY);
@@ -4042,4 +4067,10 @@
 </script>
 </body>
 </html>
+
+
+
+
+
+
 
