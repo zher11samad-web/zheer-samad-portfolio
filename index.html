@@ -629,40 +629,40 @@
       <div class="rounded-3xl bg-charcoal border hairline shadow-card p-6 sm:p-10 lg:p-12 scroll-reveal from-scale">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-6 space-y-3">
-            <span class="font-mono text-xs uppercase tracking-[0.22em] text-limeaccent font-semibold block">05 / Connect</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-crispwhite">Let's Work Together.</h2>
-            <p class="text-sm text-lightsilver">Direct inquiries, brand direction, and freelance film or 3D visualization commissions.</p>
+            <span data-editable="true" data-field="contactEyebrow" onblur="updateHeroField('contactEyebrow', this.innerText)" class="font-mono text-xs uppercase tracking-[0.22em] text-limeaccent font-semibold block">05 / Connect</span>
+            <h2 data-editable="true" data-field="contactHeading" onblur="updateHeroField('contactHeading', this.innerText)" class="font-serif text-3xl sm:text-4xl font-bold text-crispwhite">Let's Work Together.</h2>
+            <p data-editable="true" data-field="contactSubtext" onblur="updateHeroField('contactSubtext', this.innerText)" class="text-sm text-lightsilver">Direct inquiries, brand direction, and freelance film or 3D visualization commissions.</p>
           </div>
 
           <div class="lg:col-span-6 space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div class="sm:col-span-2 p-4 rounded-xl bg-charcoalelevated border hairline">
-                <span class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">Location</span>
-                <span class="text-xs sm:text-sm text-crispwhite mt-0.5 block whitespace-nowrap">Erbil, Kurdistan Region, Iraq</span>
+                <span data-editable="true" data-field="contactLocLabel" onblur="updateHeroField('contactLocLabel', this.innerText)" class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">Location</span>
+                <span data-editable="true" data-field="location" onblur="updateHeroField('location', this.innerText)" class="text-xs sm:text-sm text-crispwhite mt-0.5 block">Erbil, Kurdistan Region, Iraq</span>
               </div>
-              <a href="https://www.linkedin.com/search/results/all/?keywords=Zheer%20Samad" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-charcoalelevated border hairline hover:border-limeaccent transition-colors block">
-                <span class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">LinkedIn</span>
+              <a href="https://www.linkedin.com/search/results/all/?keywords=Zheer%20Samad" onclick="if(isEditMode){event.preventDefault();}" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-charcoalelevated border hairline hover:border-limeaccent transition-colors block">
+                <span data-editable="true" data-field="contactLinkedinLabel" onblur="updateHeroField('contactLinkedinLabel', this.innerText)" class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">LinkedIn</span>
                 <span class="text-xs sm:text-sm text-limeaccent font-medium mt-0.5 flex items-center gap-1">
-                  <span>Zheer Samad</span>
+                  <span data-editable="true" data-field="contactLinkedinName" onblur="updateHeroField('contactLinkedinName', this.innerText)">Zheer Samad</span>
                   <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                 </span>
               </a>
-              <a href="https://www.cobir.net/zhersamad111?view=f0fd1c32dedf676a46b9ed96" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-charcoalelevated border hairline hover:border-limeaccent transition-colors block">
-                <span class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">Portfolio</span>
+              <a href="https://www.cobir.net/zhersamad111?view=f0fd1c32dedf676a46b9ed96" onclick="if(isEditMode){event.preventDefault();}" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-charcoalelevated border hairline hover:border-limeaccent transition-colors block">
+                <span data-editable="true" data-field="contactPortfolioLabel" onblur="updateHeroField('contactPortfolioLabel', this.innerText)" class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">Portfolio</span>
                 <span class="text-xs sm:text-sm text-limeaccent font-medium mt-0.5 flex items-center gap-1">
-                  <span>Cobir</span>
+                  <span data-editable="true" data-field="contactPortfolioName" onblur="updateHeroField('contactPortfolioName', this.innerText)">Cobir</span>
                   <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                 </span>
               </a>
-              <a href="tel:+9647502144758" class="p-4 rounded-xl bg-charcoalelevated border hairline hover:border-limeaccent transition-colors block">
-                <span class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">Phone</span>
-                <span class="text-xs sm:text-sm text-limeaccent font-medium mt-0.5 block whitespace-nowrap">(+964) 750 214 4758</span>
+              <a id="footerPhoneLink" href="tel:+9647502144758" onclick="if(isEditMode){event.preventDefault();}" class="p-4 rounded-xl bg-charcoalelevated border hairline hover:border-limeaccent transition-colors block">
+                <span data-editable="true" data-field="contactPhoneLabel" onblur="updateHeroField('contactPhoneLabel', this.innerText)" class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">Phone</span>
+                <span data-editable="true" data-field="contactPhone" onblur="updateHeroField('contactPhone', this.innerText)" class="text-xs sm:text-sm text-limeaccent font-medium mt-0.5 block whitespace-nowrap">(+964) 750 214 4758</span>
               </a>
-              <a href="https://wa.me/9647502144758" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-charcoalelevated border hairline hover:border-limeaccent transition-colors block">
-                <span class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">WhatsApp</span>
+              <a href="https://wa.me/9647502144758" onclick="if(isEditMode){event.preventDefault();}" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-charcoalelevated border hairline hover:border-limeaccent transition-colors block">
+                <span data-editable="true" data-field="contactWhatsappLabel" onblur="updateHeroField('contactWhatsappLabel', this.innerText)" class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">WhatsApp</span>
                 <span class="text-xs sm:text-sm text-limeaccent font-medium mt-0.5 flex items-center gap-1.5">
                   <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
-                  <span>WhatsApp</span>
+                  <span data-editable="true" data-field="contactWhatsappName" onblur="updateHeroField('contactWhatsappName', this.innerText)">WhatsApp</span>
                 </span>
               </a>
             </div>
@@ -671,8 +671,8 @@
       </div>
 
       <div class="mt-6 rounded-xl bg-charcoal/90 border hairline px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-lightsilver">
-        <span>© 2026 <strong class="text-crispwhite">ZHEER SAMAD</strong> • GRAPHIC DESIGNER &amp; 3D ARTIST | AI CREATIVE TECHNOLOGIST</span>
-        <span class="text-limeaccent">CURRICULUM VITAE &amp; INTERACTIVE PORTFOLIO</span>
+        <span data-editable="true" data-field="footerCopyright" onblur="updateHeroField('footerCopyright', this.innerText)">© 2026 ZHEER SAMAD • GRAPHIC DESIGNER &amp; 3D ARTIST | AI CREATIVE TECHNOLOGIST</span>
+        <span data-editable="true" data-field="footerTagline" onblur="updateHeroField('footerTagline', this.innerText)" class="text-limeaccent">CURRICULUM VITAE &amp; INTERACTIVE PORTFOLIO</span>
       </div>
     </div>
   </footer>
@@ -880,7 +880,21 @@
           heroCaption: 'This is me. Scroll down to get to know me better.',
           profileStatement: "I'm Zheer Samad, a graphic designer and 3D artist with a background in interior design. I hold a bachelor's degree from the College of Arts at Salahaddin University. My work combines creativity and precision, with a focus on developing visually striking and meaningful designs. I am eager to explore new ideas, adapt quickly to challenges, and continuously push my creative boundaries.",
           eduDegree: 'Bachelor of Fine Arts in Design Department',
-          eduSchool: 'College of Arts at Salahaddin University • Fine Arts Institute'
+          eduSchool: 'College of Arts at Salahaddin University • Fine Arts Institute',
+          contactEyebrow: '05 / Connect',
+          contactHeading: "Let's Work Together.",
+          contactSubtext: 'Direct inquiries, brand direction, and freelance film or 3D visualization commissions.',
+          contactLocLabel: 'Location',
+          contactLinkedinLabel: 'LinkedIn',
+          contactLinkedinName: 'Zheer Samad',
+          contactPortfolioLabel: 'Portfolio',
+          contactPortfolioName: 'Cobir',
+          contactPhoneLabel: 'Phone',
+          contactPhone: '(+964) 750 214 4758',
+          contactWhatsappLabel: 'WhatsApp',
+          contactWhatsappName: 'WhatsApp',
+          footerCopyright: '© 2026 ZHEER SAMAD • GRAPHIC DESIGNER & 3D ARTIST | AI CREATIVE TECHNOLOGIST',
+          footerTagline: 'CURRICULUM VITAE & INTERACTIVE PORTFOLIO'
         },
         projects: [
           {
@@ -2014,6 +2028,24 @@
         setTextIfExists('[data-field="profileStatement"]', portfolioState.hero.profileStatement);
         setTextIfExists('[data-field="eduDegree"]', portfolioState.hero.eduDegree);
         setTextIfExists('[data-field="eduSchool"]', portfolioState.hero.eduSchool);
+        setTextIfExists('[data-field="contactEyebrow"]', portfolioState.hero.contactEyebrow);
+        setTextIfExists('[data-field="contactHeading"]', portfolioState.hero.contactHeading);
+        setTextIfExists('[data-field="contactSubtext"]', portfolioState.hero.contactSubtext);
+        setTextIfExists('[data-field="contactLocLabel"]', portfolioState.hero.contactLocLabel);
+        setTextIfExists('[data-field="contactLinkedinLabel"]', portfolioState.hero.contactLinkedinLabel);
+        setTextIfExists('[data-field="contactLinkedinName"]', portfolioState.hero.contactLinkedinName);
+        setTextIfExists('[data-field="contactPortfolioLabel"]', portfolioState.hero.contactPortfolioLabel);
+        setTextIfExists('[data-field="contactPortfolioName"]', portfolioState.hero.contactPortfolioName);
+        setTextIfExists('[data-field="contactPhoneLabel"]', portfolioState.hero.contactPhoneLabel);
+        setTextIfExists('[data-field="contactPhone"]', portfolioState.hero.contactPhone);
+        setTextIfExists('[data-field="contactWhatsappLabel"]', portfolioState.hero.contactWhatsappLabel);
+        setTextIfExists('[data-field="contactWhatsappName"]', portfolioState.hero.contactWhatsappName);
+        setTextIfExists('[data-field="footerCopyright"]', portfolioState.hero.footerCopyright);
+        setTextIfExists('[data-field="footerTagline"]', portfolioState.hero.footerTagline);
+        const phoneLink = document.getElementById('footerPhoneLink');
+        if (phoneLink && portfolioState.hero.contactPhone) {
+          phoneLink.href = 'tel:' + portfolioState.hero.contactPhone.replace(/[^+\d]/g, '');
+        }
 
         const heroContainer = document.getElementById('heroImageContainer');
         if (!heroContainer) return;
