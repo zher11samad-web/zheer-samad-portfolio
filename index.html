@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
@@ -420,11 +420,6 @@
           <span>Save</span>
         </button>
 
-        <button id="syncLiveBtn" onmousedown="event.preventDefault()" onclick="loadRemotePortfolioData(true)" title="Fetch latest published updates from GitHub now" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border hairline bg-charcoalelevated hover:border-limeaccent text-crispwhite text-xs font-mono font-semibold uppercase tracking-wider transition-all" aria-label="Sync Now">
-          <svg class="w-3.5 h-3.5 text-limeaccent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
-          <span>Sync</span>
-        </button>
-
         <button id="publishLiveBtn" onmousedown="event.preventDefault()" onclick="publishLiveToGitHub()" title="Publish directly to GitHub so your phone & desktop update automatically" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border hairline-lime bg-limeaccent text-obsidian hover:bg-limehover text-xs font-mono font-bold uppercase tracking-wider shadow-limeglow transition-all" aria-label="Publish Live">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
           <span id="publishLiveLabel">Publish Live</span>
@@ -629,40 +624,40 @@
       <div class="rounded-3xl bg-charcoal border hairline shadow-card p-6 sm:p-10 lg:p-12 scroll-reveal from-scale">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-6 space-y-3">
-            <span data-editable="true" data-field="contactEyebrow" onblur="updateHeroField('contactEyebrow', this.innerText)" class="font-mono text-xs uppercase tracking-[0.22em] text-limeaccent font-semibold block">05 / Connect</span>
-            <h2 data-editable="true" data-field="contactHeading" onblur="updateHeroField('contactHeading', this.innerText)" class="font-serif text-3xl sm:text-4xl font-bold text-crispwhite">Let's Work Together.</h2>
-            <p data-editable="true" data-field="contactSubtext" onblur="updateHeroField('contactSubtext', this.innerText)" class="text-sm text-lightsilver">Direct inquiries, brand direction, and freelance film or 3D visualization commissions.</p>
+            <span class="font-mono text-xs uppercase tracking-[0.22em] text-limeaccent font-semibold block">05 / Connect</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-crispwhite">Let's Work Together.</h2>
+            <p class="text-sm text-lightsilver">Direct inquiries, brand direction, and freelance film or 3D visualization commissions.</p>
           </div>
 
           <div class="lg:col-span-6 space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div class="sm:col-span-2 p-4 rounded-xl bg-charcoalelevated border hairline">
-                <span data-editable="true" data-field="contactLocLabel" onblur="updateHeroField('contactLocLabel', this.innerText)" class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">Location</span>
-                <span data-editable="true" data-field="location" onblur="updateHeroField('location', this.innerText)" class="text-xs sm:text-sm text-crispwhite mt-0.5 block">Erbil, Kurdistan Region, Iraq</span>
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">Location</span>
+                <span class="text-xs sm:text-sm text-crispwhite mt-0.5 block whitespace-nowrap">Erbil, Kurdistan Region, Iraq</span>
               </div>
-              <a href="https://www.linkedin.com/search/results/all/?keywords=Zheer%20Samad" onclick="if(isEditMode){event.preventDefault();}" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-charcoalelevated border hairline hover:border-limeaccent transition-colors block">
-                <span data-editable="true" data-field="contactLinkedinLabel" onblur="updateHeroField('contactLinkedinLabel', this.innerText)" class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">LinkedIn</span>
+              <a href="https://www.linkedin.com/search/results/all/?keywords=Zheer%20Samad" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-charcoalelevated border hairline hover:border-limeaccent transition-colors block">
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">LinkedIn</span>
                 <span class="text-xs sm:text-sm text-limeaccent font-medium mt-0.5 flex items-center gap-1">
-                  <span data-editable="true" data-field="contactLinkedinName" onblur="updateHeroField('contactLinkedinName', this.innerText)">Zheer Samad</span>
+                  <span>Zheer Samad</span>
                   <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                 </span>
               </a>
-              <a href="https://www.cobir.net/zhersamad111?view=f0fd1c32dedf676a46b9ed96" onclick="if(isEditMode){event.preventDefault();}" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-charcoalelevated border hairline hover:border-limeaccent transition-colors block">
-                <span data-editable="true" data-field="contactPortfolioLabel" onblur="updateHeroField('contactPortfolioLabel', this.innerText)" class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">Portfolio</span>
+              <a href="https://www.cobir.net/zhersamad111?view=f0fd1c32dedf676a46b9ed96" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-charcoalelevated border hairline hover:border-limeaccent transition-colors block">
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">Portfolio</span>
                 <span class="text-xs sm:text-sm text-limeaccent font-medium mt-0.5 flex items-center gap-1">
-                  <span data-editable="true" data-field="contactPortfolioName" onblur="updateHeroField('contactPortfolioName', this.innerText)">Cobir</span>
+                  <span>Cobir</span>
                   <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                 </span>
               </a>
-              <a id="footerPhoneLink" href="tel:+9647502144758" onclick="if(isEditMode){event.preventDefault();}" class="p-4 rounded-xl bg-charcoalelevated border hairline hover:border-limeaccent transition-colors block">
-                <span data-editable="true" data-field="contactPhoneLabel" onblur="updateHeroField('contactPhoneLabel', this.innerText)" class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">Phone</span>
-                <span data-editable="true" data-field="contactPhone" onblur="updateHeroField('contactPhone', this.innerText)" class="text-xs sm:text-sm text-limeaccent font-medium mt-0.5 block whitespace-nowrap">(+964) 750 214 4758</span>
+              <a href="tel:+9647502144758" class="p-4 rounded-xl bg-charcoalelevated border hairline hover:border-limeaccent transition-colors block">
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">Phone</span>
+                <span class="text-xs sm:text-sm text-limeaccent font-medium mt-0.5 block whitespace-nowrap">(+964) 750 214 4758</span>
               </a>
-              <a href="https://wa.me/9647502144758" onclick="if(isEditMode){event.preventDefault();}" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-charcoalelevated border hairline hover:border-limeaccent transition-colors block">
-                <span data-editable="true" data-field="contactWhatsappLabel" onblur="updateHeroField('contactWhatsappLabel', this.innerText)" class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">WhatsApp</span>
+              <a href="https://wa.me/9647502144758" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-charcoalelevated border hairline hover:border-limeaccent transition-colors block">
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">WhatsApp</span>
                 <span class="text-xs sm:text-sm text-limeaccent font-medium mt-0.5 flex items-center gap-1.5">
                   <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
-                  <span data-editable="true" data-field="contactWhatsappName" onblur="updateHeroField('contactWhatsappName', this.innerText)">WhatsApp</span>
+                  <span>WhatsApp</span>
                 </span>
               </a>
             </div>
@@ -671,8 +666,8 @@
       </div>
 
       <div class="mt-6 rounded-xl bg-charcoal/90 border hairline px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-lightsilver">
-        <span data-editable="true" data-field="footerCopyright" onblur="updateHeroField('footerCopyright', this.innerText)">© 2026 ZHEER SAMAD • GRAPHIC DESIGNER &amp; 3D ARTIST | AI CREATIVE TECHNOLOGIST</span>
-        <span data-editable="true" data-field="footerTagline" onblur="updateHeroField('footerTagline', this.innerText)" class="text-limeaccent">CURRICULUM VITAE &amp; INTERACTIVE PORTFOLIO</span>
+        <span>© 2026 <strong class="text-crispwhite">ZHEER SAMAD</strong> • GRAPHIC DESIGNER &amp; 3D ARTIST | AI CREATIVE TECHNOLOGIST</span>
+        <span class="text-limeaccent">CURRICULUM VITAE &amp; INTERACTIVE PORTFOLIO</span>
       </div>
     </div>
   </footer>
@@ -832,12 +827,13 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'zheer_samad_portfolio_slate_lime_v10';
+      const STORAGE_KEY = 'zheer_samad_portfolio_slate_lime_v11';
       const GH_TOKEN_STORAGE_KEY = 'zheer_samad_gh_publish_token_v1';
       const GH_REPO_OWNER = 'zher11samad-web';
       const GH_REPO_NAME = 'zheer-samad-portfolio';
       const GH_REPO_BRANCH = 'main';
       const LEGACY_KEYS = [
+        'zheer_samad_portfolio_slate_lime_v10',
         'zheer_samad_portfolio_slate_lime_v9',
         'zheer_samad_portfolio_slate_lime_v8',
         'zheer_samad_portfolio_slate_lime_v7',
@@ -869,7 +865,7 @@
       const DEFAULT_STATE = {
         _meta: {
           updatedAt: 0,
-          schemaVersion: 10
+          schemaVersion: 11
         },
         hero: {
           name: 'ZHEER SAMAD',
@@ -880,21 +876,7 @@
           heroCaption: 'This is me. Scroll down to get to know me better.',
           profileStatement: "I'm Zheer Samad, a graphic designer and 3D artist with a background in interior design. I hold a bachelor's degree from the College of Arts at Salahaddin University. My work combines creativity and precision, with a focus on developing visually striking and meaningful designs. I am eager to explore new ideas, adapt quickly to challenges, and continuously push my creative boundaries.",
           eduDegree: 'Bachelor of Fine Arts in Design Department',
-          eduSchool: 'College of Arts at Salahaddin University • Fine Arts Institute',
-          contactEyebrow: '05 / Connect',
-          contactHeading: "Let's Work Together.",
-          contactSubtext: 'Direct inquiries, brand direction, and freelance film or 3D visualization commissions.',
-          contactLocLabel: 'Location',
-          contactLinkedinLabel: 'LinkedIn',
-          contactLinkedinName: 'Zheer Samad',
-          contactPortfolioLabel: 'Portfolio',
-          contactPortfolioName: 'Cobir',
-          contactPhoneLabel: 'Phone',
-          contactPhone: '(+964) 750 214 4758',
-          contactWhatsappLabel: 'WhatsApp',
-          contactWhatsappName: 'WhatsApp',
-          footerCopyright: '© 2026 ZHEER SAMAD • GRAPHIC DESIGNER & 3D ARTIST | AI CREATIVE TECHNOLOGIST',
-          footerTagline: 'CURRICULUM VITAE & INTERACTIVE PORTFOLIO'
+          eduSchool: 'College of Arts at Salahaddin University • Fine Arts Institute'
         },
         projects: [
           {
@@ -947,27 +929,41 @@
             title: 'Logo & Brand',
             category: 'Logo & Brand',
             role: 'Brand Identity & Logo Designer',
-            clientYear: 'Playtrix & Penta • 2026',
-            challenge: 'Comprehensive brand guidelines and logo books built around geometric precision, clear brand architecture, and cohesive light/dark visual systems.',
-            solution: 'Developed full brand identity systems including primary lockups, custom wordmarks, symbol meaning frameworks, typography, color palettes, and real-world applications.',
+            clientYear: 'Divine Real Estate, Playtrix & Penta • 2026',
+            challenge: 'Comprehensive brand guidelines and logo books built around architectural heritage, geometric precision, and cohesive visual identity systems.',
+            solution: 'Developed complete brand identity books including custom bilingual wordmarks, symbolic logomarks, grid construction, color palettes, typography, and real-world applications.',
             tools: ['Brand Guidelines', 'Logo Design', 'Visual Identity', 'Adobe Illustrator'],
             brandMedia: {
-              url: 'all works/logos and brand/playtrix/test brand 1.pdf',
-              name: 'test brand 1.pdf',
+              url: 'all works/logos and brand/divine rebranding.pdf',
+              name: 'divine rebranding.pdf',
               type: 'pdf'
             },
             brandBooks: [
+              {
+                id: 'divine',
+                title: 'Divine Real Estate — Brand Identity & Guideline',
+                role: 'Senior Brand Identity Designer',
+                clientYear: 'Divine Real Estate • 2026',
+                description: 'Full rebranding identity and guideline (40 pages) inspired by Erbil Citadel architecture—featuring a dual D/Dal mark, Deep Teal & Citadel Amber palette, bilingual Rabar typography, and stationary/billboard mockups.',
+                tools: ['Brand Identity', 'Rebranding', 'Adobe Illustrator', 'Bilingual Typography'],
+                coverImage: '',
+                media: {
+                  url: 'all works/logos and brand/divine rebranding.pdf',
+                  name: 'divine rebranding.pdf',
+                  type: 'pdf'
+                }
+              },
               {
                 id: 'playtrix',
                 title: 'Playtrix — Brand Guidelines',
                 role: 'Brand Identity & Logo Designer',
                 clientYear: 'Playtrix • 2026',
-                description: 'Complete brand identity guidelines for Playtrix covering logo construction, clear space, color palette, typography, and brand applications.',
+                description: 'Complete 28-page brand identity guidelines for Playtrix covering geometric emblem construction, clear space, color pairing, Orbitron & Roboto typography, and apparel/gaming mockups.',
                 tools: ['Brand Guidelines', 'Logo Design', 'Visual Identity'],
                 coverImage: '',
                 media: {
-                  url: 'all works/logos and brand/playtrix/test brand 1.pdf',
-                  name: 'test brand 1.pdf',
+                  url: 'all works/logos and brand/playtrix.pdf',
+                  name: 'playtrix.pdf',
                   type: 'pdf'
                 }
               },
@@ -980,16 +976,16 @@
                 tools: ['Logo Design', 'Brand Guidelines', 'Adobe Illustrator', 'Visual Identity'],
                 coverImage: '',
                 media: {
-                  url: 'all works/logos and brand/penta/penta logo book.pdf',
+                  url: 'all works/logos and brand/penta logo book.pdf',
                   name: 'penta logo book.pdf',
                   type: 'pdf'
                 }
               }
             ],
             slots: [
-              { label: 'Playtrix — Brand Guidelines', image: '', aspect: 'aspect-[16/10]', fit: 'cover' },
-              { label: 'Penta — Logo Book Cover', image: '', aspect: 'aspect-[4/3]', fit: 'cover' },
-              { label: 'Identity Frame 03', image: '', aspect: 'aspect-[4/3]' },
+              { label: 'Divine Real Estate — Brand Identity', image: '', aspect: 'aspect-[16/10]', fit: 'cover' },
+              { label: 'Playtrix — Brand Guidelines', image: '', aspect: 'aspect-[4/3]', fit: 'cover' },
+              { label: 'Penta — Logo Book', image: '', aspect: 'aspect-[4/3]', fit: 'cover' },
               { label: 'Identity Frame 04', image: '', aspect: 'aspect-[4/3]' }
             ]
           },
@@ -1241,22 +1237,34 @@
       }
 
       function renderBrandBookGraphicSVG(bookId, title) {
-        const isPenta = String(bookId).toLowerCase().includes('penta');
+        const idLower = String(bookId).toLowerCase();
+        const isDivine = idLower.includes('divine');
+        const isPenta = idLower.includes('penta');
+
+        let graphic = '';
+        if (isDivine) {
+          graphic = `<svg class="w-7 h-7 mb-0.5" viewBox="0 0 36 36" fill="none">
+            <path d="M12 7C21 7 26 12 26 18C26 24 21 29 12 29" stroke="#E38429" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="11" cy="18" r="2.2" fill="#5EE82E"/>
+          </svg>`;
+        } else if (isPenta) {
+          graphic = `<svg class="w-7 h-7 text-limeaccent mb-0.5" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="12" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <circle cx="18" cy="6" r="2.2" fill="#EF6444"/>
+            <circle cx="30" cy="18" r="2.2" fill="#EF6444"/>
+            <circle cx="18" cy="30" r="2.2" fill="#EF6444"/>
+            <circle cx="6" cy="18" r="2.2" fill="#EF6444"/>
+          </svg>`;
+        } else {
+          graphic = `<svg class="w-7 h-7 mb-0.5" viewBox="0 0 36 36" fill="none">
+            <polygon points="18,6 30,27 6,27" stroke="#06A2AD" stroke-width="1.8" fill="none"/>
+            <circle cx="18" cy="19" r="3" fill="#5EE82E"/>
+          </svg>`;
+        }
+
         return `
           <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#2B2E30] via-[#1E2022] to-[#141617] p-2 text-center select-none relative overflow-hidden">
-            ${isPenta
-              ? `<svg class="w-7 h-7 text-limeaccent mb-0.5" viewBox="0 0 36 36" fill="none">
-                   <circle cx="18" cy="18" r="12" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/>
-                   <circle cx="18" cy="6" r="2.2" fill="currentColor"/>
-                   <circle cx="30" cy="18" r="2.2" fill="currentColor"/>
-                   <circle cx="18" cy="30" r="2.2" fill="currentColor"/>
-                   <circle cx="6" cy="18" r="2.2" fill="currentColor"/>
-                 </svg>`
-              : `<svg class="w-7 h-7 text-limeaccent mb-0.5" viewBox="0 0 36 36" fill="none">
-                   <polygon points="18,6 30,27 6,27" stroke="currentColor" stroke-width="1.6" fill="none"/>
-                   <circle cx="18" cy="19" r="3" fill="currentColor"/>
-                 </svg>`
-            }
+            ${graphic}
             <span class="font-mono text-[8px] uppercase tracking-widest text-limeaccent font-bold">PDF BOOK</span>
           </div>
         `;
@@ -1338,7 +1346,7 @@
         const merged = {
           _meta: {
             updatedAt: Number(candidate._meta?.updatedAt) || 0,
-            schemaVersion: 10
+            schemaVersion: 11
           },
           hero: Object.assign({}, base.hero, candidate.hero || {}),
           projects: Array.isArray(candidate.projects) ? deepClone(candidate.projects) : base.projects,
@@ -1388,12 +1396,9 @@
               existing.tools = deepClone(defProj.tools || []);
             }
             if (defProj.id === 'win-logo-brand') {
-              if (!Array.isArray(existing.brandBooks) || existing.brandBooks.length === 0) {
-                existing.brandBooks = deepClone(defProj.brandBooks);
-              }
-              if (!existing.brandMedia) {
-                existing.brandMedia = deepClone(defProj.brandMedia);
-              }
+              existing.brandBooks = deepClone(defProj.brandBooks);
+              existing.brandMedia = deepClone(defProj.brandMedia);
+              existing.clientYear = defProj.clientYear;
             }
           }
         }
@@ -1576,7 +1581,7 @@
         try {
           portfolioState._meta = portfolioState._meta || {};
           portfolioState._meta.updatedAt = Date.now();
-          portfolioState._meta.schemaVersion = 10;
+          portfolioState._meta.schemaVersion = 11;
 
           const snapshot = deepClone(portfolioState);
           const idbSaved = await writeStateToIDB(snapshot);
@@ -1730,64 +1735,6 @@
         return -1;
       }
 
-      function findObjectEndIndex(source, openBraceIdx) {
-        let depth = 0;
-        let quote = '';
-        let escaped = false;
-        let inLineComment = false;
-        let inBlockComment = false;
-
-        for (let i = openBraceIdx; i < source.length; i++) {
-          const ch = source[i];
-          const next = source[i + 1];
-
-          if (inLineComment) {
-            if (ch === '\n') inLineComment = false;
-            continue;
-          }
-          if (inBlockComment) {
-            if (ch === '*' && next === '/') {
-              inBlockComment = false;
-              i++;
-            }
-            continue;
-          }
-          if (quote) {
-            if (escaped) {
-              escaped = false;
-            } else if (ch === '\\') {
-              escaped = true;
-            } else if (ch === quote) {
-              quote = '';
-            }
-            continue;
-          }
-
-          if (ch === '/' && next === '/') {
-            inLineComment = true;
-            i++;
-            continue;
-          }
-          if (ch === '/' && next === '*') {
-            inBlockComment = true;
-            i++;
-            continue;
-          }
-          if (ch === '"' || ch === "'" || ch === '`') {
-            quote = ch;
-            continue;
-          }
-
-          if (ch === '{') {
-            depth++;
-          } else if (ch === '}') {
-            depth--;
-            if (depth === 0) return i;
-          }
-        }
-        return -1;
-      }
-
       function replaceDefaultStateBlock(htmlSource, stateLiteral) {
         if (typeof htmlSource !== 'string' || !htmlSource) return null;
 
@@ -1834,52 +1781,71 @@
         if (labelEl) labelEl.innerText = 'Publishing...';
 
         try {
-          const apiUrl = `https://api.github.com/repos/${GH_REPO_OWNER}/${GH_REPO_NAME}/contents/portfolio-data.json`;
+          const apiUrl = `https://api.github.com/repos/${GH_REPO_OWNER}/${GH_REPO_NAME}/contents/index.html`;
           const headers = {
             'Authorization': `Bearer ${token}`,
             'Accept': 'application/vnd.github+json',
             'X-GitHub-Api-Version': '2022-11-28'
           };
 
-          let existingSha = undefined;
           const getRes = await fetch(`${apiUrl}?ref=${GH_REPO_BRANCH}&_t=${Date.now()}`, {
             headers,
             cache: 'no-store'
           });
-          if (getRes.ok) {
-            const fileData = await getRes.json();
-            existingSha = fileData.sha;
-          } else if (getRes.status === 401 || getRes.status === 403) {
-            throw new Error('Invalid or expired GitHub token. Click GitHub Token to update it.');
+          if (!getRes.ok) {
+            if (getRes.status === 401 || getRes.status === 403) {
+              throw new Error('Invalid or expired GitHub token. Click GitHub Token to update it.');
+            }
+            throw new Error(`GitHub read failed (${getRes.status}).`);
           }
 
+          const fileData = await getRes.json();
+          const currentLiveHtml = base64ToUtf8(fileData.content);
+
           const cleanState = deepClone(portfolioState);
-          const pubNow = Date.now(); cleanState._meta = { updatedAt: pubNow, publishedAt: pubNow, schemaVersion: 10 }; try { localStorage.setItem("zheer_last_seen_pub_v1", String(pubNow)); } catch (e) {}
-          const jsonPayload = JSON.stringify(cleanState, null, 2);
-          const encodedPayload = utf8ToBase64(jsonPayload);
+          cleanState._meta = { updatedAt: 0, schemaVersion: 11 };
+          const stateLiteral = JSON.stringify(cleanState, null, 2);
 
-          const bodyObj = {
-            message: 'Publish live portfolio edits to portfolio-data.json',
-            content: encodedPayload,
-            branch: GH_REPO_BRANCH
-          };
-          if (existingSha) bodyObj.sha = existingSha;
+          const updatedLiveHtml = replaceDefaultStateBlock(currentLiveHtml, stateLiteral);
+          if (!updatedLiveHtml) {
+            throw new Error('Could not locate DEFAULT_STATE block in live index.html.');
+          }
 
+          const encodedPayload = utf8ToBase64(updatedLiveHtml);
           let putRes = await fetch(apiUrl, {
             method: 'PUT',
-            headers: { ...headers, 'Content-Type': 'application/json' },
-            body: JSON.stringify(bodyObj)
+            headers: {
+              ...headers,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              message: 'Publish live portfolio text & content edits',
+              content: encodedPayload,
+              sha: fileData.sha,
+              branch: GH_REPO_BRANCH
+            })
           });
 
           if (putRes.status === 409) {
-            const retryGet = await fetch(`${apiUrl}?ref=${GH_REPO_BRANCH}&_t=${Date.now() + 1}`, { headers, cache: 'no-store' });
+            const retryGet = await fetch(`${apiUrl}?ref=${GH_REPO_BRANCH}&_t=${Date.now() + 1}`, {
+              headers,
+              cache: 'no-store'
+            });
             if (retryGet.ok) {
-              const latest = await retryGet.json();
-              bodyObj.sha = latest.sha;
+              const latestData = await retryGet.json();
+              const retryHtml = replaceDefaultStateBlock(base64ToUtf8(latestData.content), stateLiteral) || updatedLiveHtml;
               putRes = await fetch(apiUrl, {
                 method: 'PUT',
-                headers: { ...headers, 'Content-Type': 'application/json' },
-                body: JSON.stringify(bodyObj)
+                headers: {
+                  ...headers,
+                  'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                  message: 'Publish live portfolio text & content edits',
+                  content: utf8ToBase64(retryHtml),
+                  sha: latestData.sha,
+                  branch: GH_REPO_BRANCH
+                })
               });
             }
           }
@@ -1889,46 +1855,13 @@
             throw new Error(errJson.message || `GitHub publish failed (${putRes.status}).`);
           }
 
-          showToast('Published Live! Phone & desktop will update in ~30s.');
+          showToast('Published Live to GitHub! Phone & desktop will update in ~30s.');
         } catch (err) {
           console.error('Publish Live error:', err);
           showToast(err.message || 'Publish Live failed.', true);
         } finally {
           isPublishing = false;
           if (labelEl) labelEl.innerText = 'Publish Live';
-        }
-      }
-
-      async function loadRemotePortfolioData(manualSync = false) {
-        try {
-          const res = await fetch(`./portfolio-data.json?_t=${Date.now()}`, { cache: 'no-store' });
-          if (!res.ok) {
-            if (manualSync) showToast('Could not reach live data on GitHub.', true);
-            return;
-          }
-          const remoteData = await res.json();
-          if (!validatePortfolioData(remoteData).valid) {
-            if (manualSync) showToast('No published updates found yet.');
-            return;
-          }
-          const remotePubTime = Number(remoteData._meta?.publishedAt || remoteData._meta?.updatedAt) || 0;
-          const lastSeenPubTime = Number(localStorage.getItem('zheer_last_seen_pub_v1') || '0');
-          if (remotePubTime > 0 && (manualSync || remotePubTime !== lastSeenPubTime)) {
-            localStorage.setItem('zheer_last_seen_pub_v1', String(remotePubTime));
-            portfolioState = normalizePortfolioState(remoteData);
-            try {
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(createLightweightLocalStorageSnapshot(portfolioState)));
-            } catch (e) {}
-            writeStateToIDB(deepClone(portfolioState)).catch(() => {});
-            renderedModalCache.clear();
-            lightboxImageCache.clear();
-            renderAll();
-            if (manualSync) showToast('Synced! Loaded latest live version from GitHub.');
-          } else if (manualSync) {
-            showToast('Already up to date with live GitHub version.');
-          }
-        } catch (e) {
-          if (manualSync) showToast('Sync failed. Check internet connection.', true);
         }
       }
 
@@ -2028,24 +1961,6 @@
         setTextIfExists('[data-field="profileStatement"]', portfolioState.hero.profileStatement);
         setTextIfExists('[data-field="eduDegree"]', portfolioState.hero.eduDegree);
         setTextIfExists('[data-field="eduSchool"]', portfolioState.hero.eduSchool);
-        setTextIfExists('[data-field="contactEyebrow"]', portfolioState.hero.contactEyebrow);
-        setTextIfExists('[data-field="contactHeading"]', portfolioState.hero.contactHeading);
-        setTextIfExists('[data-field="contactSubtext"]', portfolioState.hero.contactSubtext);
-        setTextIfExists('[data-field="contactLocLabel"]', portfolioState.hero.contactLocLabel);
-        setTextIfExists('[data-field="contactLinkedinLabel"]', portfolioState.hero.contactLinkedinLabel);
-        setTextIfExists('[data-field="contactLinkedinName"]', portfolioState.hero.contactLinkedinName);
-        setTextIfExists('[data-field="contactPortfolioLabel"]', portfolioState.hero.contactPortfolioLabel);
-        setTextIfExists('[data-field="contactPortfolioName"]', portfolioState.hero.contactPortfolioName);
-        setTextIfExists('[data-field="contactPhoneLabel"]', portfolioState.hero.contactPhoneLabel);
-        setTextIfExists('[data-field="contactPhone"]', portfolioState.hero.contactPhone);
-        setTextIfExists('[data-field="contactWhatsappLabel"]', portfolioState.hero.contactWhatsappLabel);
-        setTextIfExists('[data-field="contactWhatsappName"]', portfolioState.hero.contactWhatsappName);
-        setTextIfExists('[data-field="footerCopyright"]', portfolioState.hero.footerCopyright);
-        setTextIfExists('[data-field="footerTagline"]', portfolioState.hero.footerTagline);
-        const phoneLink = document.getElementById('footerPhoneLink');
-        if (phoneLink && portfolioState.hero.contactPhone) {
-          phoneLink.href = 'tel:' + portfolioState.hero.contactPhone.replace(/[^+\d]/g, '');
-        }
 
         const heroContainer = document.getElementById('heroImageContainer');
         if (!heroContainer) return;
@@ -2087,6 +2002,7 @@
           const videoCoverThumb = isVideo ? getVideoThumbUrl(rawCoverSrc) : '';
           const coverFitClass = coverSlot.fit === 'contain' ? 'object-contain' : 'object-cover';
           const coverBgClass = coverSlot.fit === 'contain' ? 'bg-obsidian/90' : 'bg-charcoalelevated';
+          const hasBrandBooks = Array.isArray(project.brandBooks) && project.brandBooks.length > 0;
 
           return `
             <article data-project-card="${escapeHTML(project.id)}" class="zheer-glow-card group rounded-2xl border hairline bg-charcoal shadow-card hover:shadow-cardhover hover:border-limeaccent/60 overflow-hidden flex flex-col justify-between transition-all duration-300 scroll-reveal cursor-pointer">
@@ -2105,7 +2021,28 @@
                              </div>
                            </div>`
                         : `<img loading="lazy" decoding="async" src="${escapeHTML(getThumbAssetUrl(rawCoverSrc))}" data-full-src="${escapeHTML(coverSrc)}" onerror="handleGridImageFallback(this)" alt="${escapeHTML(project.title)}" class="w-full h-full ${coverFitClass} group-hover:scale-[1.02] transition-transform duration-500" />`)
-                    : `<div onclick="event.stopPropagation(); openImageSlotModal('projectSlot', '${escapeHTML(project.id)}', 0)" class="cursor-pointer w-full h-full">${renderPlaceholderSVG(coverSlot.label, 'Click or drag visual into window')}</div>`
+                    : (hasBrandBooks
+                        ? `<div class="w-full h-full bg-gradient-to-br from-[#282B2D] via-[#1C1E20] to-[#131516] p-5 flex flex-col justify-between relative overflow-hidden">
+                             <div class="flex items-center justify-between">
+                               <span class="px-2.5 py-0.5 rounded-md bg-limeaccent/15 border hairline-lime font-mono text-[10px] uppercase tracking-widest text-limeaccent font-semibold">Brand Books Archive</span>
+                               <span class="font-mono text-[10px] text-lightsilver">${project.brandBooks.length} PDF Guides</span>
+                             </div>
+                             <div class="grid grid-cols-3 gap-2 my-auto pt-2">
+                               <div class="rounded-lg border hairline bg-charcoal/90 p-2 text-center">
+                                 <span class="block text-sm font-serif font-extrabold text-[#E38429]">D</span>
+                                 <span class="block font-mono text-[9px] text-crispwhite truncate mt-0.5">Divine</span>
+                               </div>
+                               <div class="rounded-lg border hairline bg-charcoal/90 p-2 text-center">
+                                 <span class="block text-sm font-serif font-extrabold text-[#06A2AD]">&#9661;</span>
+                                 <span class="block font-mono text-[9px] text-crispwhite truncate mt-0.5">Playtrix</span>
+                               </div>
+                               <div class="rounded-lg border hairline bg-charcoal/90 p-2 text-center">
+                                 <span class="block text-sm font-serif font-extrabold text-[#EF6444]">&#9678;</span>
+                                 <span class="block font-mono text-[9px] text-crispwhite truncate mt-0.5">Penta</span>
+                               </div>
+                             </div>
+                           </div>`
+                        : `<div onclick="event.stopPropagation(); openImageSlotModal('projectSlot', '${escapeHTML(project.id)}', 0)" class="cursor-pointer w-full h-full">${renderPlaceholderSVG(coverSlot.label, 'Click or drag visual into window')}</div>`)
                   }
 
                   <button onclick="event.stopPropagation(); openImageSlotModal('projectSlot', '${escapeHTML(project.id)}', 0)" title="Upload or replace visual" class="absolute top-3 right-3 z-20 px-2.5 py-1.5 rounded-lg bg-charcoal/90 border hairline hover:border-limeaccent text-limeaccent text-[11px] font-mono font-medium flex items-center gap-1.5 transition-all">
@@ -2131,67 +2068,67 @@
                     ` : ''}
                   </div>
 
-                  ${Array.isArray(project.brandBooks) && project.brandBooks.length > 0 ? `
-                    <div class="grid grid-cols-2 gap-2 pt-1">
+                  ${hasBrandBooks ? `
+                    <div class="grid grid-cols-1 gap-2 pt-1">
                       ${project.brandBooks.map((book, bIdx) => `
                         <button type="button"
                                 onclick="event.stopPropagation(); openCaseStudyModal('${escapeHTML(project.id)}', '${escapeHTML(book.id)}')"
-                                class="group/book text-left rounded-xl border hairline bg-charcoalelevated/80 hover:border-limeaccent p-1.5 transition-all flex items-center gap-2 overflow-hidden">
-                          <div class="w-12 h-9 rounded-lg overflow-hidden bg-obsidian shrink-0 border hairline flex items-center justify-center">
+                                class="group/book text-left rounded-xl border hairline bg-charcoalelevated/80 hover:border-limeaccent p-2 transition-all flex items-center gap-2.5 overflow-hidden">
+                          <div class="w-11 h-9 rounded-lg overflow-hidden bg-obsidian shrink-0 border hairline flex items-center justify-center">
                             ${book.coverImage && book.coverImage !== '__IDB_MEDIA__'
                               ? `<img loading="lazy" decoding="async" src="${escapeHTML(getThumbAssetUrl(book.coverImage))}" data-full-src="${escapeHTML(encodeAssetUrl(book.coverImage))}" onerror="handleBrandCoverFallback(this, '${escapeHTML(book.id)}', '${escapeHTML(book.title)}')" alt="${escapeHTML(book.title)}" class="w-full h-full object-cover group-hover/book:scale-105 transition-transform duration-300" />`
                               : renderBrandBookGraphicSVG(book.id, book.title)}
                           </div>
                           <div class="min-w-0 flex-1">
                             <span class="block text-[9px] font-mono uppercase tracking-wider text-limeaccent font-semibold">0${bIdx + 1} / Brand Book</span>
-                            <span class="block text-[11px] font-medium text-crispwhite truncate group-hover/book:text-limeaccent transition-colors">${escapeHTML(book.title)}</span>
+                            <span class="block text-xs font-medium text-crispwhite truncate group-hover/book:text-limeaccent transition-colors">${escapeHTML(book.title)}</span>
                           </div>
                         </button>
                       `).join('')}
                     </div>
-                  ` : ''}
-
-                  <div class="grid grid-cols-3 gap-2 pt-1">
-                    ${(project.slots || []).slice(1, 4).map((slot, idx) => {
-                      const realIndex = idx + 1;
-                      const rawThumbSrc = slot.image && slot.image !== '__IDB_MEDIA__' ? slot.image : '';
-                      const fullSlotSrc = encodeAssetUrl(rawThumbSrc);
-                      const thumbSrc = getThumbAssetUrl(rawThumbSrc);
-                      const slotIsVideo = isVideoSource(rawThumbSrc);
-                      const slotVideoThumb = slotIsVideo ? getVideoThumbUrl(rawThumbSrc) : '';
-                      const thumbBgClass = slot.fit === 'contain' ? 'bg-obsidian/80' : 'bg-charcoalelevated';
-                      const shortClipTitle = (slot.label || '').replace(/^3D Product & Arts Videos\s*-\s*/i, '');
-                      return `
-                        <div onclick="event.stopPropagation(); ${isEditMode ? `openImageSlotModal('projectSlot', '${escapeHTML(project.id)}', ${realIndex})` : `openCaseStudyModal('${escapeHTML(project.id)}')`}"
-                             ondragover="handleSlotDragOver(event)"
-                             ondragleave="handleSlotDragLeave(event)"
-                             ondrop="handleSlotDrop(event, 'projectSlot', '${escapeHTML(project.id)}', ${realIndex})"
-                             title="${escapeHTML(slot.label)}"
-                             class="cursor-pointer relative aspect-[4/3] rounded-lg border hairline ${thumbBgClass} overflow-hidden hover:border-limeaccent transition-colors flex items-center justify-center">
-                          ${thumbSrc
-                            ? (slotIsVideo
-                                ? `<div class="relative w-full h-full bg-obsidian overflow-hidden flex items-center justify-center">
-                                     ${slotVideoThumb ? `<img loading="lazy" decoding="async" src="${escapeHTML(slotVideoThumb)}" alt="${escapeHTML(shortClipTitle)}" onerror="this.style.display='none'" class="w-full h-full object-cover" />` : ''}
-                                     <div class="pointer-events-none absolute inset-0 bg-obsidian/45 flex flex-col items-center justify-center p-1 text-center">
-                                       <span class="w-5 h-5 rounded-full bg-charcoal/90 border hairline-lime flex items-center justify-center text-limeaccent text-[8px] mb-0.5">&#9658;</span>
-                                       <span class="font-mono text-[8px] text-crispwhite truncate w-full px-1 drop-shadow">${escapeHTML(shortClipTitle)}</span>
-                                     </div>
-                                   </div>`
-                                : `<img loading="lazy" decoding="async" src="${escapeHTML(thumbSrc)}" data-full-src="${escapeHTML(fullSlotSrc)}" onerror="handleGridImageFallback(this)" alt="${escapeHTML(slot.label)}" class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-300" />`)
-                            : `<div class="w-full h-full flex flex-col items-center justify-center p-1.5 text-center">
-                                <span class="text-limeaccent text-xs font-mono font-bold">+</span>
-                                <span class="text-[9px] text-lightsilver leading-tight line-clamp-2">${escapeHTML(slot.label)}</span>
-                               </div>`
-                          }
-                        </div>
-                      `;
-                    }).join('')}
-                  </div>
+                  ` : `
+                    <div class="grid grid-cols-3 gap-2 pt-1">
+                      ${(project.slots || []).slice(1, 4).map((slot, idx) => {
+                        const realIndex = idx + 1;
+                        const rawThumbSrc = slot.image && slot.image !== '__IDB_MEDIA__' ? slot.image : '';
+                        const fullSlotSrc = encodeAssetUrl(rawThumbSrc);
+                        const thumbSrc = getThumbAssetUrl(rawThumbSrc);
+                        const slotIsVideo = isVideoSource(rawThumbSrc);
+                        const slotVideoThumb = slotIsVideo ? getVideoThumbUrl(rawThumbSrc) : '';
+                        const thumbBgClass = slot.fit === 'contain' ? 'bg-obsidian/80' : 'bg-charcoalelevated';
+                        const shortClipTitle = (slot.label || '').replace(/^3D Product & Arts Videos\s*-\s*/i, '');
+                        return `
+                          <div onclick="event.stopPropagation(); ${isEditMode ? `openImageSlotModal('projectSlot', '${escapeHTML(project.id)}', ${realIndex})` : `openCaseStudyModal('${escapeHTML(project.id)}')`}"
+                               ondragover="handleSlotDragOver(event)"
+                               ondragleave="handleSlotDragLeave(event)"
+                               ondrop="handleSlotDrop(event, 'projectSlot', '${escapeHTML(project.id)}', ${realIndex})"
+                               title="${escapeHTML(slot.label)}"
+                               class="cursor-pointer relative aspect-[4/3] rounded-lg border hairline ${thumbBgClass} overflow-hidden hover:border-limeaccent transition-colors flex items-center justify-center">
+                            ${thumbSrc
+                              ? (slotIsVideo
+                                  ? `<div class="relative w-full h-full bg-obsidian overflow-hidden flex items-center justify-center">
+                                       ${slotVideoThumb ? `<img loading="lazy" decoding="async" src="${escapeHTML(slotVideoThumb)}" alt="${escapeHTML(shortClipTitle)}" onerror="this.style.display='none'" class="w-full h-full object-cover" />` : ''}
+                                       <div class="pointer-events-none absolute inset-0 bg-obsidian/45 flex flex-col items-center justify-center p-1 text-center">
+                                         <span class="w-5 h-5 rounded-full bg-charcoal/90 border hairline-lime flex items-center justify-center text-limeaccent text-[8px] mb-0.5">&#9658;</span>
+                                         <span class="font-mono text-[8px] text-crispwhite truncate w-full px-1 drop-shadow">${escapeHTML(shortClipTitle)}</span>
+                                       </div>
+                                     </div>`
+                                  : `<img loading="lazy" decoding="async" src="${escapeHTML(thumbSrc)}" data-full-src="${escapeHTML(fullSlotSrc)}" onerror="handleGridImageFallback(this)" alt="${escapeHTML(slot.label)}" class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-300" />`)
+                              : `<div class="w-full h-full flex flex-col items-center justify-center p-1.5 text-center">
+                                  <span class="text-limeaccent text-xs font-mono font-bold">+</span>
+                                  <span class="text-[9px] text-lightsilver leading-tight line-clamp-2">${escapeHTML(slot.label)}</span>
+                                 </div>`
+                            }
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                  `}
                 </div>
               </div>
 
               <div class="px-5 py-3.5 border-t hairline bg-charcoalelevated/70 flex items-center justify-between">
-                <span class="text-xs font-mono text-lightsilver">${(Array.isArray(project.brandBooks) && project.brandBooks.length > 0) ? `${project.brandBooks.length} Brand Books • PDF` : ((project.brandMedia && project.brandMedia.type === 'pdf' && !project.slots.slice(1).some(s => s.image)) ? 'Brand Guide PDF' : `${project.slots.filter(s => s.image && s.image !== '__IDB_MEDIA__').length || project.slots.length} Visuals`)}</span>
+                <span class="text-xs font-mono text-lightsilver">${hasBrandBooks ? `${project.brandBooks.length} Brand Books • PDF` : ((project.brandMedia && project.brandMedia.type === 'pdf' && !project.slots.slice(1).some(s => s.image)) ? 'Brand Guide PDF' : `${project.slots.filter(s => s.image && s.image !== '__IDB_MEDIA__').length || project.slots.length} Visuals`)}</span>
                 <button onclick="event.stopPropagation(); openCaseStudyModal('${escapeHTML(project.id)}')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border hairline-lime bg-limeaccent/10 hover:bg-limeaccent hover:text-obsidian text-limeaccent text-xs font-mono uppercase tracking-wider font-semibold transition-all shadow-sm focus-visible:ring-2 focus-visible:ring-limeaccent">
                   <span>View More</span>
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
@@ -2486,25 +2423,32 @@
                     </h2>
                   </div>
 
-                  ${isEditMode ? `
-                    <div class="flex flex-wrap items-center gap-2 shrink-0">
-                      <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-limeaccent hover:bg-limehover text-obsidian text-xs font-mono uppercase tracking-wider font-bold transition-all">
+                  <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    ${safeMediaUrl ? `
+                      <a href="${escapeHTML(safeMediaUrl)}" target="_blank" rel="noopener noreferrer"
+                         class="px-3.5 py-2 rounded-xl border hairline-lime bg-limeaccent/10 hover:bg-limeaccent hover:text-obsidian text-limeaccent text-xs font-mono uppercase tracking-wider font-semibold inline-flex items-center gap-1.5 transition-all">
+                        <span>Open Full PDF</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                      </a>
+                    ` : ''}
+                    ${isEditMode ? `
+                      <label class="cursor-pointer px-4 py-2 rounded-xl bg-limeaccent hover:bg-limehover text-obsidian text-xs font-mono uppercase tracking-wider font-bold transition-all">
                         ${media ? 'Replace PDF / Media' : '+ Upload PDF / Media'}
                         <input type="file" accept=".pdf,image/*,video/*" class="hidden" onchange="handleBrandMediaInput(event, '${escapeHTML(project.id)}', '${hasMultiple ? escapeHTML(book.id) : ''}')" />
                       </label>
                       <button type="button"
                               onclick="promptBrandMediaUrl('${escapeHTML(project.id)}', '${hasMultiple ? escapeHTML(book.id) : ''}')"
-                              class="px-3.5 py-2.5 rounded-xl border hairline bg-charcoalelevated hover:border-limeaccent text-xs font-mono uppercase tracking-wider text-crispwhite font-semibold transition-all">
+                              class="px-3.5 py-2 rounded-xl border hairline bg-charcoalelevated hover:border-limeaccent text-xs font-mono uppercase tracking-wider text-crispwhite font-semibold transition-all">
                         Paste PDF URL
                       </button>
                       ${media ? `
                         <button onclick="deleteBrandMedia('${escapeHTML(project.id)}', '${hasMultiple ? escapeHTML(book.id) : ''}')"
-                                class="px-3.5 py-2.5 rounded-xl border border-red-500/40 bg-red-500/15 hover:bg-red-500/30 text-xs font-mono text-red-300 font-semibold transition-all">
+                                class="px-3.5 py-2 rounded-xl border border-red-500/40 bg-red-500/15 hover:bg-red-500/30 text-xs font-mono text-red-300 font-semibold transition-all">
                           Delete
                         </button>
                       ` : ''}
-                    </div>
-                  ` : ''}
+                    ` : ''}
+                  </div>
                 </div>
 
                 <p ${isEditMode ? 'contenteditable="true"' : ''}
@@ -2534,7 +2478,7 @@
                    class="w-full bg-obsidian flex items-center justify-center">
                 ${safeMediaUrl
                   ? (media.type === 'pdf'
-                      ? `<iframe loading="lazy" src="${escapeHTML(safeMediaUrl)}#toolbar=0&navpanes=0&view=FitH" class="w-full h-[82vh] border-0 bg-obsidian" title="${escapeHTML(book.title)}"></iframe>`
+                      ? `<iframe loading="lazy" src="${escapeHTML(safeMediaUrl)}#toolbar=1&navpanes=0&view=FitH" class="w-full h-[82vh] border-0 bg-obsidian" title="${escapeHTML(book.title)}"></iframe>`
                       : (media.type === 'video'
                           ? `<video webkit-playsinline preload="none" src="${escapeHTML(safeMediaUrl)}" controls muted loop playsinline class="w-full h-auto block"></video>`
                           : `<img loading="lazy" decoding="async" data-lightbox-src="${escapeHTML(safeMediaUrl)}" data-lightbox-label="${escapeHTML(book.title)}" onclick="openLightbox(this.dataset.lightboxSrc, this.dataset.lightboxLabel)" src="${escapeHTML(safeMediaUrl)}" alt="${escapeHTML(book.title)}" class="cursor-pointer w-full h-auto block select-none" />`))
@@ -2565,7 +2509,7 @@
                 All Brand Books (${books.length})
               </button>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               ${books.map((book, idx) => {
                 const isActive = activeBrandBookId === book.id;
                 const coverSrc = book.coverImage && book.coverImage !== '__IDB_MEDIA__' ? book.coverImage : '';
@@ -2573,15 +2517,15 @@
                   <button type="button"
                           onclick="openCaseStudyModal('${escapeHTML(project.id)}', '${escapeHTML(book.id)}')"
                           class="text-left rounded-xl border p-3 transition-all flex items-center gap-3.5 ${isActive ? 'border-limeaccent bg-limeaccent/10 shadow-sm' : 'hairline bg-charcoalelevated/70 hover:border-limeaccent/70'}">
-                    <div class="w-20 h-14 rounded-lg overflow-hidden bg-obsidian border hairline shrink-0 flex items-center justify-center">
+                    <div class="w-16 h-12 rounded-lg overflow-hidden bg-obsidian border hairline shrink-0 flex items-center justify-center">
                       ${coverSrc
                         ? `<img loading="lazy" decoding="async" src="${escapeHTML(encodeAssetUrl(coverSrc))}" onerror="this.onerror=null; this.parentElement.innerHTML=renderBrandBookGraphicSVG('${escapeHTML(book.id)}', '${escapeHTML(book.title)}');" alt="${escapeHTML(book.title)}" class="w-full h-full object-cover" />`
                         : renderBrandBookGraphicSVG(book.id, book.title)}
                     </div>
                     <div class="min-w-0 flex-1 space-y-0.5">
                       <span class="block font-mono text-[10px] uppercase tracking-wider text-limeaccent font-semibold">0${idx + 1} / ${escapeHTML(book.clientYear || 'Brand Book')}</span>
-                      <span class="block font-serif text-base sm:text-lg font-bold text-crispwhite truncate">${escapeHTML(book.title)}</span>
-                      <span class="block font-mono text-[11px] text-lightsilver truncate">${escapeHTML((book.media && book.media.name) || 'Brand Guide PDF')}</span>
+                      <span class="block font-serif text-sm sm:text-base font-bold text-crispwhite truncate">${escapeHTML(book.title)}</span>
+                      <span class="block font-mono text-[10px] text-lightsilver truncate">${escapeHTML((book.media && book.media.name) || 'Brand Guide PDF')}</span>
                     </div>
                   </button>
                 `;
@@ -3105,7 +3049,7 @@
                 book.coverImage = dataUrl;
               }
             }
-            if (bookId === 'playtrix' || project.brandBooks[0]?.id === bookId) {
+            if (bookId === 'divine' || project.brandBooks[0]?.id === bookId) {
               project.brandMedia = mediaObj;
             }
           } else {
@@ -3145,7 +3089,7 @@
         if (Array.isArray(project.brandBooks) && bookId) {
           const book = project.brandBooks.find(b => b.id === bookId);
           if (book) book.media = null;
-          if (bookId === 'playtrix' || project.brandBooks[0]?.id === bookId) {
+          if (bookId === 'divine' || project.brandBooks[0]?.id === bookId) {
             delete project.brandMedia;
           }
         } else {
@@ -3197,7 +3141,7 @@
             book.media = mediaObj;
             if (!isPdf) book.coverImage = cleanUrl;
           }
-          if (bookId === 'playtrix' || project.brandBooks[0]?.id === bookId) {
+          if (bookId === 'divine' || project.brandBooks[0]?.id === bookId) {
             project.brandMedia = mediaObj;
           }
         } else {
@@ -3498,7 +3442,6 @@
       window.toggleEditMode = toggleEditMode;
       window.savePortfolioToStorage = savePortfolioToStorage;
       window.publishLiveToGitHub = publishLiveToGitHub;
-      window.loadRemotePortfolioData = loadRemotePortfolioData;
       window.openGitHubPublishSettings = openGitHubPublishSettings;
       window.closeGitHubPublishSettings = closeGitHubPublishSettings;
       window.clearGitHubToken = clearGitHubToken;
@@ -3565,8 +3508,6 @@
         initStudioUnlock();
 
         reconcileIndexedDBState();
-        loadRemotePortfolioData();
-        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !isEditMode) loadRemotePortfolioData(); });
       }
 
       if (document.readyState === 'loading') {
