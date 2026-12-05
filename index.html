@@ -1917,8 +1917,6 @@
           if (manualSync) showToast('Sync failed. Check internet connection.', true);
         }
       }
-        } catch (e) {}
-      }
 
       function validateMediaFile(file, allowedCategories = ['image', 'video']) {
         if (!file) return { valid: false, error: 'No file selected.' };
