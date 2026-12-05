@@ -188,16 +188,16 @@
       background-color: rgba(16, 18, 19, 0.92) !important;
     }
 
-    #top a[href], #top button, #works button, #contact a[href], header a[href], header button, #caseStudyModal a[href], #caseStudyModal button, #lightboxModal a[href], #lightboxModal button, #imageSlotModal button, #resetConfirmModal button {
+    #top a[href], #top button, #works button, #contact a[href], header a[href], header button, #caseStudyModal a[href], #caseStudyModal button, #lightboxModal a[href], #lightboxModal button, #imageSlotModal button, #resetConfirmModal button, #githubPublishModal button {
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease !important;
     }
-    #top a[href]:hover, #top button:hover, #works button:hover, #contact a[href]:hover, header a[href]:hover, header button:hover, #caseStudyModal a[href]:hover, #caseStudyModal button:hover, #lightboxModal a[href]:hover, #lightboxModal button:hover, #imageSlotModal button:hover, #resetConfirmModal button:hover {
+    #top a[href]:hover, #top button:hover, #works button:hover, #contact a[href]:hover, header a[href]:hover, header button:hover, #caseStudyModal a[href]:hover, #caseStudyModal button:hover, #lightboxModal a[href]:hover, #lightboxModal button:hover, #imageSlotModal button:hover, #resetConfirmModal button:hover, #githubPublishModal button:hover {
       transform: translateY(-2px) !important;
       border-color: rgba(94, 232, 46, 0.95) !important;
       box-shadow: 0 0 20px rgba(94, 232, 46, 0.32), inset 0 0 8px rgba(94, 232, 46, 0.12) !important;
     }
 
-    #caseStudyModal, #lightboxModal, #imageSlotModal, #resetConfirmModal {
+    #caseStudyModal, #lightboxModal, #imageSlotModal, #resetConfirmModal, #githubPublishModal {
       position: fixed !important;
       inset: 0 !important;
       width: 100% !important;
@@ -206,8 +206,8 @@
       overflow-y: auto !important;
     }
     #lightboxModal { z-index: 100000 !important; }
-    #imageSlotModal, #resetConfirmModal { z-index: 100001 !important; }
-    #caseStudyModal.hidden, #lightboxModal.hidden, #imageSlotModal.hidden, #resetConfirmModal.hidden {
+    #imageSlotModal, #resetConfirmModal, #githubPublishModal { z-index: 100001 !important; }
+    #caseStudyModal.hidden, #lightboxModal.hidden, #imageSlotModal.hidden, #resetConfirmModal.hidden, #githubPublishModal.hidden {
       display: none !important;
     }
 
@@ -409,17 +409,27 @@
         <a href="#contact" class="hover:text-limeaccent transition-colors">Contact</a>
       </nav>
 
-      <div id="studioHeaderControls" class="flex items-center gap-2 sm:gap-3" style="display:none">
-        <button id="toggleEditModeBtn" onclick="toggleEditMode()" class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider border hairline bg-charcoalelevated hover:border-limeaccent text-crispwhite transition-all">
+      <div id="studioHeaderControls" class="flex items-center gap-2 sm:gap-2.5" style="display:none">
+        <button id="toggleEditModeBtn" onclick="toggleEditMode()" class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-mono uppercase tracking-wider border hairline bg-charcoalelevated hover:border-limeaccent text-crispwhite transition-all">
           <span id="editModeDot" class="w-2 h-2 rounded-full bg-lightsilver"></span>
-          <span id="editModeLabel">Studio Edit: Off</span>
+          <span id="editModeLabel">Edit: ON</span>
         </button>
 
-        <button onclick="savePortfolioToStorage(true)" title="Save changes to browser storage" class="p-2 rounded-lg border hairline bg-charcoalelevated hover:border-limeaccent text-lightsilver hover:text-limeaccent transition-colors" aria-label="Save Portfolio">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
+        <button onmousedown="event.preventDefault()" onclick="savePortfolioToStorage(true)" title="Save changes to browser" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border hairline bg-charcoalelevated hover:border-limeaccent text-crispwhite text-xs font-mono font-semibold uppercase tracking-wider transition-all" aria-label="Save Local">
+          <svg class="w-3.5 h-3.5 text-limeaccent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
+          <span>Save</span>
         </button>
 
-        <button onclick="exportPortfolioJSON()" title="Export backup JSON" class="hidden sm:flex p-2 rounded-lg border hairline bg-charcoalelevated hover:border-limeaccent text-lightsilver hover:text-limeaccent transition-colors" aria-label="Export JSON">
+        <button id="publishLiveBtn" onmousedown="event.preventDefault()" onclick="publishLiveToGitHub()" title="Publish directly to GitHub so your phone & desktop update automatically" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border hairline-lime bg-limeaccent text-obsidian hover:bg-limehover text-xs font-mono font-bold uppercase tracking-wider shadow-limeglow transition-all" aria-label="Publish Live">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+          <span id="publishLiveLabel">Publish Live</span>
+        </button>
+
+        <button onmousedown="event.preventDefault()" onclick="openGitHubPublishSettings()" title="GitHub Publish Token Settings" class="p-2 rounded-lg border hairline bg-charcoalelevated hover:border-limeaccent text-lightsilver hover:text-limeaccent transition-colors" aria-label="GitHub Settings">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+        </button>
+
+        <button onmousedown="event.preventDefault()" onclick="exportPortfolioJSON()" title="Export backup JSON" class="hidden sm:flex p-2 rounded-lg border hairline bg-charcoalelevated hover:border-limeaccent text-lightsilver hover:text-limeaccent transition-colors" aria-label="Export JSON">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
         </button>
       </div>
@@ -428,16 +438,17 @@
     <div id="editBanner" class="hidden bg-charcoalelevated border-t hairline-lime px-4 py-2 text-center">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
         <p class="text-lightsilver font-mono">
-          <span class="font-semibold text-limeaccent">STUDIO MODE ACTIVE:</span> Click any text block to type directly, or click/drag-and-drop onto any media frame to upload your designs, 3D renders, or videos.
+          <span class="font-semibold text-limeaccent">STUDIO MODE ACTIVE:</span> Edit any text directly, then click <strong class="text-limeaccent">Publish Live</strong> to update both phone &amp; desktop automatically!
         </p>
         <div class="flex items-center gap-2">
+          <button onclick="openGitHubPublishSettings()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border hairline-lime bg-charcoal hover:bg-limeaccent/15 text-limeaccent font-mono text-xs transition-all">
+            <span>GitHub Token</span>
+          </button>
           <button onclick="importPortfolioJSON()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border hairline bg-charcoal hover:border-limeaccent text-crispwhite hover:text-limeaccent font-mono text-xs transition-all focus-visible:ring-2 focus-visible:ring-limeaccent">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
-            <span>Import Backup JSON</span>
+            <span>Import JSON</span>
           </button>
           <button onclick="openResetModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-red-500/30 bg-red-500/10 hover:border-red-500/60 text-red-400 hover:text-red-300 font-mono text-xs transition-all focus-visible:ring-2 focus-visible:ring-red-400">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
-            <span>Reset to Defaults</span>
+            <span>Reset</span>
           </button>
         </div>
       </div>
@@ -661,6 +672,38 @@
     </div>
   </footer>
 
+  <!-- GitHub Publish Live Token Modal -->
+  <div id="githubPublishModal" onclick="closeGitHubPublishSettings()" class="fixed inset-0 z-50 hidden bg-obsidian/85 flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="w-full max-w-md rounded-2xl border hairline-lime bg-charcoal p-6 shadow-card space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-limeaccent font-semibold block">1-Click Live Sync</span>
+          <h3 class="font-serif text-2xl text-crispwhite font-bold">Connect GitHub Publish</h3>
+        </div>
+        <button onclick="closeGitHubPublishSettings()" class="p-1.5 rounded-lg text-lightsilver hover:text-crispwhite">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <p class="text-xs text-lightsilver leading-relaxed">
+        Paste a free GitHub Personal Access Token (with <code class="text-limeaccent">repo</code> or <code class="text-limeaccent">Contents: Read &amp; Write</code> permission). It stays saved <strong>only in your own browser</strong> and lets <strong class="text-crispwhite">Publish Live</strong> update your phone &amp; desktop automatically in 1 click!
+      </p>
+
+      <div class="space-y-2">
+        <label for="ghTokenInput" class="block font-mono text-[11px] uppercase tracking-wider text-lightsilver">GitHub Personal Access Token</label>
+        <input type="password" id="ghTokenInput" placeholder="ghp_... or github_pat_..." class="w-full px-3.5 py-2.5 rounded-xl bg-charcoalelevated border hairline text-sm text-crispwhite focus:outline-none focus:border-limeaccent">
+        <a href="https://github.com/settings/tokens/new?description=Zheer%20Portfolio%20Publish&scopes=repo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-mono text-limeaccent hover:underline pt-0.5">
+          <span>Create Free GitHub Token (opens GitHub) &rarr;</span>
+        </a>
+      </div>
+
+      <div class="flex items-center justify-between pt-2 border-t hairline">
+        <button onclick="clearGitHubToken()" class="px-3 py-1.5 rounded-xl border border-red-500/30 bg-red-500/10 hover:bg-red-500/20 text-xs font-mono text-red-400 transition-all">Remove Token</button>
+        <button onclick="saveGitHubTokenAndPublish()" class="px-4 py-2 rounded-xl bg-limeaccent hover:bg-limehover text-obsidian font-mono text-xs font-bold uppercase transition-all">Save &amp; Publish Now</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Case Study Modal -->
   <div id="caseStudyModal" class="fixed inset-0 z-50 bg-obsidian/95 overflow-y-auto hidden">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
@@ -785,6 +828,10 @@
       'use strict';
 
       const STORAGE_KEY = 'zheer_samad_portfolio_slate_lime_v10';
+      const GH_TOKEN_STORAGE_KEY = 'zheer_samad_gh_publish_token_v1';
+      const GH_REPO_OWNER = 'zher11samad-web';
+      const GH_REPO_NAME = 'zheer-samad-portfolio';
+      const GH_REPO_BRANCH = 'main';
       const LEGACY_KEYS = [
         'zheer_samad_portfolio_slate_lime_v9',
         'zheer_samad_portfolio_slate_lime_v8',
@@ -1052,6 +1099,7 @@
       let pendingBrandUrlTarget = { projectId: null, bookId: '' };
       let dbPromise = null;
       let isSaving = false;
+      let isPublishing = false;
 
       let currentImageTarget = {
         type: null,
@@ -1486,8 +1534,23 @@
         }
       }
 
+      function flushActiveEditableFields() {
+        const activeEl = document.activeElement;
+        if (activeEl && activeEl.getAttribute && activeEl.getAttribute('contenteditable') === 'true') {
+          activeEl.blur();
+        }
+        document.querySelectorAll('[data-editable="true"][data-field]').forEach(el => {
+          const field = el.getAttribute('data-field');
+          if (field && portfolioState && portfolioState.hero && field in portfolioState.hero) {
+            portfolioState.hero[field] = el.innerText.trim();
+          }
+        });
+        renderedModalCache.clear();
+      }
+
       async function savePortfolioToStorage(showNotification = false) {
         if (isSaving || !portfolioState) return;
+        flushActiveEditableFields();
         isSaving = true;
         try {
           portfolioState._meta = portfolioState._meta || {};
@@ -1521,10 +1584,147 @@
           if (!idbSaved && !lsSaved) {
             showToast('Unable to save changes: browser storage quota exceeded.', true);
           } else if (showNotification) {
-            showToast('Portfolio changes saved.');
+            showToast('Saved locally! Click "Publish Live" to update your phone.');
           }
         } finally {
           isSaving = false;
+        }
+      }
+
+      function openGitHubPublishSettings() {
+        const modal = document.getElementById('githubPublishModal');
+        const input = document.getElementById('ghTokenInput');
+        if (input) {
+          try {
+            input.value = localStorage.getItem(GH_TOKEN_STORAGE_KEY) || '';
+          } catch (e) {}
+        }
+        if (modal) modal.classList.remove('hidden');
+      }
+
+      function closeGitHubPublishSettings() {
+        const modal = document.getElementById('githubPublishModal');
+        if (modal) modal.classList.add('hidden');
+      }
+
+      function clearGitHubToken() {
+        try {
+          localStorage.removeItem(GH_TOKEN_STORAGE_KEY);
+        } catch (e) {}
+        const input = document.getElementById('ghTokenInput');
+        if (input) input.value = '';
+        closeGitHubPublishSettings();
+        showToast('GitHub token removed from this browser.');
+      }
+
+      async function saveGitHubTokenAndPublish() {
+        const input = document.getElementById('ghTokenInput');
+        const token = input ? input.value.trim() : '';
+        if (!token) {
+          showToast('Please paste your GitHub token first.', true);
+          return;
+        }
+        try {
+          localStorage.setItem(GH_TOKEN_STORAGE_KEY, token);
+        } catch (e) {}
+        closeGitHubPublishSettings();
+        await publishLiveToGitHub();
+      }
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = '';
+        const chunkSize = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunkSize) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+        }
+        return btoa(binary);
+      }
+
+      function base64ToUtf8(b64) {
+        const clean = b64.replace(/\s/g, '');
+        const binary = atob(clean);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return new TextDecoder().decode(bytes);
+      }
+
+      async function publishLiveToGitHub() {
+        if (isPublishing) return;
+        await savePortfolioToStorage(false);
+
+        let token = '';
+        try {
+          token = localStorage.getItem(GH_TOKEN_STORAGE_KEY) || '';
+        } catch (e) {}
+
+        if (!token) {
+          openGitHubPublishSettings();
+          return;
+        }
+
+        const labelEl = document.getElementById('publishLiveLabel');
+        isPublishing = true;
+        if (labelEl) labelEl.innerText = 'Publishing...';
+
+        try {
+          const apiUrl = `https://api.github.com/repos/${GH_REPO_OWNER}/${GH_REPO_NAME}/contents/index.html`;
+          const headers = {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json',
+            'X-GitHub-Api-Version': '2022-11-28'
+          };
+
+          const getRes = await fetch(`${apiUrl}?ref=${GH_REPO_BRANCH}`, { headers });
+          if (!getRes.ok) {
+            if (getRes.status === 401 || getRes.status === 403) {
+              throw new Error('Invalid or expired GitHub token. Click GitHub Token to update it.');
+            }
+            throw new Error(`GitHub read failed (${getRes.status}).`);
+          }
+
+          const fileData = await getRes.json();
+          const currentLiveHtml = base64ToUtf8(fileData.content);
+
+          const cleanState = deepClone(portfolioState);
+          cleanState._meta = { updatedAt: 0, schemaVersion: 10 };
+          const stateLiteral = JSON.stringify(cleanState, null, 2);
+
+          const stateRegex = /const DEFAULT_STATE = \{[\s\S]*?\n      \};/;
+          if (!stateRegex.test(currentLiveHtml)) {
+            throw new Error('Could not locate DEFAULT_STATE block in live index.html.');
+          }
+
+          const updatedLiveHtml = currentLiveHtml.replace(stateRegex, `const DEFAULT_STATE = ${stateLiteral};`);
+
+          const putRes = await fetch(apiUrl, {
+            method: 'PUT',
+            headers: {
+              ...headers,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              message: 'Publish live portfolio text & content edits',
+              content: utf8ToBase64(updatedLiveHtml),
+              sha: fileData.sha,
+              branch: GH_REPO_BRANCH
+            })
+          });
+
+          if (!putRes.ok) {
+            const errJson = await putRes.json().catch(() => ({}));
+            throw new Error(errJson.message || `GitHub publish failed (${putRes.status}).`);
+          }
+
+          showToast('Published Live to GitHub! Phone & desktop will update in ~30s.');
+        } catch (err) {
+          console.error('Publish Live error:', err);
+          showToast(err.message || 'Publish Live failed.', true);
+        } finally {
+          isPublishing = false;
+          if (labelEl) labelEl.innerText = 'Publish Live';
         }
       }
 
@@ -2264,11 +2464,11 @@
             dot.classList.add('bg-limeaccent', 'animate-ping');
           }
           if (label) {
-            label.innerText = 'Studio Edit: ON';
+            label.innerText = 'Edit: ON';
             label.classList.add('text-limeaccent');
           }
           if (banner) banner.classList.remove('hidden');
-          showToast('Local Studio Edit Mode enabled.');
+          showToast('Studio Edit Mode ON — click "Publish Live" when finished.');
         } else {
           body.classList.remove('edit-mode');
           if (dot) {
@@ -2276,7 +2476,7 @@
             dot.classList.add('bg-lightsilver');
           }
           if (label) {
-            label.innerText = 'Studio Edit: Off';
+            label.innerText = 'Edit: Off';
             label.classList.remove('text-limeaccent');
           }
           if (banner) banner.classList.add('hidden');
@@ -2298,6 +2498,7 @@
       function updateHeroField(field, value) {
         if (!portfolioState || !portfolioState.hero) return;
         portfolioState.hero[field] = value.trim();
+        renderedModalCache.clear();
         savePortfolioToStorage(false);
       }
 
@@ -2305,6 +2506,7 @@
         const proj = portfolioState.projects.find(p => p.id === projectId);
         if (proj) {
           proj[field] = value.trim();
+          renderedModalCache.clear();
           savePortfolioToStorage(false);
         }
       }
@@ -2315,6 +2517,7 @@
         const book = project.brandBooks.find(b => b.id === bookId);
         if (book) {
           book[field] = value.trim();
+          renderedModalCache.clear();
           savePortfolioToStorage(false);
         }
       }
@@ -2331,6 +2534,7 @@
         const proj = portfolioState.projects.find(p => p.id === projectId);
         if (proj && proj.slots[slotIndex]) {
           proj.slots[slotIndex].label = value.trim();
+          renderedModalCache.clear();
           savePortfolioToStorage(false);
         }
       }
@@ -2344,6 +2548,7 @@
         if (proj) {
           proj.tools = proj.tools || [];
           proj.tools.push(val);
+          renderedModalCache.clear();
           savePortfolioToStorage(false);
           openCaseStudyModal(projectId);
         }
@@ -2353,6 +2558,7 @@
         const proj = portfolioState.projects.find(p => p.id === projectId);
         if (proj && Array.isArray(proj.tools)) {
           proj.tools.splice(toolIdx, 1);
+          renderedModalCache.clear();
           savePortfolioToStorage(false);
           openCaseStudyModal(projectId);
         }
@@ -2366,6 +2572,7 @@
             image: '',
             aspect: 'aspect-[4/3]'
           });
+          renderedModalCache.clear();
           savePortfolioToStorage(false);
           openCaseStudyModal(projectId);
           showToast('New media frame added to project.');
@@ -2393,6 +2600,7 @@
         };
 
         portfolioState.projects.unshift(newProject);
+        renderedModalCache.clear();
         savePortfolioToStorage(false);
         renderProjects();
         openCaseStudyModal(newId);
@@ -2402,6 +2610,7 @@
       function deleteCurrentProject() {
         if (!activeModalProjectId) return;
         portfolioState.projects = portfolioState.projects.filter(p => p.id !== activeModalProjectId);
+        renderedModalCache.clear();
         savePortfolioToStorage(false);
         closeCaseStudyModal();
         renderProjects();
@@ -2745,6 +2954,7 @@
       }
 
       function exportPortfolioJSON() {
+        flushActiveEditableFields();
         try {
           const exportPayload = deepClone(portfolioState);
           const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' });
@@ -2784,6 +2994,7 @@
               }
 
               portfolioState = normalizePortfolioState(candidate);
+              renderedModalCache.clear();
               await savePortfolioToStorage(false);
               renderAll();
               showToast('Portfolio backup imported and saved.');
@@ -2817,6 +3028,7 @@
         } catch (e) {}
 
         await clearIDBState();
+        renderedModalCache.clear();
         portfolioState = deepClone(DEFAULT_STATE);
         renderAll();
         closeResetModal();
@@ -2861,7 +3073,7 @@
           toast.style.opacity = '0';
           toast.style.transform = 'translateY(8px)';
           setTimeout(() => toast.remove(), 300);
-        }, 3200);
+        }, 3600);
       }
 
       let scrollRevealEnterObserver = null;
@@ -3021,6 +3233,11 @@
       window.closeCaseStudyModal = closeCaseStudyModal;
       window.toggleEditMode = toggleEditMode;
       window.savePortfolioToStorage = savePortfolioToStorage;
+      window.publishLiveToGitHub = publishLiveToGitHub;
+      window.openGitHubPublishSettings = openGitHubPublishSettings;
+      window.closeGitHubPublishSettings = closeGitHubPublishSettings;
+      window.clearGitHubToken = clearGitHubToken;
+      window.saveGitHubTokenAndPublish = saveGitHubTokenAndPublish;
       window.exportPortfolioJSON = exportPortfolioJSON;
       window.importPortfolioJSON = importPortfolioJSON;
       window.openResetModal = openResetModal;
@@ -3071,6 +3288,7 @@
             closeImageSlotModal();
             closeResetModal();
             closeBrandUrlModal();
+            closeGitHubPublishSettings();
           }
         });
 
