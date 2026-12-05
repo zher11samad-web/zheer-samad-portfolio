@@ -861,284 +861,597 @@
       const ALLOWED_PDF_MIMES = new Set(['application/pdf']);
 
       const DEFAULT_STATE = {
-        _meta: {
-          updatedAt: 0,
-          schemaVersion: 11
+  "_meta": {
+    "updatedAt": 0,
+    "schemaVersion": 11
+  },
+  "hero": {
+    "brandLabel": "ZHEER SAMAD",
+    "brandSubLabel": "PORTFOLIO & ARCHIVE",
+    "name": "ZHEER SAMAD",
+    "title": "GRAPHIC DESIGNER & 3D ARTIST | AI CREATIVE TECHNOLOGIST",
+    "location": "Erbil, Kurdistan Region, Iraq",
+    "email": "zhersamad111@gmail.com",
+    "phone": "(+964) 750 214 4758",
+    "heroBio": "I’m a graphic designer and 3D artist with a Fine Arts degree in Interior Design from Salahaddin University. My work combines architectural precision and creative visual storytelling with \nfull-funnel marketing spanning brand strategy, content creation, social media marketing, and digital ads across brand identities, commercial campaigns, 3D visualization, and film set decoration.",
+    "heroImage": "cover-photo.jpg",
+    "heroCaption": "This is me. Scroll down to get to know me better.",
+    "worksEyebrow": "01 / SELECTED WORKS",
+    "worksHeading": "Portfolio & Case Studies",
+    "profileEyebrow": "02 / PROFILE & EDUCATION",
+    "profileHeading": "Design Philosophy",
+    "profileStatement": "I'm Zheer Samad a graphic designer and 3D artist holding a Fine Arts degree in Interior Design from Salahaddin University. Combining architectural precision, visual storytelling, and digital marketing from brand strategy and content creation to social media and digital ads I build standout work across brand identities, commercial campaigns, 3D visualization, and film set decoration. \nI'm all in on ambitious ideas, fast execution, and leveling up my craft with every project.",
+    "eduLabel": "ACADEMIC BACKGROUND",
+    "eduDegree": "Bachelor of Fine Arts in Design Department",
+    "eduSchool": "College of Fine Arts at Salahaddin University • Fine Arts Institute",
+    "skillsEyebrow": "03 / CAPABILITIES",
+    "skillsHeading": "Software & Core Disciplines",
+    "skill1Code": "Ps / Ai / Id",
+    "skill1Name": "Adobe Creative Suite",
+    "skill2Code": "3D & Render",
+    "skill2Name": "Blender & 3ds Max",
+    "skill3Code": "Architectural",
+    "skill3Name": "AutoCAD Drafting",
+    "skill4Code": "Identity",
+    "skill4Name": "Brand Systems",
+    "skill5Code": "Cinema & TV",
+    "skill5Name": "Film Set Decoration",
+    "skill6Code": "Campaigns",
+    "skill6Name": "Print & Social Media",
+    "skill7Code": "AI",
+    "skill7Name": "AI Creative Workflows",
+    "expEyebrow": "04 / CAREER HISTORY",
+    "expHeading": "Professional Experience",
+    "connectEyebrow": "05 / CONNECT",
+    "connectHeading": "Let's Work Together.",
+    "connectBio": "",
+    "connectLocation": "Erbil, Kurdistan Region, Iraq",
+    "connectLinkedin": "Zheer Samad",
+    "connectPortfolio": "Cobir",
+    "connectPhone": "(+964) 750 214 4758",
+    "connectWhatsapp": "WhatsApp",
+    "footerLeft": "© 2026 ZHEER SAMAD",
+    "footerRight": "Designed & Built by Zheer • Powered by AI",
+    "contactEyebrow": "05 / CONNECT",
+    "contactHeading": "Got a Project In Mind?",
+    "contactSubtext": "Direct inquiries, brand direction, and freelance film or 3D visualization commissions.",
+    "contactLocLabel": "LOCATION",
+    "contactLinkedinLabel": "LINKEDIN",
+    "contactLinkedinName": "Zheer Samad",
+    "contactPortfolioLabel": "PORTFOLIO",
+    "contactPortfolioName": "Cobir",
+    "contactPhoneLabel": "PHONE",
+    "contactPhone": "(+964) 750 214 4758",
+    "contactWhatsappLabel": "WHATSAPP",
+    "contactWhatsappName": "WhatsApp",
+    "footerCopyright": "© 2026 ZHEER SAMAD",
+    "footerTagline": "Designed & Built by Zheer • Powered by AI"
+  },
+  "projects": [
+    {
+      "id": "win-automotive",
+      "title": "Automotive & Campaigns",
+      "category": "Automotive & Campaigns",
+      "role": "Graphic Designer & Campaign Art Director",
+      "clientYear": "Rawa Auto Auction • 2024–2026",
+      "challenge": "Drive high-energy engagement and brand recognition in a fast-paced automotive auction market while maintaining strict visual consistency across simultaneous marketing campaigns.",
+      "solution": "Directed visual campaigns tailored to automotive market trends. Created dynamic social media content series, auction event promotional print collateral, and cohesive identity assets in close alignment with marketing objectives.",
+      "tools": [
+        "Adobe Photoshop",
+        "Adobe Illustrator",
+        "Automotive Art Direction",
+        "Social Media Design",
+        "Advertising Campaigns",
+        "Print & Spec Collateral"
+      ],
+      "slots": [
+        {
+          "label": "Cover / Audi R8 V10 Performance Spec Sheet",
+          "image": "all works/car cumpagne/AUDI R8.jpg",
+          "aspect": "aspect-[16/10]",
+          "fit": "cover"
         },
-        hero: {
-          brandLabel: 'Zheer Samad',
-          brandSubLabel: 'Portfolio & Archive',
-          name: 'ZHEER SAMAD',
-          title: 'Graphic Designer & 3D Artist | AI Creative Technologist',
-          location: 'Erbil, Kurdistan Region, Iraq',
-          email: 'zhersamad111@gmail.com',
-          phone: '(+964) 750 214 4758',
-          heroBio: 'Graphic designer and 3D artist with a background in interior design. Holding a bachelor\'s degree from the College of Arts at Salahaddin University, my work combines architectural precision with creative visual storytelling across brand identities, commercial campaigns, 3D visualization, and film set decoration.',
-          heroImage: 'cover-photo.jpg',
-          heroCaption: 'This is me. Scroll down to get to know me better.',
-          worksEyebrow: '01 / Selected Works',
-          worksHeading: 'Portfolio & Case Studies',
-          profileEyebrow: '02 / Profile & Education',
-          profileHeading: 'Design Philosophy',
-          profileStatement: "I'm Zheer Samad, a graphic designer and 3D artist with a background in interior design. I hold a bachelor's degree from the College of Arts at Salahaddin University. My work combines creativity and precision, with a focus on developing visually striking and meaningful designs. I am eager to explore new ideas, adapt quickly to challenges, and continuously push my creative boundaries.",
-          eduLabel: 'Academic Background',
-          eduDegree: 'Bachelor of Fine Arts in Design Department',
-          eduSchool: 'College of Arts at Salahaddin University • Fine Arts Institute',
-          skillsEyebrow: '03 / Capabilities',
-          skillsHeading: 'Software & Core Disciplines',
-          skill1Code: 'Ps / Ai / Id',
-          skill1Name: 'Adobe Creative Suite',
-          skill2Code: '3D & Render',
-          skill2Name: 'Blender & 3ds Max',
-          skill3Code: 'Architectural',
-          skill3Name: 'AutoCAD Drafting',
-          skill4Code: 'Identity',
-          skill4Name: 'Brand Systems',
-          skill5Code: 'Cinema & TV',
-          skill5Name: 'Film Set Decoration',
-          skill6Code: 'Campaigns',
-          skill6Name: 'Print & Social Media',
-          skill7Code: 'AI',
-          skill7Name: 'AI Creative Workflows',
-          expEyebrow: '04 / Career History',
-          expHeading: 'Professional Experience',
-          connectEyebrow: '05 / Connect',
-          connectHeading: "Let's Work Together.",
-          connectBio: 'Direct inquiries, brand direction, and freelance film or 3D visualization commissions.',
-          connectLocation: 'Erbil, Kurdistan Region, Iraq',
-          connectLinkedin: 'Zheer Samad',
-          connectPortfolio: 'Cobir',
-          connectPhone: '(+964) 750 214 4758',
-          connectWhatsapp: 'WhatsApp',
-          footerLeft: '© 2026 ZHEER SAMAD • GRAPHIC DESIGNER & 3D ARTIST | AI CREATIVE TECHNOLOGIST',
-          footerRight: 'CURRICULUM VITAE & INTERACTIVE PORTFOLIO'
+        {
+          "label": "McLaren P1 — Design The Future Editorial Spread",
+          "image": "all works/car cumpagne/Artboard 1.jpg",
+          "aspect": "aspect-[16/10]",
+          "fit": "cover"
         },
-        projects: [
-          {
-            id: 'win-automotive',
-            title: 'Automotive & Campaigns',
-            category: 'Automotive & Campaigns',
-            role: 'Graphic Designer & Campaign Art Director',
-            clientYear: 'Rawa Auto Auction • 2024–2026',
-            challenge: 'Drive high-energy engagement and brand recognition in a fast-paced automotive auction market while maintaining strict visual consistency across simultaneous marketing campaigns.',
-            solution: 'Directed visual campaigns tailored to automotive market trends. Created dynamic social media content series, auction event promotional print collateral, and cohesive identity assets in close alignment with marketing objectives.',
-            tools: ['Adobe Photoshop', 'Adobe Illustrator', 'Automotive Art Direction', 'Social Media Design', 'Advertising Campaigns', 'Print & Spec Collateral'],
-            slots: [
-              { label: 'Cover / Audi R8 V10 Performance Spec Sheet', image: 'all works/car cumpagne/AUDI R8.jpg', aspect: 'aspect-[16/10]', fit: 'cover' },
-              { label: 'McLaren P1 — Design The Future Editorial Spread', image: 'all works/car cumpagne/Artboard 1.jpg', aspect: 'aspect-[16/10]', fit: 'cover' },
-              { label: 'BMW M5 — Automotive Campaign Poster', image: 'all works/car cumpagne/bmw.jpg', aspect: 'aspect-[4/5]', fit: 'contain' },
-              { label: 'Ford F-150 Raptor — Adventure Campaign Poster', image: 'all works/car cumpagne/FORD F-150.jpg', aspect: 'aspect-[4/5]', fit: 'contain' },
-              { label: 'McLaren P1 — Supercar Campaign Poster', image: 'all works/car cumpagne/mclaren p1.jpg', aspect: 'aspect-[4/5]', fit: 'contain' },
-              { label: 'Jeep Wrangler Unlimited — Off-Road Poster', image: 'all works/car cumpagne/download (29)_2025-09-17_10_47_07.722645.jpg.jpg', aspect: 'aspect-[4/5]', fit: 'contain' },
-              { label: 'Porsche 911 GT2 RS — Performance Poster', image: 'all works/car cumpagne/joshua-koblin-tgfWXmlhNZc-unsplash.jpg', aspect: 'aspect-[4/5]', fit: 'contain' },
-              { label: 'Porsche 911 RSR GT — Endurance Racing Poster', image: 'all works/car cumpagne/porsche 911 RSR.jpg', aspect: 'aspect-[4/5]', fit: 'contain' },
-              { label: 'Porsche 911 Carrera RS 1973 — Classic Poster', image: 'all works/car cumpagne/Porsche 911 RS  Classic.jpg', aspect: 'aspect-[4/5]', fit: 'contain' },
-              { label: 'Porsche — Conceptual Editorial Poster', image: 'all works/car cumpagne/PORSCHE.jpg', aspect: 'aspect-[4/5]', fit: 'contain' },
-              { label: 'Bentley Flying Spur — Luxury Campaign Poster', image: 'all works/car cumpagne/Artboard 1..jpg', aspect: 'aspect-[2/3]', fit: 'contain' },
-              { label: 'Mercedes-Maybach S-Class — Luxury Campaign Poster', image: 'all works/car cumpagne/Artboard 2.jpg', aspect: 'aspect-[2/3]', fit: 'contain' },
-              { label: 'Rolls-Royce Wraith — Luxury Campaign Poster', image: 'all works/car cumpagne/Artboard 3.jpg', aspect: 'aspect-[2/3]', fit: 'contain' },
-              { label: 'Bugatti Tourbillon — Luxury Campaign Poster', image: 'all works/car cumpagne/Artboard 4.jpg', aspect: 'aspect-[2/3]', fit: 'contain' }
-            ]
-          },
-          {
-            id: 'win-futuristic-posters',
-            title: 'Futuristic Posters',
-            category: 'Futuristic Posters',
-            role: 'Graphic Designer & Concept Artist',
-            clientYear: 'Futuristic Poster Series • 2024–2026',
-            challenge: 'Exploring experimental typography, cyberpunk aesthetics, and mythological-futuristic character concepts through bold graphic poster design.',
-            solution: 'Combined AI-assisted concept generation, digital illustration, 3D elements, and advanced Photoshop compositing with striking typographic layouts.',
-            tools: ['Photoshop', 'Illustrator', 'AI Art Direction', 'Typography', 'Concept Design', 'Poster Design'],
-            slots: [
-              { label: 'Hera – Futuristic Myth Concept (Main Visual)', image: 'all works/futuristic/hera.jpg', aspect: 'aspect-[4/5]' },
-              { label: 'Medusa – Cybernetic Mythology Poster', image: 'all works/futuristic/medusa.jpg', aspect: 'aspect-[4/5]' },
-              { label: 'Alien / Elyan Concept Poster', image: 'all works/futuristic/elyan 1.jpg', aspect: 'aspect-[4/5]' },
-              { label: 'Futuristic Footwear / Shoos 01 Concept', image: 'all works/futuristic/shoos 1.jpg', aspect: 'aspect-[4/5]' },
-              { label: 'Cyber Hands Surrealism Poster', image: 'all works/futuristic/hands all.jpg', aspect: 'aspect-[4/5]' },
-              { label: 'Zeus Robotic Divinity Poster', image: 'all works/futuristic/zuse robot.jpg', aspect: 'aspect-[4/5]' },
-              { label: 'Orange Cyberpunk Accessory / Bag Design', image: 'all works/futuristic/bag ORENG.jpg', aspect: 'aspect-[4/5]' }
-            ]
-          },
-          {
-            id: 'win-logo-brand',
-            title: 'Logo & Brand',
-            category: 'Logo & Brand',
-            role: 'Brand Identity & Logo Designer',
-            clientYear: 'Divine Real Estate, Playtrix & Penta • 2026',
-            challenge: 'Comprehensive brand guidelines and logo books built around architectural heritage, geometric precision, and cohesive visual identity systems.',
-            solution: 'Developed complete brand identity books including custom bilingual wordmarks, symbolic logomarks, grid construction, color palettes, typography, and real-world applications.',
-            tools: ['Brand Guidelines', 'Logo Design', 'Visual Identity', 'Adobe Illustrator'],
-            brandMedia: {
-              url: 'all works/logos and brand/divine rebranding.pdf',
-              name: 'divine rebranding.pdf',
-              type: 'pdf'
-            },
-            brandBooks: [
-              {
-                id: 'divine',
-                title: 'Divine Real Estate — Brand Identity & Guideline',
-                role: 'Senior Brand Identity Designer',
-                clientYear: 'Divine Real Estate • 2026',
-                description: 'Full rebranding identity and guideline (40 pages) inspired by Erbil Citadel architecture—featuring a dual D/Dal mark, Deep Teal & Citadel Amber palette, bilingual Rabar typography, and stationary/billboard mockups.',
-                tools: ['Brand Identity', 'Rebranding', 'Adobe Illustrator', 'Bilingual Typography'],
-                coverImage: '',
-                media: {
-                  url: 'all works/logos and brand/divine rebranding.pdf',
-                  name: 'divine rebranding.pdf',
-                  type: 'pdf'
-                }
-              },
-              {
-                id: 'playtrix',
-                title: 'Playtrix — Brand Guidelines',
-                role: 'Brand Identity & Logo Designer',
-                clientYear: 'Playtrix • 2026',
-                description: 'Complete 28-page brand identity guidelines for Playtrix covering geometric emblem construction, clear space, color pairing, Orbitron & Roboto typography, and apparel/gaming mockups.',
-                tools: ['Brand Guidelines', 'Logo Design', 'Visual Identity'],
-                coverImage: '',
-                media: {
-                  url: 'all works/logos and brand/playtrix.pdf',
-                  name: 'playtrix.pdf',
-                  type: 'pdf'
-                }
-              },
-              {
-                id: 'penta',
-                title: 'Penta — Logo Book',
-                role: 'Brand Identity & Logo Designer',
-                clientYear: 'Penta • 2026',
-                description: 'Logo book and brand identity system for Penta, built around a 360° Business Transformation mark where four dots—Research, Strategy, Branding, and Marketing—connect into one circle of Growth.',
-                tools: ['Logo Design', 'Brand Guidelines', 'Adobe Illustrator', 'Visual Identity'],
-                coverImage: '',
-                media: {
-                  url: 'all works/logos and brand/penta logo book.pdf',
-                  name: 'penta logo book.pdf',
-                  type: 'pdf'
-                }
-              }
-            ],
-            slots: [
-              { label: 'Divine Real Estate — Brand Identity', image: '', aspect: 'aspect-[16/10]', fit: 'cover' },
-              { label: 'Playtrix — Brand Guidelines', image: '', aspect: 'aspect-[4/3]', fit: 'cover' },
-              { label: 'Penta — Logo Book', image: '', aspect: 'aspect-[4/3]', fit: 'cover' },
-              { label: 'Identity Frame 04', image: '', aspect: 'aspect-[4/3]' }
-            ]
-          },
-          {
-            id: 'win-social-media',
-            title: 'Social Media Campaigns',
-            category: 'Social Media Campaigns',
-            role: 'Senior Graphic Designer & Art Director',
-            clientYear: 'Nightlife & Event Campaigns • 2024–2026',
-            challenge: 'Designing high-energy, scroll-stopping social media promotional campaigns and event posters tailored for nightlife venues and seasonal celebrations with striking typography and visual rhythm.',
-            solution: 'Engineered cohesive digital marketing assets in Adobe Photoshop and Illustrator, applying vibrant neon grading, dynamic photo manipulation, and commercial typography optimized for Instagram and digital channels.',
-            tools: ['Adobe Photoshop', 'Adobe Illustrator', 'Social Media Design', 'Art Direction', 'Typography', 'Digital Campaigns', 'Event Marketing', 'Poster Design'],
-            slots: [
-              { label: 'Heaven Club Event – Main Campaign Poster (Cover)', image: 'all works/partis/heaven post 2.jpg', aspect: 'aspect-[4/5]', fit: 'cover' },
-              { label: 'Heaven Club – Special Edition Night Post', image: 'all works/partis/heaven post 3.jpg', aspect: 'aspect-[4/5]', fit: 'contain' },
-              { label: 'Heaven – Brand Story & Teaser Visual', image: 'all works/partis/heaven.jpg', aspect: 'aspect-[4/5]', fit: 'contain' },
-              { label: 'New Year Celebration Campaign Poster', image: 'all works/partis/new year.jpg', aspect: 'aspect-[3/4]', fit: 'contain' },
-              { label: 'Electronic Event Night – Promo Post 03', image: 'all works/partis/post 3.jpg', aspect: 'aspect-[4/5]', fit: 'contain' },
-              { label: 'Atmospheric Nightlife Flyer – Post 11', image: 'all works/partis/post 11.jpg', aspect: 'aspect-[4/5]', fit: 'contain' },
-              { label: 'Party Event Graphic – Poster 02', image: 'all works/partis/poster 2.jpg', aspect: 'aspect-[4/5]', fit: 'contain' }
-            ]
-          },
-          {
-            id: 'win-3d-product-design',
-            title: '3D Arts & Product Design',
-            category: '3D Arts & Product Design',
-            role: '3D Artist & Visualization Designer',
-            clientYear: '3D Portfolio Archive • 2024–2026',
-            challenge: 'Creating photorealistic product visualizations, stylized character compositions, and atmospheric CGI promotional art with meticulous attention to lighting and materiality.',
-            solution: 'Modeled, textured, and lit across Blender and 3ds Max, rendered with high sample depth, and finalized with color grading and composition in Adobe Photoshop.',
-            tools: ['Blender', '3ds Max', 'Photoshop', '3D Modeling', 'Lighting & Rendering', 'CGI Art'],
-            slots: [
-              { label: 'Cinematic 3D Visualization – Main Visual', image: 'all works/3d/0600.png', aspect: 'aspect-[16/10]' },
-              { label: '3D Character & Environment Render', image: 'all works/3d/sheper render .png', aspect: 'aspect-[16/9]' },
-              { label: 'Luxury Perfume 3D Product Design', image: 'all works/3d/glass perfum  graphic.png', aspect: 'aspect-[4/5]' },
-              { label: 'CGI Concept Poster – Blue Edition', image: 'all works/3d/BLUE POST.png', aspect: 'aspect-[4/5]' },
-              { label: 'Cosmetics & Fragrance Product Render', image: 'all works/3d/BLUE PERFUME 3.png', aspect: 'aspect-square' },
-              { label: 'Architectural Gate CGI Visualization', image: 'all works/3d/GATE post.jpg', aspect: 'aspect-[4/5]' },
-              { label: 'CGI Concept Poster – Pink Edition', image: 'all works/3d/PINK POST.png', aspect: 'aspect-[4/5]' },
-              { label: 'CGI Concept Poster – Crimson Edition', image: 'all works/3d/reed post.png', aspect: 'aspect-[4/5]' },
-              { label: 'CGI Concept Poster – Yellow Edition', image: 'all works/3d/yellow POST.png', aspect: 'aspect-[4/5]' },
-              { label: '3D Character Sculpt & Lighting 01', image: 'all works/3d/0325.png', aspect: 'aspect-[4/5]' },
-              { label: '3D Character Sculpt & Lighting 02', image: 'all works/3d/0398.png', aspect: 'aspect-[9/16]' },
-              { label: '3D Character Sculpt & Lighting 03', image: 'all works/3d/0443.png', aspect: 'aspect-[9/16]' },
-              { label: '3D Character Sculpt & Lighting 04', image: 'all works/3d/0668.png', aspect: 'aspect-[9/16]' },
-              { label: 'Abstract 3D Form & Material Study', image: 'all works/3d/3.png', aspect: 'aspect-[4/5]' },
-              { label: 'Stylized Studio Render', image: 'all works/3d/render .png', aspect: 'aspect-[4/5]' }
-            ]
-          },
-          {
-            id: 'win-3d-videos',
-            title: '3D Product & Arts Videos',
-            category: '3D Product & Arts Videos',
-            role: '3D Motion & CGI Artist',
-            clientYear: '3D Motion Archive • 2024–2026',
-            challenge: 'Showcasing dynamic product animations, realistic material shaders, and atmospheric motion sequences.',
-            solution: 'Rendered and composited procedural 3D motion studies in Blender and 3ds Max.',
-            tools: ['Blender', '3ds Max', '3D Motion', 'CGI Animation'],
-            slots: [
-              { label: '3D Product & Arts Videos - CUBE 4', image: 'all works/3d videos/CUBE 4.mp4', aspect: 'aspect-[16/10]', fit: 'contain' },
-              { label: '3D Product & Arts Videos - GLASS 1', image: 'all works/3d videos/GLASS 1.mp4', aspect: 'aspect-[4/3]', fit: 'cover' },
-              { label: '3D Product & Arts Videos - Headset 2', image: 'all works/3d videos/headset 2.mp4', aspect: 'aspect-[4/3]', fit: 'cover' },
-              { label: '3D Product & Arts Videos - LAMASSU 4', image: 'all works/3d videos/LAMASSU 4.mp4', aspect: 'aspect-[4/3]', fit: 'cover' },
-              { label: '3D Product & Arts Videos - Mad Cave 5', image: 'all works/3d videos/mad cave 5.mp4', aspect: 'aspect-[4/3]', fit: 'cover' },
-              { label: '3D Product & Arts Videos - Old 0001-0250', image: 'all works/3d videos/old 0001-0250.mp4', aspect: 'aspect-[4/3]', fit: 'cover' },
-              { label: '3D Product & Arts Videos - Reed 1', image: 'all works/3d videos/reed 1.mp4', aspect: 'aspect-[4/3]', fit: 'cover' },
-              { label: '3D Product & Arts Videos - Zheer\'s Design', image: 'all works/3d videos/Zheer\'s Design.mp4', aspect: 'aspect-[4/3]', fit: 'cover' }
-            ]
+        {
+          "label": "BMW M5 — Automotive Campaign Poster",
+          "image": "all works/car cumpagne/bmw.jpg",
+          "aspect": "aspect-[4/5]",
+          "fit": "contain"
+        },
+        {
+          "label": "Ford F-150 Raptor — Adventure Campaign Poster",
+          "image": "all works/car cumpagne/FORD F-150.jpg",
+          "aspect": "aspect-[4/5]",
+          "fit": "contain"
+        },
+        {
+          "label": "McLaren P1 — Supercar Campaign Poster",
+          "image": "all works/car cumpagne/mclaren p1.jpg",
+          "aspect": "aspect-[4/5]",
+          "fit": "contain"
+        },
+        {
+          "label": "Jeep Wrangler Unlimited — Off-Road Poster",
+          "image": "all works/car cumpagne/download (29)_2025-09-17_10_47_07.722645.jpg.jpg",
+          "aspect": "aspect-[4/5]",
+          "fit": "contain"
+        },
+        {
+          "label": "Porsche 911 GT2 RS — Performance Poster",
+          "image": "all works/car cumpagne/joshua-koblin-tgfWXmlhNZc-unsplash.jpg",
+          "aspect": "aspect-[4/5]",
+          "fit": "contain"
+        },
+        {
+          "label": "Porsche 911 RSR GT — Endurance Racing Poster",
+          "image": "all works/car cumpagne/porsche 911 RSR.jpg",
+          "aspect": "aspect-[4/5]",
+          "fit": "contain"
+        },
+        {
+          "label": "Porsche 911 Carrera RS 1973 — Classic Poster",
+          "image": "all works/car cumpagne/Porsche 911 RS  Classic.jpg",
+          "aspect": "aspect-[4/5]",
+          "fit": "contain"
+        },
+        {
+          "label": "Porsche — Conceptual Editorial Poster",
+          "image": "all works/car cumpagne/PORSCHE.jpg",
+          "aspect": "aspect-[4/5]",
+          "fit": "contain"
+        },
+        {
+          "label": "Bentley Flying Spur — Luxury Campaign Poster",
+          "image": "all works/car cumpagne/Artboard 1..jpg",
+          "aspect": "aspect-[2/3]",
+          "fit": "contain"
+        },
+        {
+          "label": "Mercedes-Maybach S-Class — Luxury Campaign Poster",
+          "image": "all works/car cumpagne/Artboard 2.jpg",
+          "aspect": "aspect-[2/3]",
+          "fit": "contain"
+        },
+        {
+          "label": "Rolls-Royce Wraith — Luxury Campaign Poster",
+          "image": "all works/car cumpagne/Artboard 3.jpg",
+          "aspect": "aspect-[2/3]",
+          "fit": "contain"
+        },
+        {
+          "label": "Bugatti Tourbillon — Luxury Campaign Poster",
+          "image": "all works/car cumpagne/Artboard 4.jpg",
+          "aspect": "aspect-[2/3]",
+          "fit": "contain"
+        }
+      ]
+    },
+    {
+      "id": "win-futuristic-posters",
+      "title": "Futuristic Posters",
+      "category": "Futuristic Posters",
+      "role": "Graphic Designer & Concept Artist",
+      "clientYear": "Futuristic Poster Series • 2024–2026",
+      "challenge": "Exploring experimental typography, cyberpunk aesthetics, and mythological-futuristic character concepts through bold graphic poster design.",
+      "solution": "Combined AI-assisted concept generation, digital illustration, 3D elements, and advanced Photoshop compositing with striking typographic layouts.",
+      "tools": [
+        "Photoshop",
+        "Illustrator",
+        "AI Art Direction",
+        "Typography",
+        "Concept Design",
+        "Poster Design"
+      ],
+      "slots": [
+        {
+          "label": "Hera – Futuristic Myth Concept (Main Visual)",
+          "image": "all works/futuristic/hera.jpg",
+          "aspect": "aspect-[4/5]"
+        },
+        {
+          "label": "Medusa – Cybernetic Mythology Poster",
+          "image": "all works/futuristic/medusa.jpg",
+          "aspect": "aspect-[4/5]"
+        },
+        {
+          "label": "Alien / Elyan Concept Poster",
+          "image": "all works/futuristic/elyan 1.jpg",
+          "aspect": "aspect-[4/5]"
+        },
+        {
+          "label": "Futuristic Footwear / Shoos 01 Concept",
+          "image": "all works/futuristic/shoos 1.jpg",
+          "aspect": "aspect-[4/5]"
+        },
+        {
+          "label": "Cyber Hands Surrealism Poster",
+          "image": "all works/futuristic/hands all.jpg",
+          "aspect": "aspect-[4/5]"
+        },
+        {
+          "label": "Zeus Robotic Divinity Poster",
+          "image": "all works/futuristic/zuse robot.jpg",
+          "aspect": "aspect-[4/5]"
+        },
+        {
+          "label": "Orange Cyberpunk Accessory / Bag Design",
+          "image": "all works/futuristic/bag ORENG.jpg",
+          "aspect": "aspect-[4/5]"
+        }
+      ]
+    },
+    {
+      "id": "win-logo-brand",
+      "title": "Logo & Brand",
+      "category": "Logo & Brand",
+      "role": "Brand Identity & Logo Designer",
+      "clientYear": "Divine Real Estate, Playtrix & Penta • 2026",
+      "challenge": "Comprehensive brand guidelines and logo books built around geometric precision, clear brand architecture, and cohesive light/dark visual systems.",
+      "solution": "",
+      "tools": [
+        "Brand Guidelines",
+        "Logo Design",
+        "Visual Identity",
+        "Adobe Illustrator"
+      ],
+      "slots": [
+        {
+          "label": "Logo & Brand — Main Visual",
+          "image": "",
+          "aspect": "aspect-[16/10]"
+        },
+        {
+          "image": "",
+          "label": "Penta — Logo Book Cover",
+          "aspect": "aspect-[4/3]",
+          "fit": "cover"
+        },
+        {
+          "label": "Identity Frame 03",
+          "image": "",
+          "aspect": "aspect-[4/3]"
+        },
+        {
+          "label": "Identity Frame 04",
+          "image": "",
+          "aspect": "aspect-[4/3]"
+        }
+      ],
+      "brandMedia": {
+        "url": "all works/logos and brand/divine rebranding.pdf",
+        "name": "divine rebranding.pdf",
+        "type": "pdf"
+      },
+      "brandBooks": [
+        {
+          "id": "divine",
+          "title": "Divine Real Estate — Brand Identity & Guideline",
+          "role": "Senior Brand Identity Designer",
+          "clientYear": "Divine Real Estate • 2026",
+          "description": "Full rebranding identity and guideline (40 pages) inspired by Erbil Citadel architecture—featuring a dual D/Dal mark, Deep Teal & Citadel Amber palette, bilingual Rabar typography, and stationary/billboard mockups.",
+          "tools": [
+            "Brand Identity",
+            "Rebranding",
+            "Adobe Illustrator",
+            "Bilingual Typography"
+          ],
+          "coverImage": "",
+          "media": {
+            "url": "all works/logos and brand/divine rebranding.pdf",
+            "name": "divine rebranding.pdf",
+            "type": "pdf"
           }
-        ],
-        experience: [
-          {
-            id: 'exp-1',
-            role: 'Senior Graphic Designer',
-            company: 'Divine Real Estate',
-            period: '2026 - Present',
-            description: "Led the rebranding of the company's visual identity, creating a modern and consistent brand image across all marketing platforms. Designed high-quality real estate marketing materials, including social media campaigns, brochures, billboards, presentations, and property advertisements. Collaborated with marketing and sales teams to strengthen brand positioning and improve audience engagement while maintaining high creative standards and meeting project deadlines.",
-            highlightImage: '',
-            highlightCaption: 'Featured Deliverable / Brand Deck Preview'
-          },
-          {
-            id: 'exp-2',
-            role: 'Graphic Designer',
-            company: 'Rawa Auto Auction',
-            period: '2024 - 2026',
-            description: 'Led the visual direction of digital and print marketing campaigns, ensuring a consistent brand identity. Designed social media content, promotional materials, and advertisements to support engagement and brand recognition. Collaborated with marketing teams on creative concepts aligned with business goals and automotive market trends, while managing multiple projects and deadlines.',
-            highlightImage: '',
-            highlightCaption: 'Featured Campaign Visual'
-          },
-          {
-            id: 'exp-3',
-            role: 'Graphic Designer',
-            company: 'Grei Agency',
-            period: '2023 - 2024',
-            description: 'Contributed to brand identity and visual communication projects across a range of clients. Designed social media content, digital campaigns, and brand assets, working closely with the creative team to deliver cohesive and high-quality design solutions aligned with each client\'s vision and objectives.',
-            highlightImage: '',
-            highlightCaption: 'Agency Campaign & Brand Work'
-          },
-          {
-            id: 'exp-4',
-            role: 'Set Decorator (Freelance)',
-            company: 'Blind Production',
-            period: '2021 - 2023',
-            description: "Planned and executed the decoration of physical filming sets and backgrounds. Arranged furniture, props, wall treatments, decorative details, and lighting elements to create cohesive environments that matched each production's visual concept and on-screen requirements.",
-            highlightImage: '',
-            highlightCaption: 'On-Set Spatial Still'
-          },
-          {
-            id: 'exp-5',
-            role: 'Set Decorator (Freelance)',
-            company: 'Cina Kurd Production',
-            period: '2021 - 2023',
-            description: 'Oversaw set decoration for filming and production environments, coordinating the arrangement of furniture, props, background elements, wall finishes, and lighting details. Helped shape the look and atmosphere of each set to support the production concept and maintain visual consistency.',
-            highlightImage: '',
-            highlightCaption: 'Production Environment Still'
+        },
+        {
+          "id": "playtrix",
+          "title": "Playtrix — Brand Guidelines",
+          "role": "Brand Identity & Logo Designer",
+          "clientYear": "Playtrix • 2026",
+          "description": "Complete 28-page brand identity guidelines for Playtrix covering geometric emblem construction, clear space, color pairing, Orbitron & Roboto typography, and apparel/gaming mockups.",
+          "tools": [
+            "Brand Guidelines",
+            "Logo Design",
+            "Visual Identity"
+          ],
+          "coverImage": "",
+          "media": {
+            "url": "all works/logos and brand/playtrix.pdf",
+            "name": "playtrix.pdf",
+            "type": "pdf"
           }
-        ]
-      };
+        },
+        {
+          "id": "penta",
+          "title": "Penta — Logo Book",
+          "role": "Brand Identity & Logo Designer",
+          "clientYear": "Penta • 2026",
+          "description": "Logo book and brand identity system for Penta, built around a 360° Business Transformation mark where four dots—Research, Strategy, Branding, and Marketing—connect into one circle of Growth.",
+          "tools": [
+            "Logo Design",
+            "Brand Guidelines",
+            "Adobe Illustrator",
+            "Visual Identity"
+          ],
+          "coverImage": "",
+          "media": {
+            "url": "all works/logos and brand/penta logo book.pdf",
+            "name": "penta logo book.pdf",
+            "type": "pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "win-social-media",
+      "title": "Social Media Campaigns",
+      "category": "Social Media Campaigns",
+      "role": "Senior Graphic Designer & Art Director",
+      "clientYear": "Nightlife & Event Campaigns • 2024–2026",
+      "challenge": "Designing high-energy, scroll-stopping social media promotional campaigns and event posters tailored for nightlife venues and seasonal celebrations with striking typography and visual rhythm.",
+      "solution": "Engineered cohesive digital marketing assets in Adobe Photoshop and Illustrator, applying vibrant neon grading, dynamic photo manipulation, and commercial typography optimized for Instagram and digital channels.",
+      "tools": [
+        "Adobe Photoshop",
+        "Adobe Illustrator",
+        "Social Media Design",
+        "Art Direction",
+        "Typography",
+        "Digital Campaigns",
+        "Event Marketing",
+        "Poster Design"
+      ],
+      "slots": [
+        {
+          "label": "Heaven Club Event – Main Campaign Poster (Cover)",
+          "image": "all works/partis/heaven post 2.jpg",
+          "aspect": "aspect-[4/5]",
+          "fit": "cover"
+        },
+        {
+          "label": "Heaven Club – Special Edition Night Post",
+          "image": "all works/partis/heaven post 3.jpg",
+          "aspect": "aspect-[4/5]",
+          "fit": "contain"
+        },
+        {
+          "label": "Heaven – Brand Story & Teaser Visual",
+          "image": "all works/partis/heaven.jpg",
+          "aspect": "aspect-[4/5]",
+          "fit": "contain"
+        },
+        {
+          "label": "New Year Celebration Campaign Poster",
+          "image": "all works/partis/new year.jpg",
+          "aspect": "aspect-[3/4]",
+          "fit": "contain"
+        },
+        {
+          "label": "Electronic Event Night – Promo Post 03",
+          "image": "all works/partis/post 3.jpg",
+          "aspect": "aspect-[4/5]",
+          "fit": "contain"
+        },
+        {
+          "label": "Atmospheric Nightlife Flyer – Post 11",
+          "image": "all works/partis/post 11.jpg",
+          "aspect": "aspect-[4/5]",
+          "fit": "contain"
+        },
+        {
+          "label": "Party Event Graphic – Poster 02",
+          "image": "all works/partis/poster 2.jpg",
+          "aspect": "aspect-[4/5]",
+          "fit": "contain"
+        }
+      ]
+    },
+    {
+      "id": "win-3d-product-design",
+      "title": "3D Arts & Product Design",
+      "category": "3D Arts & Product Design",
+      "role": "3D Artist & Visualization Designer",
+      "clientYear": "3D Portfolio Archive • 2024–2026",
+      "challenge": "Creating photorealistic product visualizations, stylized character compositions, and atmospheric CGI promotional art with meticulous attention to lighting and materiality.",
+      "solution": "Modeled, textured, and lit across Blender and 3ds Max, rendered with high sample depth, and finalized with color grading and composition in Adobe Photoshop.",
+      "tools": [
+        "Blender",
+        "3ds Max",
+        "Photoshop",
+        "3D Modeling",
+        "Lighting & Rendering",
+        "CGI Art"
+      ],
+      "slots": [
+        {
+          "label": "Cinematic 3D Visualization – Main Visual",
+          "image": "all works/3d/0600.png",
+          "aspect": "aspect-[16/10]"
+        },
+        {
+          "label": "3D Character & Environment Render",
+          "image": "all works/3d/sheper render .png",
+          "aspect": "aspect-[16/9]"
+        },
+        {
+          "label": "Luxury Perfume 3D Product Design",
+          "image": "all works/3d/glass perfum  graphic.png",
+          "aspect": "aspect-[4/5]"
+        },
+        {
+          "label": "CGI Concept Poster – Blue Edition",
+          "image": "all works/3d/BLUE POST.png",
+          "aspect": "aspect-[4/5]"
+        },
+        {
+          "label": "Cosmetics & Fragrance Product Render",
+          "image": "all works/3d/BLUE PERFUME 3.png",
+          "aspect": "aspect-square"
+        },
+        {
+          "label": "Architectural Gate CGI Visualization",
+          "image": "all works/3d/GATE post.jpg",
+          "aspect": "aspect-[4/5]"
+        },
+        {
+          "label": "CGI Concept Poster – Pink Edition",
+          "image": "all works/3d/PINK POST.png",
+          "aspect": "aspect-[4/5]"
+        },
+        {
+          "label": "CGI Concept Poster – Crimson Edition",
+          "image": "all works/3d/reed post.png",
+          "aspect": "aspect-[4/5]"
+        },
+        {
+          "label": "CGI Concept Poster – Yellow Edition",
+          "image": "all works/3d/yellow POST.png",
+          "aspect": "aspect-[4/5]"
+        },
+        {
+          "label": "3D Character Sculpt & Lighting 01",
+          "image": "all works/3d/0325.png",
+          "aspect": "aspect-[4/5]"
+        },
+        {
+          "label": "3D Character Sculpt & Lighting 02",
+          "image": "all works/3d/0398.png",
+          "aspect": "aspect-[9/16]"
+        },
+        {
+          "label": "3D Character Sculpt & Lighting 03",
+          "image": "all works/3d/0443.png",
+          "aspect": "aspect-[9/16]"
+        },
+        {
+          "label": "3D Character Sculpt & Lighting 04",
+          "image": "all works/3d/0668.png",
+          "aspect": "aspect-[9/16]"
+        },
+        {
+          "label": "Abstract 3D Form & Material Study",
+          "image": "all works/3d/3.png",
+          "aspect": "aspect-[4/5]"
+        },
+        {
+          "label": "Stylized Studio Render",
+          "image": "all works/3d/render .png",
+          "aspect": "aspect-[4/5]"
+        }
+      ]
+    },
+    {
+      "id": "win-3d-videos",
+      "title": "3D Product & Arts Videos",
+      "category": "3D Product & Arts Videos",
+      "role": "",
+      "clientYear": "",
+      "challenge": "",
+      "solution": "",
+      "tools": [],
+      "slots": [
+        {
+          "label": "3D Product & Arts Videos - CUBE 4",
+          "image": "./all works/3d videos/CUBE 4.mp4",
+          "aspect": "aspect-[16/10]",
+          "fit": "contain"
+        },
+        {
+          "label": "3D Product & Arts Videos - GLASS 1",
+          "image": "./all works/3d videos/GLASS 1.mp4",
+          "aspect": "aspect-[4/3]",
+          "fit": "cover"
+        },
+        {
+          "label": "3D Product & Arts Videos - Headset 2",
+          "image": "./all works/3d videos/headset 2.mp4",
+          "aspect": "aspect-[4/3]",
+          "fit": "cover"
+        },
+        {
+          "label": "3D Product & Arts Videos - LAMASSU 4",
+          "image": "./all works/3d videos/LAMASSU 4.mp4",
+          "aspect": "aspect-[4/3]",
+          "fit": "cover"
+        },
+        {
+          "label": "3D Product & Arts Videos - Mad Cave 5",
+          "image": "./all works/3d videos/mad cave 5.mp4",
+          "aspect": "aspect-[4/3]",
+          "fit": "cover"
+        },
+        {
+          "label": "3D Product & Arts Videos - Old 0001-0250",
+          "image": "./all works/3d videos/old 0001-0250.mp4",
+          "aspect": "aspect-[4/3]",
+          "fit": "cover"
+        },
+        {
+          "label": "3D Product & Arts Videos - Reed 1",
+          "image": "./all works/3d videos/reed 1.mp4",
+          "aspect": "aspect-[4/3]",
+          "fit": "cover"
+        },
+        {
+          "label": "3D Product & Arts Videos - Zheer's Design",
+          "image": "./all works/3d videos/Zheer's Design.mp4",
+          "aspect": "aspect-[4/3]",
+          "fit": "cover"
+        }
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-1",
+      "role": "Senior Graphic Designer",
+      "company": "Divine Real Estate",
+      "period": "Jan - Dec 2026",
+      "description": "Led the marketing department and partnered directly with the General Manager to shape company growth plans and market strategy. Directed paid ad campaigns, drove data analytics to optimize performance, and spearheaded a full company-wide \nrebrand overhauling the visual identity, website, and entire digital ecosystem from the ground up.",
+      "highlightImage": "",
+      "highlightCaption": "Featured Deliverable / Brand Deck Preview"
+    },
+    {
+      "id": "exp-2",
+      "role": "Senior Graphic Designer",
+      "company": "Rawa Auto Auction",
+      "period": "2024 - 2026",
+      "description": "Led the visual direction of digital and print marketing campaigns, ensuring a consistent brand identity. Designed social media content, promotional materials, and advertisements to support engagement and brand recognition. Collaborated with marketing teams on creative concepts aligned with business goals and automotive market trends, while managing multiple projects and deadlines.",
+      "highlightImage": "",
+      "highlightCaption": "Featured Campaign Visual"
+    },
+    {
+      "id": "exp-3",
+      "role": "Storyboard Artist (Freelance)",
+      "company": "Grei Agency",
+      "period": "2023 - 2024",
+      "description": "Translated creative concepts into detailed visual storyboards for high-stakes commercial and campaign video productions. Collaborated with directors and production teams to map out pacing, framing, and visual narratives, while also appearing on camera as featured commercial talent for key brand campaigns.",
+      "highlightImage": "",
+      "highlightCaption": "Agency Campaign & Brand Work"
+    },
+    {
+      "id": "exp-4",
+      "role": "Set Decorator (Freelance)",
+      "company": "Blind Production",
+      "period": "2021 - 2024",
+      "description": "Brought creative concepts to life on set by designing, sourcing, and dressing physical environments for television commercials (TVCs) and short films. Worked closely with art directors and production crews to translate creative briefs into camera-ready spaces handling props, spatial styling, and set execution under tight shoot schedules.",
+      "highlightImage": "",
+      "highlightCaption": "On-Set Spatial Still"
+    },
+    {
+      "id": "exp-5",
+      "role": "Set Decorator (Freelance)",
+      "company": "Cina Kurd Production",
+      "period": "2021 - 2023",
+      "description": "Directed the complete set design and led the set team across a 70-day shoot for a historical drama centered on human rights, gender discrimination, and economic survival during wartime, building period-authentic environments from initial concept through final wrap. Across separate commercial productions, also designed custom sets for television commercials (TVCs) balancing spatial storytelling, detailed builds, and tight shoot schedules.",
+      "highlightImage": "",
+      "highlightCaption": "Production Environment Still"
+    }
+  ]
+};
 
       let portfolioState = null;
       let isEditMode = false;
