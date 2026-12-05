@@ -98,7 +98,7 @@
     }
 
     body.edit-mode [data-editable="true"] {
-      outline: 1px dashed rgba(94, 232, 46, 0.7);
+      outline: 1px dashed rgba(94, 232, 46, 0.75);
       outline-offset: 4px;
       border-radius: 6px;
       background-color: rgba(94, 232, 46, 0.08);
@@ -107,7 +107,7 @@
     }
     body.edit-mode [data-editable="true"]:focus {
       outline: 1.5px solid #5EE82E;
-      background-color: rgba(94, 232, 46, 0.14);
+      background-color: rgba(94, 232, 46, 0.16);
     }
 
     .dropzone-active {
@@ -395,8 +395,8 @@
           Z
         </div>
         <div class="block">
-          <span class="font-mono text-xs tracking-[0.2em] uppercase text-crispwhite font-semibold block">Zheer Samad</span>
-          <span class="text-[10px] text-crispwhite/90 tracking-wider uppercase block">Portfolio &amp; Archive</span>
+          <span data-editable="true" data-field="brandLabel" onblur="updateHeroField('brandLabel', this.innerText)" class="font-mono text-xs tracking-[0.2em] uppercase text-crispwhite font-semibold block">Zheer Samad</span>
+          <span data-editable="true" data-field="brandSubLabel" onblur="updateHeroField('brandSubLabel', this.innerText)" class="text-[10px] text-crispwhite/90 tracking-wider uppercase block">Portfolio &amp; Archive</span>
         </div>
       </a>
 
@@ -436,7 +436,7 @@
     <div id="editBanner" class="hidden bg-charcoalelevated border-t hairline-lime px-4 py-2 text-center">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
         <p class="text-lightsilver font-mono">
-          <span class="font-semibold text-limeaccent">STUDIO MODE ACTIVE:</span> Edit any text directly, then click <strong class="text-limeaccent">Publish Live</strong> to update both phone &amp; desktop automatically!
+          <span class="font-semibold text-limeaccent">STUDIO MODE ACTIVE:</span> Click any highlighted text to edit directly, then click <strong class="text-limeaccent">Publish Live</strong> to update both phone &amp; desktop automatically!
         </p>
         <div class="flex items-center gap-2">
           <button onclick="openGitHubPublishSettings()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border hairline-lime bg-charcoal hover:bg-limeaccent/15 text-limeaccent font-mono text-xs transition-all">
@@ -473,12 +473,12 @@
             <div class="pt-2 flex flex-wrap items-center gap-3">
               <a href="mailto:zhersamad111@gmail.com" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-limeaccent text-obsidian font-semibold text-sm hover:bg-limehover shadow-limeglow transition-all" target="_blank" rel="noopener noreferrer">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                <span>zhersamad111@gmail.com</span>
+                <span data-editable="true" data-field="email" onblur="updateHeroField('email', this.innerText)">zhersamad111@gmail.com</span>
               </a>
 
-              <button onclick="copyText('(+964) 750 214 4758', 'Phone number copied')" class="inline-flex items-center gap-2.5 px-4 py-3 rounded-xl border hairline bg-charcoalelevated hover:border-limeaccent text-crispwhite text-sm transition-colors">
+              <button onclick="copyText(portfolioState.hero.phone || '(+964) 750 214 4758', 'Phone number copied')" class="inline-flex items-center gap-2.5 px-4 py-3 rounded-xl border hairline bg-charcoalelevated hover:border-limeaccent text-crispwhite text-sm transition-colors">
                 <svg class="w-4 h-4 text-limeaccent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-                <span>(+964) 750 214 4758</span>
+                <span data-editable="true" data-field="phone" onblur="updateHeroField('phone', this.innerText)">(+964) 750 214 4758</span>
               </button>
 
               <a href="https://www.linkedin.com/search/results/all/?keywords=Zheer%20Samad" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl border hairline bg-charcoalelevated hover:border-limeaccent text-crispwhite text-sm transition-colors">
@@ -523,8 +523,8 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
       <div class="rounded-3xl bg-charcoal border hairline shadow-card p-6 sm:p-8 lg:p-10 flex flex-col items-start gap-6 scroll-reveal">
         <div class="space-y-2">
-          <span class="font-mono text-xs uppercase tracking-[0.22em] text-limeaccent font-semibold block">01 / Selected Works</span>
-          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-crispwhite tracking-tight sm:whitespace-nowrap">Portfolio &amp; Case Studies</h2>
+          <span data-editable="true" data-field="worksEyebrow" onblur="updateHeroField('worksEyebrow', this.innerText)" class="font-mono text-xs uppercase tracking-[0.22em] text-limeaccent font-semibold block">01 / Selected Works</span>
+          <h2 data-editable="true" data-field="worksHeading" onblur="updateHeroField('worksHeading', this.innerText)" class="font-serif text-3xl sm:text-5xl font-bold text-crispwhite tracking-tight sm:whitespace-nowrap">Portfolio &amp; Case Studies</h2>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -551,8 +551,8 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
         <div class="lg:col-span-6 rounded-3xl bg-charcoal border hairline shadow-card p-6 sm:p-10 space-y-6 scroll-reveal from-left">
           <div>
-            <span class="font-mono text-xs uppercase tracking-[0.22em] text-limeaccent font-semibold block">02 / Profile &amp; Education</span>
-            <h2 class="font-serif text-3xl font-bold text-crispwhite mt-2">Design Philosophy</h2>
+            <span data-editable="true" data-field="profileEyebrow" onblur="updateHeroField('profileEyebrow', this.innerText)" class="font-mono text-xs uppercase tracking-[0.22em] text-limeaccent font-semibold block">02 / Profile &amp; Education</span>
+            <h2 data-editable="true" data-field="profileHeading" onblur="updateHeroField('profileHeading', this.innerText)" class="font-serif text-3xl font-bold text-crispwhite mt-2">Design Philosophy</h2>
           </div>
 
           <p data-editable="true" data-field="profileStatement" onblur="updateHeroField('profileStatement', this.innerText)" class="text-lightsilver text-sm sm:text-base leading-relaxed font-light">
@@ -560,7 +560,7 @@
           </p>
 
           <div class="pt-4 border-t hairline space-y-2">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-limeaccent font-semibold block">Academic Background</span>
+            <span data-editable="true" data-field="eduLabel" onblur="updateHeroField('eduLabel', this.innerText)" class="font-mono text-[11px] uppercase tracking-wider text-limeaccent font-semibold block">Academic Background</span>
             <h3 data-editable="true" data-field="eduDegree" onblur="updateHeroField('eduDegree', this.innerText)" class="font-serif text-xl font-bold text-crispwhite">Bachelor of Fine Arts in Design Department</h3>
             <p data-editable="true" data-field="eduSchool" onblur="updateHeroField('eduSchool', this.innerText)" class="text-sm text-lightsilver">College of Arts at Salahaddin University • Fine Arts Institute</p>
           </div>
@@ -568,38 +568,38 @@
 
         <div class="lg:col-span-6 rounded-3xl bg-charcoal border hairline shadow-card p-6 sm:p-10 space-y-6 scroll-reveal from-right">
           <div>
-            <span class="font-mono text-xs uppercase tracking-[0.22em] text-limeaccent font-semibold block">03 / Capabilities</span>
-            <h2 class="font-serif text-3xl font-bold text-crispwhite mt-2">Software &amp; Core Disciplines</h2>
+            <span data-editable="true" data-field="skillsEyebrow" onblur="updateHeroField('skillsEyebrow', this.innerText)" class="font-mono text-xs uppercase tracking-[0.22em] text-limeaccent font-semibold block">03 / Capabilities</span>
+            <h2 data-editable="true" data-field="skillsHeading" onblur="updateHeroField('skillsHeading', this.innerText)" class="font-serif text-3xl font-bold text-crispwhite mt-2">Software &amp; Core Disciplines</h2>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <div class="p-3.5 rounded-xl bg-charcoalelevated border hairline">
-              <span class="font-mono text-xs text-limeaccent font-bold block">Ps / Ai / Id</span>
-              <span class="text-sm text-crispwhite font-medium mt-1 block">Adobe Creative Suite</span>
+              <span data-editable="true" data-field="skill1Code" onblur="updateHeroField('skill1Code', this.innerText)" class="font-mono text-xs text-limeaccent font-bold block">Ps / Ai / Id</span>
+              <span data-editable="true" data-field="skill1Name" onblur="updateHeroField('skill1Name', this.innerText)" class="text-sm text-crispwhite font-medium mt-1 block">Adobe Creative Suite</span>
             </div>
             <div class="p-3.5 rounded-xl bg-charcoalelevated border hairline">
-              <span class="font-mono text-xs text-limeaccent font-bold block">3D &amp; Render</span>
-              <span class="text-sm text-crispwhite font-medium mt-1 block">Blender &amp; 3ds Max</span>
+              <span data-editable="true" data-field="skill2Code" onblur="updateHeroField('skill2Code', this.innerText)" class="font-mono text-xs text-limeaccent font-bold block">3D &amp; Render</span>
+              <span data-editable="true" data-field="skill2Name" onblur="updateHeroField('skill2Name', this.innerText)" class="text-sm text-crispwhite font-medium mt-1 block">Blender &amp; 3ds Max</span>
             </div>
             <div class="p-3.5 rounded-xl bg-charcoalelevated border hairline">
-              <span class="font-mono text-xs text-limeaccent font-bold block">Architectural</span>
-              <span class="text-sm text-crispwhite font-medium mt-1 block">AutoCAD Drafting</span>
+              <span data-editable="true" data-field="skill3Code" onblur="updateHeroField('skill3Code', this.innerText)" class="font-mono text-xs text-limeaccent font-bold block">Architectural</span>
+              <span data-editable="true" data-field="skill3Name" onblur="updateHeroField('skill3Name', this.innerText)" class="text-sm text-crispwhite font-medium mt-1 block">AutoCAD Drafting</span>
             </div>
             <div class="p-3.5 rounded-xl bg-charcoalelevated border hairline">
-              <span class="font-mono text-xs text-limeaccent font-bold block">Identity</span>
-              <span class="text-sm text-crispwhite font-medium mt-1 block">Brand Systems</span>
+              <span data-editable="true" data-field="skill4Code" onblur="updateHeroField('skill4Code', this.innerText)" class="font-mono text-xs text-limeaccent font-bold block">Identity</span>
+              <span data-editable="true" data-field="skill4Name" onblur="updateHeroField('skill4Name', this.innerText)" class="text-sm text-crispwhite font-medium mt-1 block">Brand Systems</span>
             </div>
             <div class="p-3.5 rounded-xl bg-charcoalelevated border hairline">
-              <span class="font-mono text-xs text-limeaccent font-bold block">Cinema &amp; TV</span>
-              <span class="text-sm text-crispwhite font-medium mt-1 block">Film Set Decoration</span>
+              <span data-editable="true" data-field="skill5Code" onblur="updateHeroField('skill5Code', this.innerText)" class="font-mono text-xs text-limeaccent font-bold block">Cinema &amp; TV</span>
+              <span data-editable="true" data-field="skill5Name" onblur="updateHeroField('skill5Name', this.innerText)" class="text-sm text-crispwhite font-medium mt-1 block">Film Set Decoration</span>
             </div>
             <div class="p-3.5 rounded-xl bg-charcoalelevated border hairline">
-              <span class="font-mono text-xs text-limeaccent font-bold block">Campaigns</span>
-              <span class="text-sm text-crispwhite font-medium mt-1 block">Print &amp; Social Media</span>
+              <span data-editable="true" data-field="skill6Code" onblur="updateHeroField('skill6Code', this.innerText)" class="font-mono text-xs text-limeaccent font-bold block">Campaigns</span>
+              <span data-editable="true" data-field="skill6Name" onblur="updateHeroField('skill6Name', this.innerText)" class="text-sm text-crispwhite font-medium mt-1 block">Print &amp; Social Media</span>
             </div>
             <div class="col-span-2 sm:col-span-3 p-3.5 rounded-xl bg-charcoalelevated border hairline">
-              <span class="font-mono text-xs text-limeaccent font-bold block">AI</span>
-              <span class="text-sm text-crispwhite font-medium mt-1 block">AI Creative Workflows</span>
+              <span data-editable="true" data-field="skill7Code" onblur="updateHeroField('skill7Code', this.innerText)" class="font-mono text-xs text-limeaccent font-bold block">AI</span>
+              <span data-editable="true" data-field="skill7Name" onblur="updateHeroField('skill7Name', this.innerText)" class="text-sm text-crispwhite font-medium mt-1 block">AI Creative Workflows</span>
             </div>
           </div>
         </div>
@@ -610,8 +610,8 @@
   <section id="experience" class="relative py-12 sm:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
       <div class="rounded-3xl bg-charcoal border hairline shadow-card p-6 sm:p-8 scroll-reveal">
-        <span class="font-mono text-xs uppercase tracking-[0.22em] text-limeaccent font-semibold block">04 / Career History</span>
-        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-crispwhite tracking-tight mt-2">Professional Experience</h2>
+        <span data-editable="true" data-field="expEyebrow" onblur="updateHeroField('expEyebrow', this.innerText)" class="font-mono text-xs uppercase tracking-[0.22em] text-limeaccent font-semibold block">04 / Career History</span>
+        <h2 data-editable="true" data-field="expHeading" onblur="updateHeroField('expHeading', this.innerText)" class="font-serif text-3xl sm:text-5xl font-bold text-crispwhite tracking-tight mt-2">Professional Experience</h2>
       </div>
       <div id="experienceList" class="space-y-6"></div>
     </div>
@@ -622,40 +622,40 @@
       <div class="rounded-3xl bg-charcoal border hairline shadow-card p-6 sm:p-10 lg:p-12 scroll-reveal from-scale">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-5 space-y-3">
-            <span class="font-mono text-xs uppercase tracking-[0.22em] text-limeaccent font-semibold block">05 / Connect</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-crispwhite">Let's Work Together.</h2>
-            <p class="text-sm text-lightsilver">Direct inquiries, brand direction, and freelance film or 3D visualization commissions.</p>
+            <span data-editable="true" data-field="connectEyebrow" onblur="updateHeroField('connectEyebrow', this.innerText)" class="font-mono text-xs uppercase tracking-[0.22em] text-limeaccent font-semibold block">05 / Connect</span>
+            <h2 data-editable="true" data-field="connectHeading" onblur="updateHeroField('connectHeading', this.innerText)" class="font-serif text-3xl sm:text-4xl font-bold text-crispwhite">Let's Work Together.</h2>
+            <p data-editable="true" data-field="connectBio" onblur="updateHeroField('connectBio', this.innerText)" class="text-sm text-lightsilver">Direct inquiries, brand direction, and freelance film or 3D visualization commissions.</p>
           </div>
 
           <div class="lg:col-span-7 space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
               <div class="sm:col-span-7 p-4 rounded-xl bg-charcoalelevated border hairline min-w-0">
                 <span class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">Location</span>
-                <span class="text-xs sm:text-sm text-crispwhite mt-0.5 block whitespace-nowrap">Erbil, Kurdistan Region, Iraq</span>
+                <span data-editable="true" data-field="connectLocation" onblur="updateHeroField('connectLocation', this.innerText)" class="text-xs sm:text-sm text-crispwhite mt-0.5 block whitespace-nowrap">Erbil, Kurdistan Region, Iraq</span>
               </div>
               <a href="https://www.linkedin.com/search/results/all/?keywords=Zheer%20Samad" target="_blank" rel="noopener noreferrer" class="sm:col-span-5 p-4 rounded-xl bg-charcoalelevated border hairline hover:border-limeaccent transition-colors block min-w-0">
                 <span class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">LinkedIn</span>
-                <span class="text-xs sm:text-sm text-limeaccent font-medium mt-0.5 flex items-center gap-1 whitespace-nowrap">
+                <span data-editable="true" data-field="connectLinkedin" onblur="updateHeroField('connectLinkedin', this.innerText)" class="text-xs sm:text-sm text-limeaccent font-medium mt-0.5 flex items-center gap-1 whitespace-nowrap">
                   <span>Zheer Samad</span>
                   <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                 </span>
               </a>
               <a href="https://www.cobir.net/zhersamad111?view=f0fd1c32dedf676a46b9ed96" target="_blank" rel="noopener noreferrer" class="sm:col-span-3 p-4 rounded-xl bg-charcoalelevated border hairline hover:border-limeaccent transition-colors block min-w-0">
                 <span class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">Portfolio</span>
-                <span class="text-xs sm:text-sm text-limeaccent font-medium mt-0.5 flex items-center gap-1 whitespace-nowrap">
+                <span data-editable="true" data-field="connectPortfolio" onblur="updateHeroField('connectPortfolio', this.innerText)" class="text-xs sm:text-sm text-limeaccent font-medium mt-0.5 flex items-center gap-1 whitespace-nowrap">
                   <span>Cobir</span>
                   <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                 </span>
               </a>
               <a href="tel:+9647502144758" class="sm:col-span-5 p-4 rounded-xl bg-charcoalelevated border hairline hover:border-limeaccent transition-colors block min-w-0">
                 <span class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">Phone</span>
-                <span class="text-xs sm:text-sm text-limeaccent font-medium mt-0.5 block whitespace-nowrap tracking-tight">(+964) 750 214 4758</span>
+                <span data-editable="true" data-field="connectPhone" onblur="updateHeroField('connectPhone', this.innerText)" class="text-xs sm:text-sm text-limeaccent font-medium mt-0.5 block whitespace-nowrap tracking-tight">(+964) 750 214 4758</span>
               </a>
               <a href="https://wa.me/9647502144758" target="_blank" rel="noopener noreferrer" class="sm:col-span-4 p-4 rounded-xl bg-charcoalelevated border hairline hover:border-limeaccent transition-colors block min-w-0">
                 <span class="block font-mono text-[10px] uppercase tracking-wider text-lightsilver">WhatsApp</span>
                 <span class="text-xs sm:text-sm text-limeaccent font-medium mt-0.5 flex items-center gap-1.5 whitespace-nowrap">
                   <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
-                  <span>WhatsApp</span>
+                  <span data-editable="true" data-field="connectWhatsapp" onblur="updateHeroField('connectWhatsapp', this.innerText)">WhatsApp</span>
                 </span>
               </a>
             </div>
@@ -664,8 +664,8 @@
       </div>
 
       <div class="mt-6 rounded-xl bg-charcoal/90 border hairline px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-lightsilver">
-        <span>© 2026 <strong class="text-crispwhite">ZHEER SAMAD</strong> • GRAPHIC DESIGNER &amp; 3D ARTIST | AI CREATIVE TECHNOLOGIST</span>
-        <span class="text-limeaccent">CURRICULUM VITAE &amp; INTERACTIVE PORTFOLIO</span>
+        <span data-editable="true" data-field="footerLeft" onblur="updateHeroField('footerLeft', this.innerText)">© 2026 <strong class="text-crispwhite">ZHEER SAMAD</strong> • GRAPHIC DESIGNER &amp; 3D ARTIST | AI CREATIVE TECHNOLOGIST</span>
+        <span data-editable="true" data-field="footerRight" onblur="updateHeroField('footerRight', this.innerText)" class="text-limeaccent">CURRICULUM VITAE &amp; INTERACTIVE PORTFOLIO</span>
       </div>
     </div>
   </footer>
@@ -866,15 +866,52 @@
           schemaVersion: 11
         },
         hero: {
+          brandLabel: 'Zheer Samad',
+          brandSubLabel: 'Portfolio & Archive',
           name: 'ZHEER SAMAD',
           title: 'Graphic Designer & 3D Artist | AI Creative Technologist',
           location: 'Erbil, Kurdistan Region, Iraq',
+          email: 'zhersamad111@gmail.com',
+          phone: '(+964) 750 214 4758',
           heroBio: 'Graphic designer and 3D artist with a background in interior design. Holding a bachelor\'s degree from the College of Arts at Salahaddin University, my work combines architectural precision with creative visual storytelling across brand identities, commercial campaigns, 3D visualization, and film set decoration.',
           heroImage: 'cover-photo.jpg',
           heroCaption: 'This is me. Scroll down to get to know me better.',
+          worksEyebrow: '01 / Selected Works',
+          worksHeading: 'Portfolio & Case Studies',
+          profileEyebrow: '02 / Profile & Education',
+          profileHeading: 'Design Philosophy',
           profileStatement: "I'm Zheer Samad, a graphic designer and 3D artist with a background in interior design. I hold a bachelor's degree from the College of Arts at Salahaddin University. My work combines creativity and precision, with a focus on developing visually striking and meaningful designs. I am eager to explore new ideas, adapt quickly to challenges, and continuously push my creative boundaries.",
+          eduLabel: 'Academic Background',
           eduDegree: 'Bachelor of Fine Arts in Design Department',
-          eduSchool: 'College of Arts at Salahaddin University • Fine Arts Institute'
+          eduSchool: 'College of Arts at Salahaddin University • Fine Arts Institute',
+          skillsEyebrow: '03 / Capabilities',
+          skillsHeading: 'Software & Core Disciplines',
+          skill1Code: 'Ps / Ai / Id',
+          skill1Name: 'Adobe Creative Suite',
+          skill2Code: '3D & Render',
+          skill2Name: 'Blender & 3ds Max',
+          skill3Code: 'Architectural',
+          skill3Name: 'AutoCAD Drafting',
+          skill4Code: 'Identity',
+          skill4Name: 'Brand Systems',
+          skill5Code: 'Cinema & TV',
+          skill5Name: 'Film Set Decoration',
+          skill6Code: 'Campaigns',
+          skill6Name: 'Print & Social Media',
+          skill7Code: 'AI',
+          skill7Name: 'AI Creative Workflows',
+          expEyebrow: '04 / Career History',
+          expHeading: 'Professional Experience',
+          connectEyebrow: '05 / Connect',
+          connectHeading: "Let's Work Together.",
+          connectBio: 'Direct inquiries, brand direction, and freelance film or 3D visualization commissions.',
+          connectLocation: 'Erbil, Kurdistan Region, Iraq',
+          connectLinkedin: 'Zheer Samad',
+          connectPortfolio: 'Cobir',
+          connectPhone: '(+964) 750 214 4758',
+          connectWhatsapp: 'WhatsApp',
+          footerLeft: '© 2026 ZHEER SAMAD • GRAPHIC DESIGNER & 3D ARTIST | AI CREATIVE TECHNOLOGIST',
+          footerRight: 'CURRICULUM VITAE & INTERACTIVE PORTFOLIO'
         },
         projects: [
           {
@@ -1932,8 +1969,9 @@
       }
 
       function setTextIfExists(selector, value) {
+        if (value === undefined || value === null) return;
         const el = document.querySelector(selector);
-        if (el) el.innerText = value ?? '';
+        if (el) el.innerText = value;
       }
 
       function renderPlaceholderSVG(label, sublabel = 'Click or drop image/video to upload artwork, 3D render, or mockup') {
@@ -1965,19 +2003,57 @@
       }
 
       function renderHero() {
-        if (!portfolioState) return;
-        setTextIfExists('[data-field="name"]', portfolioState.hero.name);
-        setTextIfExists('[data-field="title"]', portfolioState.hero.title);
-        setTextIfExists('[data-field="location"]', portfolioState.hero.location);
-        setTextIfExists('[data-field="heroBio"]', portfolioState.hero.heroBio);
-        setTextIfExists('[data-field="heroCaption"]', portfolioState.hero.heroCaption);
-        setTextIfExists('[data-field="profileStatement"]', portfolioState.hero.profileStatement);
-        setTextIfExists('[data-field="eduDegree"]', portfolioState.hero.eduDegree);
-        setTextIfExists('[data-field="eduSchool"]', portfolioState.hero.eduSchool);
+        if (!portfolioState || !portfolioState.hero) return;
+        const h = portfolioState.hero;
+        setTextIfExists('[data-field="brandLabel"]', h.brandLabel);
+        setTextIfExists('[data-field="brandSubLabel"]', h.brandSubLabel);
+        setTextIfExists('[data-field="name"]', h.name);
+        setTextIfExists('[data-field="title"]', h.title);
+        setTextIfExists('[data-field="location"]', h.location);
+        setTextIfExists('[data-field="email"]', h.email);
+        setTextIfExists('[data-field="phone"]', h.phone);
+        setTextIfExists('[data-field="heroBio"]', h.heroBio);
+        setTextIfExists('[data-field="heroCaption"]', h.heroCaption);
+        setTextIfExists('[data-field="worksEyebrow"]', h.worksEyebrow);
+        setTextIfExists('[data-field="worksHeading"]', h.worksHeading);
+        setTextIfExists('[data-field="profileEyebrow"]', h.profileEyebrow);
+        setTextIfExists('[data-field="profileHeading"]', h.profileHeading);
+        setTextIfExists('[data-field="profileStatement"]', h.profileStatement);
+        setTextIfExists('[data-field="eduLabel"]', h.eduLabel);
+        setTextIfExists('[data-field="eduDegree"]', h.eduDegree);
+        setTextIfExists('[data-field="eduSchool"]', h.eduSchool);
+        setTextIfExists('[data-field="skillsEyebrow"]', h.skillsEyebrow);
+        setTextIfExists('[data-field="skillsHeading"]', h.skillsHeading);
+        setTextIfExists('[data-field="skill1Code"]', h.skill1Code);
+        setTextIfExists('[data-field="skill1Name"]', h.skill1Name);
+        setTextIfExists('[data-field="skill2Code"]', h.skill2Code);
+        setTextIfExists('[data-field="skill2Name"]', h.skill2Name);
+        setTextIfExists('[data-field="skill3Code"]', h.skill3Code);
+        setTextIfExists('[data-field="skill3Name"]', h.skill3Name);
+        setTextIfExists('[data-field="skill4Code"]', h.skill4Code);
+        setTextIfExists('[data-field="skill4Name"]', h.skill4Name);
+        setTextIfExists('[data-field="skill5Code"]', h.skill5Code);
+        setTextIfExists('[data-field="skill5Name"]', h.skill5Name);
+        setTextIfExists('[data-field="skill6Code"]', h.skill6Code);
+        setTextIfExists('[data-field="skill6Name"]', h.skill6Name);
+        setTextIfExists('[data-field="skill7Code"]', h.skill7Code);
+        setTextIfExists('[data-field="skill7Name"]', h.skill7Name);
+        setTextIfExists('[data-field="expEyebrow"]', h.expEyebrow);
+        setTextIfExists('[data-field="expHeading"]', h.expHeading);
+        setTextIfExists('[data-field="connectEyebrow"]', h.connectEyebrow);
+        setTextIfExists('[data-field="connectHeading"]', h.connectHeading);
+        setTextIfExists('[data-field="connectBio"]', h.connectBio);
+        setTextIfExists('[data-field="connectLocation"]', h.connectLocation);
+        setTextIfExists('[data-field="connectLinkedin"]', h.connectLinkedin);
+        setTextIfExists('[data-field="connectPortfolio"]', h.connectPortfolio);
+        setTextIfExists('[data-field="connectPhone"]', h.connectPhone);
+        setTextIfExists('[data-field="connectWhatsapp"]', h.connectWhatsapp);
+        setTextIfExists('[data-field="footerLeft"]', h.footerLeft);
+        setTextIfExists('[data-field="footerRight"]', h.footerRight);
 
         const heroContainer = document.getElementById('heroImageContainer');
         if (!heroContainer) return;
-        const src = portfolioState.hero.heroImage;
+        const src = h.heroImage;
         if (src && src !== '__IDB_MEDIA__') {
           const safeSrc = encodeAssetUrl(src);
           const isVid = isVideoSource(src);
@@ -2679,7 +2755,7 @@
             label.classList.add('text-limeaccent');
           }
           if (banner) banner.classList.remove('hidden');
-          showToast('Studio Edit Mode ON — click "Publish Live" when finished.');
+          showToast('Studio Edit Mode ON — click any text to edit, then click "Publish Live".');
         } else {
           body.classList.remove('edit-mode');
           if (dot) {
@@ -2708,7 +2784,23 @@
 
       function updateHeroField(field, value) {
         if (!portfolioState || !portfolioState.hero) return;
-        portfolioState.hero[field] = value.trim();
+        const cleanVal = value.trim();
+        portfolioState.hero[field] = cleanVal;
+
+        if (field === 'location') {
+          portfolioState.hero.connectLocation = cleanVal;
+          setTextIfExists('[data-field="connectLocation"]', cleanVal);
+        } else if (field === 'connectLocation') {
+          portfolioState.hero.location = cleanVal;
+          setTextIfExists('[data-field="location"]', cleanVal);
+        } else if (field === 'phone') {
+          portfolioState.hero.connectPhone = cleanVal;
+          setTextIfExists('[data-field="connectPhone"]', cleanVal);
+        } else if (field === 'connectPhone') {
+          portfolioState.hero.phone = cleanVal;
+          setTextIfExists('[data-field="phone"]', cleanVal);
+        }
+
         renderedModalCache.clear();
         savePortfolioToStorage(false);
       }
